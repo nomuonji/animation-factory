@@ -28,7 +28,7 @@ def main():
         b['chapters'].append({'id': f'part-{i}', 'title': f'Part {i}', 'purpose': 'Integration probe',
           'beats': [{'id': f'beat-{i}', 'why': 'Timestamp and caption probe', 'hold': 0,
              'clip': {'src': src, 'in': 0, 'out': duration,
-                      'lines': [{'en': f'章 {i}: 日本語字幕の検証', 'at': 0, 'to': duration}]},
+                      'lines': [{'en': f'章 {i}: 日本語字幕の検証', 'at': 0, 'to': duration / 2}]},
              'shots': [{'src': src, 'in': 0, 'frame': 'fit'}]}]})
     path = root / 'longform.json'
     L.write_json(path, b)
@@ -50,6 +50,26 @@ def main():
     assert abs(float(chapter_probe['chapters'][2]['start_time']) - duration * 2) < .001
     audio = next(s for s in probe['streams'] if s['codec_type'] == 'audio')
     assert int(audio['sample_rate']) == 48000 and audio['channels'] == 2
+    # Test decoded final pixels, not only generated subtitle text.
+    import numpy as np
+    color = np.array([11, 20, 35])
+    def decoded_frame(at):
+        raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', str(at),
+            '-i', str(output / 'video.mp4'), '-frames:v', '1', '-f', 'rawvideo',
+            '-pix_fmt', 'rgb24', '-'])
+        return np.frombuffer(raw, np.uint8).reshape(360, 640, 3)
+    for i in range(3):
+        active = decoded_frame(i * duration + duration / 4)
+        gap = decoded_frame(i * duration + duration * .75)
+        # Full-width bottom margin is opaque; allow codec conversion error.
+        assert np.max(np.abs(np.median(active[-8:], axis=(0, 1)) - color)) <= 12
+        assert np.mean(np.max(np.abs(active[-8:].astype(float) - color), axis=2) <= 20) > .98
+        assert np.mean(np.max(np.abs(gap[-8:].astype(float) - color), axis=2) > 25) > .30
+        assert np.any(np.all(active[-100:-14] > 220, axis=2)), 'visible subtitle glyphs missing'
+    with L.landscape((640, 360, 12)):
+        band = L.subtitle_band('二行の字幕\nSecond line', 640, 360)
+        assert np.all(band[:, :, 3] == 255) and band.shape[0] <= 108
+        assert L.caption_image('source label', 640)[0, 0, 3] == 160
     second = L.run(path, profile_override=(640, 360, 12))
     assert second['reusedChapters'] == ['part-0', 'part-1', 'part-2']
     cb = L.chapter_brief(loaded, loaded['chapters'][0])
