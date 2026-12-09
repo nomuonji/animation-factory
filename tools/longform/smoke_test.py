@@ -44,6 +44,10 @@ def main():
     assert [ch['start'] for ch in timeline] == [0, duration, duration * 2]
     srt = (output / 'captions.srt').read_text()
     assert L.timestamp(duration * 2) in srt and '章 2' in srt
+    # Explicit clip cue end times must survive the shared Shorts timeline.
+    for i, ch in enumerate(timeline):
+        assert len(ch['captions']) == 1 and ch['captions'][0][1] == duration / 2
+        assert L.timestamp(i * duration + duration / 2) in srt
     probe = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', str(output / 'video.mp4')]))
     chapter_probe = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_chapters', '-of', 'json', str(output / 'video.mp4')]))
     assert len(chapter_probe['chapters']) == 3

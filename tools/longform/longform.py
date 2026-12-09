@@ -221,6 +221,14 @@ def render_chapter(b, lock, out, profile):
     out.mkdir(parents=True, exist_ok=True)
     with landscape(profile) as R:
         tl = R.build_timeline(b, lock)
+        # Shorts holds its final caption until the cut. In a long-form real
+        # audio clip, authored transcript timestamps are authoritative; an
+        # uncued observation interval must remain uncued, including in SRT/VTT.
+        for authored, beat in zip(b['beats'], tl['beats']):
+            clip = authored.get('clip')
+            if clip and not clip.get('tts') and beat['captions']:
+                end = beat['start'] + beat['lead'] + float(clip['lines'][-1]['to'])
+                beat['captions'][-1][1] = min(beat['captions'][-1][1], end)
         if not 0 < tl['total'] <= 180:
             raise ValueError('chapters must be <=180s; split by a meaningful scene boundary')
         silent = out / 'silent.mp4'
