@@ -85,3 +85,8 @@ earshot doctor
 - earshot の結果は**測定**であって、人が聴いた確認ではない。「earshot: strong match z +3.9、-14.2 LUFS」のように数値つきで書き、聴いて確かめる必要があるときは今まで通りユーザーに依頼する。
 - earshot 自身の README にも、モデルの判定は騙されうると書いてある（特に realness）。モデル以外の測定とスペクトログラムを合わせて見る。
 - 同梱の Skill（`skills/earshot`、`skills/real-sound`）は参考資料。`real-sound` は「実録音以外の音は使わない」という前提なので、VOICEVOX やコード製の効果音を使う制作にはそのまま当てはめない。
+
+
+## Green Screen Memes — optional reaction footage (draft only)
+
+See [GSM provider](gsm-provider.md) for search, explicit download, credential handling and publication gates. Search metadata before spending download quota; no public raw-media storage or automatic publishing.

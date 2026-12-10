@@ -1,0 +1,39 @@
+name: GSM provider checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/memes/**'
+      - '.github/workflows/gsm-provider.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tools/memes/gsm.test.mjs
+      - name: Live connection (no downloads)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GSM_VARIABLE_READER_TOKEN || github.token }}
+        shell: bash
+        run: |
+          set +x
+          if ! GSM_API_KEY="$(gh variable get GSM_API_KEY --repo "$GITHUB_REPOSITORY" 2>/dev/null)"; then
+            echo "::error::Repository variable read denied. Use an existing token with Variables read permission as GSM_VARIABLE_READER_TOKEN, or run the CLI locally with the variable."
+            exit 1
+          fi
+          if [ -z "$GSM_API_KEY" ]; then
+            echo "::error::GSM_API_KEY is empty"
+            exit 1
+          fi
+          echo "::add-mask::$GSM_API_KEY"
+          export GSM_API_KEY
+          node tools/memes/gsm.mjs check
