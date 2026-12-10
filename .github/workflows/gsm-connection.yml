@@ -1,0 +1,34 @@
+name: GSM connection (reusable)
+on:
+  workflow_call:
+    inputs:
+      live:
+        type: boolean
+        required: true
+    secrets:
+      gsm_key:
+        required: true
+permissions:
+  contents: read
+jobs:
+  connection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check secret handoff (synthetic only)
+        if: ${{ !inputs.live }}
+        env:
+          GSM_API_KEY: ${{ secrets.gsm_key }}
+        run: |
+          node -e 'if (process.env.GSM_API_KEY !== ["gsm","nonsecret","test","canary","8dc145f2"].join("-")) process.exit(1)'
+          echo 'Synthetic secret handoff: OK'
+      - name: Live connection (no downloads)
+        if: ${{ inputs.live }}
+        env:
+          GSM_API_KEY: ${{ secrets.gsm_key }}
+        run: node tools/memes/gsm.mjs check
