@@ -28,3 +28,10 @@ jobs:
       live: false
     secrets:
       gsm_key: 'gsm-nonsecret-test-canary-8dc145f2'
+  live-connection:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[gsm-live-check]') }}
+    uses: ./.github/workflows/gsm-connection.yml
+    with:
+      live: true
+    secrets:
+      gsm_key: ${{ vars.GSM_API_KEY }}
