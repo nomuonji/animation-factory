@@ -18,7 +18,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tools/memes/gsm.test.mjs
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: node --test tools/memes/*.test.mjs
       - name: Live connection (no downloads)
         if: github.event_name == 'workflow_dispatch'
         env:
