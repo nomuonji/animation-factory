@@ -36,6 +36,7 @@ for($i=0;$i -lt $plan.scenes.Count;$i++){
     if($gap -lt .08 -or $gap -gt 3){throw 'Invalid gap'}
     $lines+=@{who=$l.who;speech=$l.text;caption=$l.caption.Replace('|',[string][char]10);gap=$gap;scene=$i;emotion=$l.emotion}
   }
+  if(@($sc.cues | Where-Object type -ne 'sound').Count -gt 22){throw 'Scene exceeds 22 independent visual lanes; split into editorial beats'}
   foreach($c in $sc.cues){
     if($c.type -notin @('text','shape','grid','asset','sound')){throw "Unknown cue type: $($c.type)"}
     if($null -ne $c.line -and ($c.line -lt 0 -or $c.line -ge $sc.lines.Count -or $c.line -ne [int]$c.line)){throw 'Invalid cue anchor'}
@@ -268,7 +269,7 @@ function GraphicCue($cue,[string]$path){
         RoundRect $g $color ($col*$cw+$pad) ($row*$ch+$pad) ($cw-2*$pad) ($ch-2*$pad) ([math]::Min(16,$pad*1.6))
       }}
     }elseif($cue.shape -eq 'ellipse'){Oval $g $cue.fill 0 0 $w $h}
-    elseif($cue.shape -eq 'arrow'){Poly $g $cue.fill @(0,$h*.3,$w*.65,$h*.3,$w*.65,0,$w,$h*.5,$w*.65,$h,$w*.65,$h*.7,0,$h*.7)}
+    elseif($cue.shape -eq 'arrow'){Poly $g $cue.fill @(0,($h*.3),($w*.65),($h*.3),($w*.65),0,$w,($h*.5),($w*.65),$h,($w*.65),($h*.7),0,($h*.7))}
     elseif($cue.shape -eq 'rays'){
       for($j=0;$j -lt 18;$j++){$a=2*[math]::PI*$j/18;Stroke $g $cue.fill 5 ($w/2+$w*.26*[math]::Cos($a)) ($h/2+$h*.26*[math]::Sin($a)) ($w/2+$w*.56*[math]::Cos($a)) ($h/2+$h*.56*[math]::Sin($a))}
     }else{RoundRect $g $cue.fill 0 0 $w $h ([double]$cue.radius)}
@@ -450,13 +451,22 @@ for($i=0;$i -lt $plan.scenes.Count;$i++){
     if($sc.transition -eq 'wipe'){$n=Img $wipe 960 540 100;Anim $n 'X' -1920 1920;AddNode $n $start 8 38;AudioNode $sfx.whoosh $start 6 42 30}
     elseif($sc.transition -eq 'flash'){$n=Img $flash 960 540 100;Anim $n 'Opacity' 70 0;AddNode $n $start 5 38;AudioNode $sfx.tick $start 6 42 25}
   }
+  # Stable Z ordering with a separate native lane for each visual cue.
+  # Never rely on same-layer overlapping-item semantics.
+  $visualOrder=@(for($k=0;$k -lt $sc.cues.Count;$k++){
+    $v=$sc.cues[$k]
+    if($v.type -ne 'sound'){@{index=$k;z=if($null -ne $v.layer){[int]$v.layer}elseif($v.type -eq 'text'){9}else{4}}}
+  })
+  $visualOrder=@($visualOrder|Sort-Object @{Expression={$_.z}},@{Expression={$_.index}})
+  $laneMap=@{}
+  for($k=0;$k -lt $visualOrder.Count;$k++){$laneMap[[int]$visualOrder[$k].index]=3+$k}
   for($j=0;$j -lt $sc.cues.Count;$j++){
     $c=$sc.cues[$j];$anchor=if($null -ne $c.line){$sl[[int]$c.line].frame}else{$start}
     $f=$anchor+[int][math]::Round(30*[double]$c.delay)
     $last=if($null -ne $c.endLine){$sl[[int]$c.endLine].frame+$sl[[int]$c.endLine].hold}else{$end}
     $nframes=if($null -ne $c.duration){[math]::Min($last-$f,[int][math]::Round(30*[double]$c.duration))}else{$last-$f}
     if($nframes -le 0){throw "Cue has no duration at scene $i cue $j"}
-    $layer=if($null -ne $c.layer){[int]$c.layer}elseif($c.type -eq 'text'){9}else{4}
+    $layer=if($c.type -eq 'sound'){43}else{[int]$laneMap[$j]}
     if($c.type -eq 'sound'){
       $sfxLen=if($c.name -eq 'answer'){10}elseif($c.name -eq 'hit'){7}else{6}
       AudioNode $sfx[$c.name] $f ([math]::Min($nframes,$sfxLen)) 43 38
@@ -489,7 +499,7 @@ for($i=0;$i -lt $plan.scenes.Count;$i++){
       # Hosts use corner picture-in-picture overlays, not permanent boxed rows.
       foreach($who in @('A','B')){
         $active=$l.who -eq $who
-        $x=if($who -eq 'A'){142}else{1778};$y=812
+        $x=if($who -eq 'A'){142}else{1778};$y=797
         $layer=if($who -eq 'A'){26}else{27}
         $emotion=if($active){$l.emotion}else{'neutral'}
         if($active){
@@ -497,12 +507,12 @@ for($i=0;$i -lt $plan.scenes.Count;$i++){
             $p=$poses["$who-$emotion-$($seg.talk)"]
             AddNode (Img $p $x $y ($size*100)) ($f+$seg.at) $seg.length $layer
           }
-          AddNode (TextNode $plan.hosts[$who].name ($x-54) 872 27 'hero' $plan.hosts[$who].color) $f $hold 29
+          AddNode (TextNode $plan.hosts[$who].name ($x-54) 883 27 'hero' $plan.hosts[$who].color) $f $hold 29
         }else{AddNode (Img $poses["$who-neutral-False"] $x $y ($size*90)) $f $hold $layer}
       }
     }
-    $captionSize=FitText $l.caption 1610 62
-    AddNode (TextNode $l.caption 102 944 $captionSize 'subtitle') $f $hold 32
+    $captionSize=FitText $l.caption 1650 $(if($l.caption.Contains([char]10)){51}else{62})
+    AddNode (TextNode $l.caption 102 933 $captionSize 'subtitle') $f $hold 32
     AddNode (TextNode '●' 49 950 30 'paper' $plan.hosts[$l.who].color) $f $hold 33
     AudioNode $l.path $f $l.length 39 110
   }
