@@ -69,6 +69,17 @@ try{
     $dur=(Get-Item $raw).Length/96000.0
     if($dur -lt .15 -or $dur -gt 10){throw 'Unreasonable synthesized line duration'}
     $l.path=$wav;$l.duration=$dur;$l.frame=[int][math]::Round($t*30);$l.length=[int][math]::Ceiling($dur*30);$l.hold=[int][math]::Ceiling(($dur+$l.gap)*30)
+    # Mouth poses are driven by the synthesized speech envelope, not a clock.
+    $pcm=[IO.File]::ReadAllBytes($raw)
+    $segments=[System.Collections.Generic.List[object]]::new()
+    for($k=0;$k -lt $l.hold;$k+=5){
+      $num=[math]::Min(5,$l.hold-$k)
+      $sum=0.0;$n=0
+      for($j=$k*1600;$j -lt ($k+$num)*1600 -and 2*$j+1 -lt $pcm.Length;$j+=8){$v=[int][BitConverter]::ToInt16($pcm,2*$j);$sum+=[double]$v*$v;$n++}
+      $talk=$n -gt 0 -and [math]::Sqrt($sum/[math]::Max(1,$n)) -gt 450
+      if($segments.Count -gt 0 -and $segments[$segments.Count-1].talk -eq $talk){$segments[$segments.Count-1].length+=$num}else{$segments.Add(@{at=$k;length=$num;talk=$talk})}
+    }
+    $l.segments=@($segments.ToArray())
     $t=($l.frame+$l.hold)/30.0
   }
 }finally{if($engine -and !$engine.HasExited){Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue}}
@@ -103,7 +114,8 @@ function DrawMan($g,$who,[int]$face,[bool]$talk){
     else{Stroke $g $ink 7 207 157 259 157;Stroke $g $ink 7 350 157 402 157}
   }
   Stroke $g '#B17E61' 6 305 200 292 243
-  if($face -ge 3){Oval $g $ink 268 259 78 78;Oval $g '#B94A45' 286 292 42 27}
+  if($face -ge 3 -and $talk){Oval $g $ink 268 259 78 78;Oval $g '#B94A45' 286 292 42 27}
+  elseif($face -ge 3){Oval $g $ink 287 269 35 28}
   elseif($talk){Oval $g $ink 273 266 63 38;Oval $g '#D56D61' 288 284 32 12}
   else{Stroke $g $ink 7 273 280 333 280}
   $side=if($who -eq 'A'){427}else{136}
@@ -111,28 +123,65 @@ function DrawMan($g,$who,[int]$face,[bool]$talk){
   Oval $g '#18252F' ($side-31) 136 63 71;Oval $g '#18252F' ($side-31) 278 63 64;Oval $g $skin ($side-17) 317 65 75
   if($face -ge 1 -and $who -eq 'B'){Poly $g '#83D8DF' @(435,105,454,150,439,168,420,150)}
 }
-function MakePanel([string]$who,[int]$face,[string]$path){
+function MakePanel([string]$who,[int]$face,[bool]$talk,[string]$shot,[string]$path){
   $bmp=[System.Drawing.Bitmap]::new(1080,1920);$g=[System.Drawing.Graphics]::FromImage($bmp);$g.SmoothingMode=[System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
   try{
     $g.Clear((C '#111C28'));Rect $g '#1F3443' 48 150 984 100
     $isA=$who -eq 'A';$top=if($isA){'#BDE0D9'}else{'#719D9C'};$bot=if($isA){'#9C7862'}elseif($face -ge 3){'#F0A08E'}else{'#F1D2A6'}
-    Rect $g '#314858' 48 269 984 1080;Rect $g $top 57 278 966 505;Rect $g $bot 57 802 966 538
-    for($j=0;$j -lt 7;$j++){Rect $g '#91BAB6' (90+$j*131) 291 2 455}
-    Rect $g '#496D72' 57 742 966 41
-    for($j=0;$j -lt 5;$j++){Rect $g '#B79B82' (110+$j*165) 815 2 485}
-    Rect $g '#6A5348' 57 1301 966 39
-    $saved=$g.Save();$g.TranslateTransform(250,283);$g.ScaleTransform(.87,.87);DrawMan $g 'A' 0 $isA;$g.Restore($saved)
-    $saved=$g.Save();$g.TranslateTransform(250,812);$g.ScaleTransform(.89,.89);DrawMan $g 'B' $face (!$isA);$g.Restore($saved)
-    $accent=if($isA){'#53D7CF'}else{'#FFC25E'};$y=if($isA){278}else{802}
-    Rect $g $accent 57 $y 10 505
-    if($face -ge 3 -and !$isA){for($j=0;$j -lt 7;$j++){Stroke $g '#AD4644' 7 (70+$j*22) (850+$j*9) (140+$j*22) (887+$j*9);Stroke $g '#AD4644' 7 (1010-$j*22) (850+$j*9) (940-$j*22) (887+$j*9)}}
+    $accent=if($isA){'#53D7CF'}else{'#FFC25E'}
+    if($shot -eq 'split'){
+      Rect $g '#314858' 48 269 984 1080;Rect $g $top 57 278 966 505;Rect $g $bot 57 802 966 538
+      for($j=0;$j -lt 7;$j++){Rect $g '#91BAB6' (90+$j*131) 291 2 455}
+      Rect $g '#496D72' 57 742 966 41
+      for($j=0;$j -lt 5;$j++){Rect $g '#B79B82' (110+$j*165) 815 2 485}
+      Rect $g '#6A5348' 57 1301 966 39
+      $saved=$g.Save();$g.TranslateTransform(250,283);$g.ScaleTransform(.87,.87);DrawMan $g 'A' 0 ($isA -and $talk);$g.Restore($saved)
+      $saved=$g.Save();$g.TranslateTransform(250,812);$g.ScaleTransform(.89,.89);DrawMan $g 'B' $face (!$isA -and $talk);$g.Restore($saved)
+      $y=if($isA){278}else{802};Rect $g $accent 57 $y 10 505
+    }else{
+      # Intentional hard cut to an oversized portrait at the escalation.
+      # The caller's closeup stays composed; the receiver's becomes angular.
+      $bg=if($isA){'#BDE0D9'}elseif($face -ge 3){'#D98C80'}else{'#F1D2A6'}
+      Rect $g '#314858' 48 269 984 1080;Rect $g $bg 57 278 966 1062
+      if($isA){
+        for($j=0;$j -lt 7;$j++){Rect $g '#91BAB6' (90+$j*131) 300 3 980}
+        Rect $g '#496D72' 57 1280 966 60
+      }else{
+        $ray=if($face -ge 3){'#A85C58'}else{'#C5A37A'}
+        for($j=0;$j -lt 12;$j++){
+          $ang=2*[math]::PI*$j/12
+          $x1=540+320*[math]::Cos($ang);$y1=810+320*[math]::Sin($ang)
+          $x2=540+710*[math]::Cos($ang);$y2=810+710*[math]::Sin($ang)
+          # Clip lines to the large panel to preserve the header and captions.
+          $clip=$g.Save();$g.SetClip([System.Drawing.Rectangle]::new(57,278,966,1062))
+          Stroke $g $ray 7 $x1 $y1 $x2 $y2;$g.Restore($clip)
+        }
+      }
+      $saved=$g.Save();$g.TranslateTransform(50,385);$g.ScaleTransform(1.60,1.60);DrawMan $g $who $face $talk;$g.Restore($saved)
+      Rect $g $accent 57 278 10 1062
+      # A strong quiet strip gives native impact typography its own space.
+      Rect $g '#243746' 85 1204 910 105
+    }
     Rect $g '#0B1520' 48 1380 984 245;Rect $g $accent 48 1380 984 6;Rect $g '#243746' 48 1650 984 3
     for($y=1710;$y -lt 1890;$y+=23){for($x=65;$x -lt 1020;$x+=23){Oval $g '#223440' $x $y 3 3}}
     $bmp.Save($path,[System.Drawing.Imaging.ImageFormat]::Png)
   }finally{$g.Dispose();$bmp.Dispose()}
 }
-$panelMap=@{}
-foreach($l in $lines){$key="$($l.who)-$($l.face)";if(!$panelMap.ContainsKey($key)){$p=Join-Path $assetDir ("panel-"+$key+".png");MakePanel $l.who $l.face $p;$panelMap[$key]=$p}}
+$panelMap=@{};$previousFace=0
+for($i=0;$i -lt $lines.Count;$i++){
+  $l=$lines[$i]
+  if($l.who -eq 'B'){$previousFace=$l.face}else{$l.face=$previousFace}
+  $l.shot=if($i -in @(5,9,10,11,12,13)){'close'}else{'split'}
+  # The calm caller stays expressionless even after the receiver panics.
+  if($l.shot -eq 'close' -and $l.who -eq 'A'){$l.face=0}
+  foreach($talk in @($true,$false)){
+    $key="$($l.who)-$($l.face)-$($l.shot)-$talk"
+    if(!$panelMap.ContainsKey($key)){
+      $p=Join-Path $assetDir ("panel-"+$key+".png")
+      MakePanel $l.who $l.face $talk $l.shot $p;$panelMap[$key]=$p
+    }
+  }
+}
 function MakeSfx([string]$name,[double]$seconds,[double]$frequency,[bool]$ring){
   $path=Join-Path $assetDir ($name+'.wav');$n=[int](48000*$seconds);$w=[IO.BinaryWriter]::new([IO.File]::Create($path))
   try{
@@ -144,7 +193,7 @@ function MakeSfx([string]$name,[double]$seconds,[double]$frequency,[bool]$ring){
 $ring=MakeSfx 'ring' .68 720 $true;$sting=MakeSfx 'sting' .36 115 $false;$click=MakeSfx 'click' .11 1100 $false
 
 Mark 'capture native YMM4 item schemas'
-$seedImage=$panelMap['A-0']
+$seedImage=$panelMap['A-0-split-False']
 $null=Api POST 'items/image' @{frame=0;layer=0;length=60;path=$seedImage}
 $null=Api POST 'items/text' @{frame=0;layer=1;length=60;text='seed'}
 $null=Api POST 'items/audio' @{frame=0;layer=2;length=20;path=$ring}
@@ -169,29 +218,43 @@ function AddCaption([string]$text,[int]$frame,[int]$length,[int]$layer,[double]$
 }
 function AddAudio([string]$path,[int]$frame,[int]$length,[int]$layer,[double]$vol){$n=Clone $audSeed;$n.FilePath=$path;$n.Frame=$frame;$n.Length=$length;$n.Layer=$layer;Anim $n 'Volume' $vol;$timeline.Add($n)}
 $tl.VideoInfo.Width=1080;$tl.VideoInfo.Height=1920;$tl.VideoInfo.FPS=30;$tl.Length=$durationFrames;$tl.MaxLayer=12;$tl.CurrentFrame=0
-AddImage $panelMap['A-0'] 0 $lines[0].frame 0
+AddImage $seedImage 0 $lines[0].frame 0
 AddAudio $ring 0 21 10 70
 AddCaption '一本の電話' 0 $durationFrames 4 -454 -790 52 '#FFE8F1F2'
 AddCaption 'すれ違いコント / FICTION' 0 $durationFrames 5 -454 710 29 '#FF7896A4'
 AddCaption '着信中…' 0 $lines[0].frame 6 -440 450 68 '#FFBDEFEA'
 $index=0
 foreach($l in $lines){
-  $f=[int]$l.frame;$hold=[int]$l.hold;$panel=$panelMap["$($l.who)-$($l.face)"]
-  if($l.who -eq 'B' -and $l.face -ge 3){AddImage $panel $f $hold 0 100 103}else{AddImage $panel $f $hold 0}
-  $aColor=if($l.who -eq 'A'){'#FF56DAD3'}else{'#FF34585A'};$bColor=if($l.who -eq 'B'){'#FF634026'}else{'#FF513C30'}
-  AddCaption '発信側' $f $hold 1 -437 -656 32 $aColor
-  AddCaption '受信側' $f $hold 2 -437 -130 32 $bColor
+  $f=[int]$l.frame;$hold=[int]$l.hold
+  foreach($seg in $l.segments){
+    $panel=$panelMap["$($l.who)-$($l.face)-$($l.shot)-$($seg.talk)"]
+    if(!$panel){throw 'Missing shot/pose asset'}
+    AddImage $panel ($f+$seg.at) $seg.length 0
+  }
+  if($l.shot -eq 'split'){
+    AddCaption '発信側' $f $hold 1 -437 -656 35 '#FF284D52'
+    AddCaption '受信側' $f $hold 2 -437 -130 35 '#FF553D2C'
+  }else{
+    $speakerLabel=if($l.who -eq 'A'){'発信側'}else{'受信側'}
+    $labelColor=if($l.who -eq 'A'){'#FF284D52'}else{'#FF553D2C'}
+    AddCaption $speakerLabel $f $hold 1 -437 -656 38 $labelColor
+  }
   $capColor=if($l.who -eq 'A'){'#FFEBF8F6'}else{'#FFFFE1A6'}
   $maxLine=($l.caption -split [char]10 | ForEach-Object {$_.Length} | Measure-Object -Maximum).Maximum
   $size=[math]::Min(64,[math]::Floor(875/[math]::Max(1,$maxLine)))
   if($size -lt 42){$size=42}
-  AddCaption $l.caption $f $hold 6 -438 443 $size $capColor ($l.face -ge 3)
+  AddCaption $l.caption $f $hold 6 -438 443 $size $capColor ($l.who -eq 'B' -and $l.face -ge 3)
   AddAudio $l.path $f $l.length 9 100
-  if($l.who -eq 'B' -and $l.keyword -and $index -lt 10){
-    $len=[math]::Min($hold,40);$kSize=[math]::Min(79,[math]::Floor(790/$l.keyword.Length))
-    AddCaption $l.keyword ($f+4) ([math]::Max(1,$len-4)) 7 -415 260 $kSize '#FFFFCA70' $true 0.05
-    if($l.face -ge 2){AddAudio $sting $f 11 10 48}
+  if($l.shot -eq 'close'){
+    $impact=if($l.who -eq 'B' -and $l.keyword){$l.keyword}elseif($index -eq 10){'入場料の話'}elseif($index -eq 12){'イベントの話'}else{''}
+    if($impact){
+      $kSize=[math]::Min(75,[math]::Floor(790/$impact.Length))
+      AddCaption $impact ($f+5) ([math]::Max(1,$hold-5)) 7 -415 260 $kSize '#FFFFD48E' ($l.who -eq 'B') 0.05
+      # Native YMM4 zoom curve gives the mistaken word a short visual arrival.
+      Anim $timeline[$timeline.Count-1] 'Zoom' 96 100
+    }
   }
+  if($index -in @(5,9)){AddAudio $sting $f 11 10 42}
   if($index -eq 13){AddAudio $click ($f+$l.length+8) 4 10 55}
   $index++
 }
@@ -233,5 +296,5 @@ function Test-SkitRender {
     if($n -lt 100 -or $peak -lt 700 -or [math]::Sqrt($sum/$n) -lt 80){throw "Missing voice audio line $i"}
     $checks+=@{line=$i;time=$time;caption_pixels=$bright;peak=$peak;rms=[math]::Sqrt($sum/$n)}
   }
-  $state.qa.skit=@{lines=$checks;native_items=$state.native_item_count;voices=$state.speakers}
+  $state.qa.skit=@{lines=$checks;native_items=$state.native_item_count;voices=$state.speakers;closeups=@($lines|Where-Object shot -eq 'close').Count;mouth_segments=(@($lines|ForEach-Object {$_.segments.Count})|Measure-Object -Sum).Sum}
 }
