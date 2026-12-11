@@ -14,6 +14,7 @@ foreach($h in @($plan.hosts.A,$plan.hosts.B)){
 $lines=@()
 for($i=0;$i -lt $plan.scenes.Count;$i++){
   $sc=$plan.scenes[$i]
+  if($i -eq 0 -and $sc.layout -ne 'opening'){throw 'The first scene must use opening layout'}
   if($sc.layout -notin @('opening','quiz','compare','chart','takeaway') -or !$sc.headline -or !$sc.chapter -or $sc.headline.Length -gt 32 -or $sc.chapter.Length -gt 15 -or !$sc.lines.Count){throw "Invalid scene $i"}
   if($sc.layout -in @('opening','takeaway') -and (!$sc.subhead -or $sc.subhead.Length -gt 38)){throw "Missing/long subhead $i"}
   if($sc.layout -eq 'quiz' -and ($sc.options.Count -ne 2 -or $sc.answer -notin @(0,1) -or @($sc.lines|Where-Object reveal).Count -ne 1 -or $sc.lines[0].reveal)){throw "Invalid quiz $i"}
@@ -225,10 +226,39 @@ function MakeSfx([string]$name,[double]$seconds,[double]$frequency,[bool]$ring){
 $chime=MakeSfx 'chapter-chime' .22 650 $false
 $revealSfx=MakeSfx 'answer-chime' .34 1040 $false
 $bed=Join-Path $assetDir 'background-bed.wav'
-# A small original music bed. Speech windows duck it before mixing.
-$ff=Join-Path $env:YMM4_PATH 'user/resource/ffmpeg/ffmpeg.exe'
-$seconds=$durationFrames/30
-& $ff -v error -y -f lavfi -i "sine=frequency=130.81:sample_rate=48000:duration=$seconds" -f lavfi -i "sine=frequency=196:sample_rate=48000:duration=$seconds" -filter_complex '[0:a]volume=0.05[a];[1:a]volume=0.025[b];[a][b]amix=inputs=2,afade=t=in:d=0.35' -c:a pcm_s16le $bed
+# Original restrained pluck music, not an externally sourced track.
+# Render only the BGM asset, with smoothly ducked amplitude during speech.
+Add-Type -TypeDefinition @'
+using System;
+using System.IO;
+public static class BroadcastMusicV1 {
+  public static void Write(string path,int frames,int[] starts,int[] ends) {
+    const int sr=48000; int n=frames*1600;
+    double[] root={130.8128,110.0,87.3071,98.0};
+    double[][] notes={new double[]{261.6256,329.6276,391.9954,523.2511},new double[]{220,261.6256,329.6276,440},new double[]{261.6256,349.2282,440,523.2511},new double[]{195.9977,246.9417,293.6648,391.9954}};
+    using(var w=new BinaryWriter(File.Create(path))){
+      w.Write(System.Text.Encoding.ASCII.GetBytes("RIFF"));w.Write(36+n*2);
+      w.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt "));w.Write(16);w.Write((short)1);w.Write((short)1);w.Write(sr);w.Write(sr*2);w.Write((short)2);w.Write((short)16);w.Write(System.Text.Encoding.ASCII.GetBytes("data"));w.Write(n*2);
+      double duck=0.35,beat=60.0/108.0;int line=0;
+      for(int i=0;i<n;i++){
+        double t=i/(double)sr;
+        while(line<ends.Length && i>ends[line]+4800)line++;
+        bool speaking=line<starts.Length && i>=starts[line]-2400 && i<ends[line]+2400;
+        duck+=( (speaking?0.19:0.54)-duck)*0.00045;
+        int k=(int)(t/beat),bar=(k/4)%4,sub=(int)(t/(beat*0.5));
+        double p=t-k*beat, q=t-sub*beat*.5;
+        double f=notes[bar][(sub+(sub/4))%4];
+        double env=Math.Min(1,q/.012)*Math.Exp(-q*13);
+        double bassEnv=Math.Min(1,p/.018)*Math.Exp(-p*7);
+        double v=0.09*env*(Math.Sin(2*Math.PI*f*q)+.22*Math.Sin(4*Math.PI*f*q))+0.065*bassEnv*Math.Sin(2*Math.PI*root[bar]*p);
+        double fade=Math.Min(1,t/.35)*Math.Min(1,(n-i)/(sr*.65));
+        w.Write((short)Math.Round(32767*v*duck*fade));
+      }
+    }
+  }
+}
+'@
+[BroadcastMusicV1]::Write($bed,$durationFrames,[int[]]@($lines|ForEach-Object {$_.frame*1600}),[int[]]@($lines|ForEach-Object {($_.frame+$_.length)*1600}))
 Mark 'capture native YMM4 item schemas'
 $seedImage=$layoutMap['0-False']
 $null=Api POST 'items/image' @{frame=0;layer=0;length=60;path=$seedImage}
@@ -269,14 +299,14 @@ AddAudio $bed 0 $durationFrames 20 75
 T ($plan.series+' #'+$plan.episode) 0 $durationFrames 12 1350 35 30 '#FFDCE9ED'
 T $plan.title 0 $durationFrames 13 80 30 (Fit $plan.title 1180 45) '#FFF1F5F3'
 T $plan.hosts.A.name 0 $durationFrames 14 1420 142 29 $plan.hosts.A.color
-T $plan.hosts.B.name 0 $durationFrames 14 1420 505 29 $plan.hosts.B.color
-T 'VOICEVOX' 0 $durationFrames 15 1570 1046 22 '#FFB1C0CC'
+T $plan.hosts.B.name 0 $durationFrames 15 1420 505 29 $plan.hosts.B.color
 $first=$lines[0].frame
 AddImage $layoutMap['0-False'] 0 $first 0
 AddImage $hostMap['A-False-False'] 0 $first 1
 AddImage $hostMap['B-False-False'] 0 $first 2
 T '今日のテーマ' 0 $first 5 107 192 44 '#FF34566A'
 T $plan.scenes[0].headline 0 $first 6 141 341 (Fit $plan.scenes[0].headline 1100 124) '#FF183C49'
+if($plan.scenes[0].subhead){T $plan.scenes[0].subhead 0 $first 7 146 643 (Fit $plan.scenes[0].subhead 1100 52) '#FFF5FAF8'}
 AddAudio $chime 0 7 21 38
 $checks=@()
 for($i=0;$i -lt $plan.scenes.Count;$i++){
@@ -289,7 +319,7 @@ for($i=0;$i -lt $plan.scenes.Count;$i++){
   if($split -lt $end){AddImage $layoutMap["$i-True"] $split ($end-$split) 0}
   T $sc.chapter $start $len 4 108 158 31 '#FF416477'
   $hsize=Fit $sc.headline 1170 63
-  T $sc.headline $start $len 5 108 205 $hsize '#FF173748'
+  if($sc.layout -notin @('opening','takeaway')){T $sc.headline $start $len 5 108 205 $hsize '#FF173748'}
   switch($sc.layout){
     'opening'{
       T $sc.headline $start $len 6 145 344 (Fit $sc.headline 1100 112) '#FF173748'
@@ -385,6 +415,21 @@ function Test-BroadcastRender {
       if($panel.R -lt 180 -or $panel.G -lt 180 -or $white -lt 40){throw "Missing content panel or dialogue at scene $($check.index)"}
       $sceneResults+=@{index=$check.index;layout=$check.layout;caption_pixels=$white;panel_rgb=@($panel.R,$panel.G,$panel.B)}
     }finally{$b.Dispose()}
+    if($check.layout -eq 'chart'){
+      $b=[System.Drawing.Bitmap]::new($p)
+      try{
+        $sc=$plan.scenes[$check.index]
+        for($j=0;$j -lt 2;$j++){
+          $expected=[math]::Round(800*$sc.bars[$j].value/$sc.bars[$j].max)
+          $count=0
+          for($x=380;$x -lt 1180;$x++){
+            $px=$b.GetPixel($x,(385+$j*200))
+            if($px.R -lt 140 -and $px.G -gt 95 -and $px.B -gt 85){$count++}
+          }
+          if([math]::Abs($count-$expected) -gt 12){throw "Chart geometry mismatch: expected $expected pixels, got $count"}
+        }
+      }finally{$b.Dispose()}
+    }
     if($check.layout -eq 'quiz'){
       $reveal=Join-Path $evidence ("broadcast-reveal-"+$check.index+".png")
       & $qaFfmpeg -v error -xerror -ss ($check.reveal+.4) -i $mp4 -map 0:v:0 -frames:v 1 -y $reveal
