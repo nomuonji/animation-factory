@@ -306,9 +306,8 @@ public static class YmmProbeMouse {
       }
       ClickElement $outButton
       Mark 'native UI save dialog'
-      # The recorded Save dialog is nested in the YMM4 UIA tree rather than
-      # exposed as a desktop child titled "Save". Enumerate owned Win32 windows
-      # and descendants, and identify a file dialog by its actual controls.
+      # Save As is a native dialog, but its Edit/Save controls are absent
+      # from the UIA provider on this runner. Use same-process Win32 handles.
       Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
@@ -319,73 +318,98 @@ public static class YmmProbeWindows {
   [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb,IntPtr l);
   [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h,EnumProc cb,IntPtr l);
   [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
-  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr h);
+  [DllImport("user32.dll")] public static extern int GetDlgCtrlID(IntPtr h);
+  [DllImport("user32.dll")] public static extern IntPtr GetParent(IntPtr h);
+  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h,StringBuilder s,int n);
   [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h,StringBuilder s,int n);
+  [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW",CharSet=CharSet.Unicode)] static extern IntPtr SendText(IntPtr h,uint msg,IntPtr wp,string lp,uint flags,uint ms,out IntPtr result);
+  [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW",CharSet=CharSet.Unicode)] static extern IntPtr ReadText(IntPtr h,uint msg,IntPtr wp,StringBuilder lp,uint flags,uint ms,out IntPtr result);
+  [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h,uint msg,IntPtr w,IntPtr l);
+  [StructLayout(LayoutKind.Sequential)] public struct Rect {public int Left,Top,Right,Bottom;}
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h,out Rect r);
+  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h,IntPtr dc,uint flags);
+  public static uint Pid(IntPtr h){uint p;GetWindowThreadProcessId(h,out p);return p;}
+  public static string Class(IntPtr h){var s=new StringBuilder(256);GetClassName(h,s,256);return s.ToString();}
+  public static string Title(IntPtr h){var s=new StringBuilder(512);GetWindowText(h,s,512);return s.ToString();}
+  public static IntPtr[] Children(IntPtr h){var list=new List<IntPtr>();EnumChildWindows(h,(c,l)=>{list.Add(c);return true;},IntPtr.Zero);return list.ToArray();}
   public static IntPtr[] Dialogs(uint pid) {
     var result=new HashSet<IntPtr>();
-    EnumProc check=(h,l)=>{uint p; GetWindowThreadProcessId(h,out p);
-      if(p==pid && IsWindowVisible(h)) {var c=new StringBuilder(256);GetClassName(h,c,256);if(c.ToString()=="#32770")result.Add(h);}return true;};
-    EnumWindows((h,l)=>{check(h,l);uint p;GetWindowThreadProcessId(h,out p);if(p==pid)EnumChildWindows(h,check,IntPtr.Zero);return true;},IntPtr.Zero);
+    EnumProc check=(h,l)=>{if(Pid(h)==pid && IsWindowVisible(h) && Class(h)=="#32770")result.Add(h);return true;};
+    EnumWindows((h,l)=>{check(h,l);if(Pid(h)==pid)EnumChildWindows(h,check,IntPtr.Zero);return true;},IntPtr.Zero);
     return new List<IntPtr>(result).ToArray();
   }
-  public static string Title(IntPtr h){var s=new StringBuilder(512);GetWindowText(h,s,512);return s.ToString();}
+  public static bool IsFilename(IntPtr h,IntPtr root){
+    if(Class(h)!="Edit")return false;
+    int id=GetDlgCtrlID(h);
+    if(id==1152)return true; // classic edt1
+    for(IntPtr p=GetParent(h);p!=IntPtr.Zero && p!=root;p=GetParent(p)){
+      if(GetDlgCtrlID(p)==1148 && (Class(p)=="ComboBoxEx32" || Class(p)=="ComboBox"))return true; // cmb13
+    }
+    return id==1001;
+  }
+  public static string SetAndRead(IntPtr h,string text){
+    IntPtr r;
+    if(SendText(h,0x000C,IntPtr.Zero,text,2,3000,out r)==IntPtr.Zero || r==IntPtr.Zero)throw new InvalidOperationException("WM_SETTEXT failed");
+    var buf=new StringBuilder(4096);
+    if(ReadText(h,0x000D,(IntPtr)buf.Capacity,buf,2,3000,out r)==IntPtr.Zero)throw new InvalidOperationException("WM_GETTEXT failed");
+    return buf.ToString();
+  }
 }
 '@
       $until=(Get-Date).AddSeconds(30)
-      $save=$null
-      $edit=$null
-      $saveButton=$null
-      $value=$null
-      $dialogLog=Join-Path $evidence 'save-dialog.jsonl'
+      $save=[IntPtr]::Zero
+      $edit=[IntPtr]::Zero
+      $saveButton=[IntPtr]::Zero
+      $dialogLog=Join-Path $evidence 'save-dialog-native.jsonl'
+      function SaveWindowEvidence($hwnd,$filename){
+        try {
+          $rect=[YmmProbeWindows+Rect]::new()
+          if(![YmmProbeWindows]::GetWindowRect($hwnd,[ref]$rect)){return}
+          $w=$rect.Right-$rect.Left;$h=$rect.Bottom-$rect.Top
+          if($w -lt 1 -or $h -lt 1 -or $w -gt 4096 -or $h -gt 4096){return}
+          $bmp=[System.Drawing.Bitmap]::new($w,$h)
+          $g=[System.Drawing.Graphics]::FromImage($bmp)
+          try {
+            $dc=$g.GetHdc()
+            try {$ok=[YmmProbeWindows]::PrintWindow($hwnd,$dc,2)}finally{$g.ReleaseHdc($dc)}
+            if($ok){$bmp.Save((Join-Path $evidence $filename),[System.Drawing.Imaging.ImageFormat]::Png)}
+          }finally{$g.Dispose();$bmp.Dispose()}
+        }catch{Write-Host "Window capture failed: $($_.Exception.GetType().Name)"}
+      }
       do {
         $candidates=@()
         foreach($hwnd in [YmmProbeWindows]::Dialogs([uint32]$process.Id)){
-          try {
-            $dialog=[System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
-            $nodes=$dialog.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
-            $info=@()
-            $edits=@()
-            $buttons=@()
-            $labels=@()
-            foreach($n in $nodes){
-              try {
-                $type=$n.Current.ControlType.ProgrammaticName
-                $id=$n.Current.AutomationId
-                $name=$n.Current.Name
-                if($type -match 'Edit|Button|Text|ComboBox'){$info+=@{type=$type;id=$id;name=$name;enabled=$n.Current.IsEnabled;offscreen=$n.Current.IsOffscreen}}
-                if($type -eq 'ControlType.Text'){$labels+=,$name}
-                if($type -eq 'ControlType.Edit' -and $n.Current.IsEnabled -and $id -eq '1001'){$edits+=,$n}
-                if($type -eq 'ControlType.Button' -and $n.Current.IsEnabled -and $id -eq '1'){$buttons+=,$n}
-              }catch{}
-            }
-            @{title=[YmmProbeWindows]::Title($hwnd);hwnd=$hwnd.ToInt64();elements=$info} | ConvertTo-Json -Depth 6 -Compress | Add-Content $dialogLog -Encoding utf8
-            if(($labels -match '^(File name:|ファイル名[:：]?)$').Count -gt 0 -and ($labels -match '^(Save as type:|ファイルの種類[:：]?)$').Count -gt 0 -and $edits.Count -eq 1 -and $buttons.Count -eq 1){
-              $v=$null
-              if($edits[0].TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern,[ref]$v)){
-                $candidates+=@{dialog=$dialog;edit=$edits[0];button=$buttons[0];value=$v}
-              }
-            }
-          }catch{}
+          $title=[YmmProbeWindows]::Title($hwnd)
+          $children=@([YmmProbeWindows]::Children($hwnd) | Where-Object {[YmmProbeWindows]::Pid($_) -eq $process.Id})
+          $info=@(foreach($h in $children){
+            @{hwnd=$h.ToInt64();id=[YmmProbeWindows]::GetDlgCtrlID($h);class=[YmmProbeWindows]::Class($h);text=[YmmProbeWindows]::Title($h);visible=[YmmProbeWindows]::IsWindowVisible($h);enabled=[YmmProbeWindows]::IsWindowEnabled($h)}
+          })
+          @{title=$title;hwnd=$hwnd.ToInt64();enabled=[YmmProbeWindows]::IsWindowEnabled($hwnd);foreground=([YmmProbeWindows]::GetForegroundWindow() -eq $hwnd);children=$info} | ConvertTo-Json -Depth 5 -Compress | Add-Content $dialogLog -Encoding utf8
+          if($title -notmatch '^(Save As|名前を付けて保存)$' -or ![YmmProbeWindows]::IsWindowEnabled($hwnd)){continue}
+          $available=@($children | Where-Object {[YmmProbeWindows]::IsWindowVisible($_) -and [YmmProbeWindows]::IsWindowEnabled($_)})
+          $edits=@($available | Where-Object {[YmmProbeWindows]::IsFilename($_,$hwnd)})
+          $buttons=@($available | Where-Object {[YmmProbeWindows]::Class($_) -eq 'Button' -and [YmmProbeWindows]::GetDlgCtrlID($_) -eq 1 -and [YmmProbeWindows]::Title($_) -match '^(&?Save|保存(\(&S\))?)$'})
+          if($edits.Count -eq 1 -and $buttons.Count -eq 1){$candidates+=@{dialog=$hwnd;edit=$edits[0];button=$buttons[0]}}
         }
         if($candidates.Count -eq 1){
           $save=$candidates[0].dialog
           $edit=$candidates[0].edit
           $saveButton=$candidates[0].button
-          $value=$candidates[0].value
           break
         }
         Start-Sleep -Milliseconds 700
       }while((Get-Date) -lt $until)
-      LogExportUi
-      if(!$save){
+      if($save -eq [IntPtr]::Zero){
+        foreach($hwnd in [YmmProbeWindows]::Dialogs([uint32]$process.Id)){SaveWindowEvidence $hwnd ("dialog-"+$hwnd.ToInt64()+".png")}
         if(Test-Path $dialogLog){Get-Content $dialogLog -Tail 2 | Write-Host}
-        throw 'Native save dialog or unique filename controls not found'
+        throw 'Native Win32 Save As controls unavailable or blocked by another dialog'
       }
-      $value.SetValue($mp4)
-      if($value.Current.Value -ne $mp4){throw 'Save path readback mismatch'}
-      Write-Host 'Native save filename readback verified'
-      ClickElement $saveButton
+      if([YmmProbeWindows]::SetAndRead($edit,$mp4) -cne $mp4){throw 'Save path readback mismatch'}
+      Write-Host 'Native Win32 save filename readback verified'
+      if(![YmmProbeWindows]::PostMessage($saveButton,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)){throw 'Native Save button click failed'}
       Mark 'native UI encoding'
       $until=(Get-Date).AddSeconds(150)
       $previous=-1
