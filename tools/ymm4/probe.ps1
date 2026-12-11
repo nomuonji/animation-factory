@@ -296,6 +296,10 @@ public static class YmmProbeWindows {
     $project | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $evidence 'project-info.json')
     $fps=[int]$project.fps
     if($fps -lt 1 -or $fps -gt 120){throw 'Native FPS was not detected'}
+    $state.profile=if($env:YMM4_PROBE_PROFILE -in @('baseline','craft')){$env:YMM4_PROBE_PROFILE}else{'production'}
+    if($state.profile -eq 'production'){
+      . (Join-Path $PSScriptRoot 'production.ps1')
+    }else{
     Mark 'add native timeline text'
     $first=Api POST 'items/text' @{frame=0;layer=0;length=$fps;text='YMM4'}
     # The fresh YMM4 project displays a six-second minimum timeline.
@@ -308,7 +312,6 @@ public static class YmmProbeWindows {
     if($expected.Count -ne 2 -or $expected[0].text -ne 'YMM4' -or $expected[0].frame -ne 0 -or $expected[0].length -ne $fps -or $expected[1].text -ne 'クラウド編集' -or $expected[1].frame -ne $fps -or $expected[1].length -ne 5*$fps){throw 'Native timeline readback differs from fixture'}
     $state.expected_duration_seconds=6
     # Keep the original reproducible smoke fixture available explicitly.
-    $state.profile=if($env:YMM4_PROBE_PROFILE -eq 'baseline'){'baseline'}else{'craft'}
     if($state.profile -eq 'craft'){
       Mark 'native text styling and motion'
       function Item([string]$id){
@@ -405,6 +408,7 @@ public static class YmmProbeWindows {
       $savedFx=@($saved[0]['VideoEffects'] | Where-Object {$_['$type'] -match '^YukkuriMovieMaker\.Project\.Effects\.HalfToneShadowEffect,'})
       if($savedFx.Count -ne 1 -or $savedFx[0]['Color'] -ne '#FF00D8FF' -or $savedFx[0]['X']['Values'][0]['Value'] -ne 32 -or $savedFx[0]['Y']['Values'][0]['Value'] -ne 28 -or !$saved[0]['Bold'] -or $saved[0]['FontSize']['Values'][0]['Value'] -ne 112){throw 'Native style/effect roundtrip mismatch'}
       $state.native_motion_verified=$true
+    }
     }
     Mark 'native MP4 export'
     $mp4=Join-Path $evidence 'native.mp4'
@@ -710,6 +714,9 @@ public static class YmmProbeMouse {
       $state.qa.motion=@{start=$start;middle=$middle;shift_px=($middle.center-$start.center)}
       if($state.qa.motion.shift_px -lt 120){throw 'Rendered caption did not move sufficiently to the right'}
       if($start.cyan_pixels -lt 10 -or $middle.cyan_pixels -lt 10){throw 'Configured cyan native shadow is not visible in output pixels'}
+    }
+    if($state.profile -eq 'production'){
+      Test-ProductionRender
     }
     $state.mp4_sha256=(Get-FileHash $mp4).Hash
     $state.success=$true
