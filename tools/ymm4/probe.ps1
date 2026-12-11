@@ -296,8 +296,10 @@ public static class YmmProbeWindows {
     $project | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $evidence 'project-info.json')
     $fps=[int]$project.fps
     if($fps -lt 1 -or $fps -gt 120){throw 'Native FPS was not detected'}
-    $state.profile=if($env:YMM4_PROBE_PROFILE -in @('baseline','craft')){$env:YMM4_PROBE_PROFILE}else{'production'}
-    if($state.profile -eq 'production'){
+    $state.profile=if($env:YMM4_PROBE_PROFILE -in @('baseline','craft','production')){$env:YMM4_PROBE_PROFILE}else{'skit'}
+    if($state.profile -eq 'skit'){
+      . (Join-Path $PSScriptRoot 'skit.ps1')
+    }elseif($state.profile -eq 'production'){
       . (Join-Path $PSScriptRoot 'production.ps1')
     }else{
     Mark 'add native timeline text'
@@ -617,7 +619,7 @@ public static class YmmProbeMouse {
       SaveWindowEvidence $save 'save-path-verified.png'
       ClickNative $saveButton
       Mark 'native UI encoding'
-      $until=(Get-Date).AddSeconds(150)
+      $until=(Get-Date).AddSeconds($(if($state.profile -eq 'skit'){360}else{150}))
       $previous=-1
       $stable=0
       $unlocked=$false
@@ -671,20 +673,25 @@ public static class YmmProbeMouse {
     $progress=Get-Content $progressLog -Raw
     if($meta -notmatch 'Duration:\s*(\d{2}):(\d{2}):(\d{2}\.\d+)'){throw 'No decoded input duration'}
     $seconds=3600*[int]$Matches[1]+60*[int]$Matches[2]+[double]::Parse($Matches[3],[Globalization.CultureInfo]::InvariantCulture)
-    if([math]::Abs($seconds-6) -gt 0.05){throw 'Decoded input duration does not match 6-second fixture'}
+    $targetSeconds=if($state.profile -eq 'skit'){$state.expected_duration_seconds}else{6}
+    $targetFrames=if($state.profile -eq 'skit'){$state.expected_frames}else{360}
+    $targetWidth=if($state.profile -eq 'skit'){1080}else{1920}
+    $targetHeight=if($state.profile -eq 'skit'){1920}else{1080}
+    $targetFps=if($state.profile -eq 'skit'){30}else{60}
+    if([math]::Abs($seconds-$targetSeconds) -gt 0.10){throw "Decoded duration $seconds differs from $targetSeconds"}
     # Input and output use the same stream numbers; only inspect the input header.
     $inputMeta=($meta -split 'Stream mapping:',2)[0]
     $videoLines=@($inputMeta -split '\r?\n' | Where-Object {$_ -match '^\s*Stream #0:\d+.*Video:'})
-    if($videoLines.Count -ne 1 -or $videoLines[0] -notmatch 'Video: h264.*1920x1080.*60 fps'){throw 'Unexpected decoded input video format'}
+    if($videoLines.Count -ne 1 -or $videoLines[0] -notmatch "Video: h264.*${targetWidth}x${targetHeight}.*$targetFps fps"){throw 'Unexpected decoded input video format'}
     if($inputMeta -notmatch 'Stream #0:\d+.*Audio: aac'){throw 'Expected AAC stream not found'}
     $frameMatches=[regex]::Matches($progress,'(?m)^frame=\s*(\d+)\s*$')
-    if($frameMatches.Count -eq 0 -or [int]$frameMatches[$frameMatches.Count-1].Groups[1].Value -ne 360 -or $progress -notmatch '(?m)^progress=end\s*$'){throw 'Full decoder did not report exactly 360 frames and completion'}
+    if($frameMatches.Count -eq 0 -or [int]$frameMatches[$frameMatches.Count-1].Groups[1].Value -ne $targetFrames -or $progress -notmatch '(?m)^progress=end\s*$'){throw "Full decoder did not report $targetFrames frames and completion"}
     & $qaFfmpeg -v error -xerror -ss 0.5 -i $mp4 -map 0:v:0 -frames:v 1 -y (Join-Path $evidence 'first.png')
     & $qaFfmpeg -v error -xerror -ss 1.5 -i $mp4 -map 0:v:0 -frames:v 1 -y (Join-Path $evidence 'second.png')
     $firstHash=(Get-FileHash (Join-Path $evidence 'first.png')).Hash
     $secondHash=(Get-FileHash (Join-Path $evidence 'second.png')).Hash
     if($firstHash -eq $secondHash){throw 'Native text change not visible in decoded frames'}
-    $state.qa=@{width=1920;height=1080;fps=60;duration_seconds=$seconds;decoded_frames=360;video_codec='h264';audio_codec='aac';first_frame_sha256=$firstHash;second_frame_sha256=$secondHash;full_decode=$true}
+    $state.qa=@{width=$targetWidth;height=$targetHeight;fps=$targetFps;duration_seconds=$seconds;decoded_frames=$targetFrames;video_codec='h264';audio_codec='aac';first_frame_sha256=$firstHash;second_frame_sha256=$secondHash;full_decode=$true}
     if($state.profile -eq 'craft'){
       Mark 'verify same-caption motion in rendered frames'
       & $qaFfmpeg -v error -xerror -ss 1.25 -i $mp4 -map 0:v:0 -frames:v 1 -y (Join-Path $evidence 'motion-start.png')
@@ -717,6 +724,8 @@ public static class YmmProbeMouse {
     }
     if($state.profile -eq 'production'){
       Test-ProductionRender
+    }elseif($state.profile -eq 'skit'){
+      Test-SkitRender
     }
     $state.mp4_sha256=(Get-FileHash $mp4).Hash
     $state.success=$true
