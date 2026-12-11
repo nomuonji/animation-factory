@@ -306,24 +306,85 @@ public static class YmmProbeMouse {
       }
       ClickElement $outButton
       Mark 'native UI save dialog'
+      # The recorded Save dialog is nested in the YMM4 UIA tree rather than
+      # exposed as a desktop child titled "Save". Enumerate owned Win32 windows
+      # and descendants, and identify a file dialog by its actual controls.
+      Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class YmmProbeWindows {
+  delegate bool EnumProc(IntPtr hwnd, IntPtr lparam);
+  [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb,IntPtr l);
+  [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h,EnumProc cb,IntPtr l);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
+  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h,StringBuilder s,int n);
+  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h,StringBuilder s,int n);
+  public static IntPtr[] Dialogs(uint pid) {
+    var result=new HashSet<IntPtr>();
+    EnumProc check=(h,l)=>{uint p; GetWindowThreadProcessId(h,out p);
+      if(p==pid && IsWindowVisible(h)) {var c=new StringBuilder(256);GetClassName(h,c,256);if(c.ToString()=="#32770")result.Add(h);}return true;};
+    EnumWindows((h,l)=>{check(h,l);uint p;GetWindowThreadProcessId(h,out p);if(p==pid)EnumChildWindows(h,check,IntPtr.Zero);return true;},IntPtr.Zero);
+    return new List<IntPtr>(result).ToArray();
+  }
+  public static string Title(IntPtr h){var s=new StringBuilder(512);GetWindowText(h,s,512);return s.ToString();}
+}
+'@
       $until=(Get-Date).AddSeconds(30)
       $save=$null
+      $edit=$null
+      $saveButton=$null
+      $value=$null
+      $dialogLog=Join-Path $evidence 'save-dialog.jsonl'
       do {
-        $cond=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)
-        $dialogs=@($desktop.FindAll([System.Windows.Automation.TreeScope]::Children,$cond) | Where-Object {$_.Current.ClassName -eq '#32770' -and $_.Current.Name -match 'Save|名前を付けて保存|保存'})
-        if($dialogs.Count -eq 1){$save=$dialogs[0];break}
-        Start-Sleep -Milliseconds 500
+        $candidates=@()
+        foreach($hwnd in [YmmProbeWindows]::Dialogs([uint32]$process.Id)){
+          try {
+            $dialog=[System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
+            $nodes=$dialog.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
+            $info=@()
+            $edits=@()
+            $buttons=@()
+            $labels=@()
+            foreach($n in $nodes){
+              try {
+                $type=$n.Current.ControlType.ProgrammaticName
+                $id=$n.Current.AutomationId
+                $name=$n.Current.Name
+                if($type -match 'Edit|Button|Text|ComboBox'){$info+=@{type=$type;id=$id;name=$name;enabled=$n.Current.IsEnabled;offscreen=$n.Current.IsOffscreen}}
+                if($type -eq 'ControlType.Text'){$labels+=,$name}
+                if($type -eq 'ControlType.Edit' -and $n.Current.IsEnabled -and $id -eq '1001'){$edits+=,$n}
+                if($type -eq 'ControlType.Button' -and $n.Current.IsEnabled -and $id -eq '1'){$buttons+=,$n}
+              }catch{}
+            }
+            @{title=[YmmProbeWindows]::Title($hwnd);hwnd=$hwnd.ToInt64();elements=$info} | ConvertTo-Json -Depth 6 -Compress | Add-Content $dialogLog -Encoding utf8
+            if(($labels -match '^(File name:|ファイル名[:：]?)$').Count -gt 0 -and ($labels -match '^(Save as type:|ファイルの種類[:：]?)$').Count -gt 0 -and $edits.Count -eq 1 -and $buttons.Count -eq 1){
+              $v=$null
+              if($edits[0].TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern,[ref]$v)){
+                $candidates+=@{dialog=$dialog;edit=$edits[0];button=$buttons[0];value=$v}
+              }
+            }
+          }catch{}
+        }
+        if($candidates.Count -eq 1){
+          $save=$candidates[0].dialog
+          $edit=$candidates[0].edit
+          $saveButton=$candidates[0].button
+          $value=$candidates[0].value
+          break
+        }
+        Start-Sleep -Milliseconds 700
       }while((Get-Date) -lt $until)
       LogExportUi
-      if(!$save){throw 'Native save dialog not found'}
-      $editCond=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty,'1001')
-      $edit=$save.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$editCond)
-      $value=$null
-      if(!$edit -or !$edit.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern,[ref]$value)){throw 'Native filename field not found'}
+      if(!$save){
+        if(Test-Path $dialogLog){Get-Content $dialogLog -Tail 2 | Write-Host}
+        throw 'Native save dialog or unique filename controls not found'
+      }
       $value.SetValue($mp4)
       if($value.Current.Value -ne $mp4){throw 'Save path readback mismatch'}
-      $saveButton=$save.FindFirst([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty,'1'))
-      if(!$saveButton){throw 'Save button not found'}
+      Write-Host 'Native save filename readback verified'
       ClickElement $saveButton
       Mark 'native UI encoding'
       $until=(Get-Date).AddSeconds(150)
