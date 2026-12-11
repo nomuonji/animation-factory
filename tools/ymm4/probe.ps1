@@ -337,20 +337,16 @@ public static class YmmProbeWindows {
       Mark 'native effect inventory'
       $effectList=Api GET 'effects/list'
       $effectList | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'effects-list.json')
-      $effect=$null
-      foreach($name in @('ShadowEffect','DropShadowEffect','OutlineEffect','GlowEffect','BlurEffect')){
-        $found=@($effectList.effects | Where-Object {$_.fullName -ceq $name})
-        if($found.Count -eq 1){$effect=$found[0];break}
-      }
-      if(!$effect){
-        Write-Host (($effectList.effects | ForEach-Object {$_.fullName}) -join ', ')
-        throw 'No unambiguous supported built-in effect discovered'
-      }
-      $effectResult=Api POST 'items/effect/video' @{frame=$fps;layer=0;effect=$effect.fullName}
+      # The previous live readback identified the actual native type.
+      # Pass its fully qualified name to avoid substring collisions.
+      $effectName='YukkuriMovieMaker.Project.Effects.HalfToneShadowEffect'
+      if(@($effectList.effects | Where-Object {$_.fullName -ceq 'HalfToneShadowEffect'}).Count -ne 1){throw 'Observed built-in effect not discoverable'}
+      $effectResult=Api POST 'items/effect/video' @{frame=$fps;layer=0;effect=$effectName}
       $effectRead=Api GET "items/effects?frame=$fps&layer=0"
       $effectRead | ConvertTo-Json -Depth 30 | Set-Content (Join-Path $evidence 'effect-readback.json')
-      if(($effectRead | ConvertTo-Json -Depth 30) -notmatch [regex]::Escape($effect.fullName)){throw 'Effect attachment not verified'}
-      $state.native_effect_attached=$effect.fullName
+      $attached=@($effectRead.effects.VideoEffects | Where-Object {$_.fullType -ceq $effectName})
+      if($attached.Count -ne 1){throw 'Exact native effect attachment not verified'}
+      $state.native_effect_attached=$effectName
       Mark 'save native editable project'
       $baseProject=Join-Path $evidence 'base.ymmp'
       $saveResult=Api POST 'project/save-as' @{path=$baseProject;overwrite=$false}
@@ -374,8 +370,14 @@ public static class YmmProbeWindows {
       # YMM4's standard linear movement uses two native endpoint values.
       # No inserted shared midpoint is required for this test.
       $x=$textItem['X']
-      $x['Values']=@(@{Value=-460.0},@{Value=460.0})
+      $x['Values']=@(@{Value=-460.0},@{Value=180.0})
       $x['AnimationType']='直線移動'
+      $fx=@($textItem['VideoEffects'] | Where-Object {$_['$type'] -match '^YukkuriMovieMaker\.Project\.Effects\.HalfToneShadowEffect,'})
+      if($fx.Count -ne 1){throw 'Exact saved native effect not found'}
+      $fx[0]['X']['Values'][0]['Value']=32.0
+      $fx[0]['Y']['Values'][0]['Value']=28.0
+      $fx[0]['Color']='#FF00D8FF'
+      $fx[0]['Distance']['Values'][0]['Value']=8.0
       $state.motion_mode='native-project-linear'
       $newProject=Join-Path $evidence 'craft.ymmp'
       $rawProject | ConvertTo-Json -Depth 100 | Set-Content $newProject -Encoding utf8
@@ -386,8 +388,12 @@ public static class YmmProbeWindows {
       $after | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'animated-items.json')
       $moved=@($after.items | Where-Object {$_.text -ceq 'クラウド編集' -and $_.frame -eq $fps})
       if($moved.Count -ne 1 -or $moved[0].length -ne 5*$fps){throw 'Animated project did not open with expected caption'}
-      $curve=Api GET "items/keyframes?item_id=$($moved[0].item_id)&prop=X"
+      # This MCP's inventory reader rejects the legitimate two-endpoint
+      # layout (no intermediate points). Record its response, but verify
+      # the actual host serialization and the decoded movement instead.
+      $curve=Invoke-RestMethod -Uri "$($c.api_base)/items/keyframes?item_id=$($moved[0].item_id)&prop=X" -Headers $headers -TimeoutSec 15
       $curve | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'motion-readback.json')
+      if($curve.success -eq $false -and $curve.error_code -ne 'ANIMATION_INVENTORY_INCOMPLETE'){throw "Unexpected animation inspection failure: $($curve.error_code)"}
       # A linear two-value animation can have no explicit intermediate frames.
       # Re-save and verify both endpoints and interpolation survived import.
       $roundtrip=Join-Path $evidence 'craft-roundtrip.ymmp'
@@ -395,7 +401,9 @@ public static class YmmProbeWindows {
       if(!(Test-Path $roundtrip)){throw 'Animated project roundtrip missing'}
       $roundtripDoc=Get-Content $roundtrip -Raw | ConvertFrom-Json -AsHashtable -Depth 100
       $saved=@(FindTextItem $roundtripDoc)
-      if($saved.Count -ne 1 -or $saved[0]['X']['AnimationType'] -ne '直線移動' -or $saved[0]['X']['Values'].Count -ne 2 -or $saved[0]['X']['Values'][0]['Value'] -ne -460 -or $saved[0]['X']['Values'][1]['Value'] -ne 460){throw 'Native animated project roundtrip mismatch'}
+      if($saved.Count -ne 1 -or $saved[0]['X']['AnimationType'] -ne '直線移動' -or $saved[0]['X']['Values'].Count -ne 2 -or $saved[0]['X']['Values'][0]['Value'] -ne -460 -or $saved[0]['X']['Values'][1]['Value'] -ne 180){throw 'Native animated project roundtrip mismatch'}
+      $savedFx=@($saved[0]['VideoEffects'] | Where-Object {$_['$type'] -match '^YukkuriMovieMaker\.Project\.Effects\.HalfToneShadowEffect,'})
+      if($savedFx.Count -ne 1 -or $savedFx[0]['Color'] -ne '#FF00D8FF' -or $savedFx[0]['X']['Values'][0]['Value'] -ne 32 -or $savedFx[0]['Y']['Values'][0]['Value'] -ne 28 -or !$saved[0]['Bold'] -or $saved[0]['FontSize']['Values'][0]['Value'] -ne 112){throw 'Native style/effect roundtrip mismatch'}
       $state.native_motion_verified=$true
     }
     Mark 'native MP4 export'
@@ -683,23 +691,25 @@ public static class YmmProbeMouse {
       function ForegroundBounds([string]$p){
         $bmp=[System.Drawing.Bitmap]::new($p)
         try{
-          $min=$bmp.Width;$max=-1;$n=0
+          $min=$bmp.Width;$max=-1;$n=0;$cyan=0
           for($y=0;$y -lt $bmp.Height;$y+=3){
             for($x=0;$x -lt $bmp.Width;$x+=3){
               $pixel=$bmp.GetPixel($x,$y)
+              if($pixel.R -lt 80 -and $pixel.G -gt 100 -and $pixel.B -gt 150){$cyan++}
               if($pixel.R -gt 180 -and $pixel.G -gt 180 -and $pixel.B -gt 180){
                 $min=[math]::Min($min,$x);$max=[math]::Max($max,$x);$n++
               }
             }
           }
           if($n -lt 20){throw 'No visible text foreground in motion sample'}
-          return @{left=$min;right=$max;center=($min+$max)/2;pixels=$n}
+          return @{left=$min;right=$max;center=($min+$max)/2;pixels=$n;cyan_pixels=$cyan}
         }finally{$bmp.Dispose()}
       }
       $start=ForegroundBounds (Join-Path $evidence 'motion-start.png')
       $middle=ForegroundBounds (Join-Path $evidence 'motion-middle.png')
       $state.qa.motion=@{start=$start;middle=$middle;shift_px=($middle.center-$start.center)}
       if($state.qa.motion.shift_px -lt 120){throw 'Rendered caption did not move sufficiently to the right'}
+      if($start.cyan_pixels -lt 10 -or $middle.cyan_pixels -lt 10){throw 'Configured cyan native shadow is not visible in output pixels'}
     }
     $state.mp4_sha256=(Get-FileHash $mp4).Hash
     $state.success=$true
