@@ -228,7 +228,7 @@
     },
     {
       "theme": "paper",
-      "hosts": "corners",
+      "hosts": "none",
       "transition": "cut",
       "chapter": "図解",
       "lines": [
@@ -294,7 +294,8 @@
           "x": 1020,
           "y": 300,
           "size": 142,
-          "style": "ink"
+          "style": "ink",
+          "endLine": 0
         },
         {
           "type": "text",
@@ -320,6 +321,16 @@
           "type": "sound",
           "name": "tick",
           "line": 1
+        },
+        {
+          "type": "text",
+          "text": "11人",
+          "x": 1020,
+          "y": 300,
+          "size": 142,
+          "style": "ink",
+          "line": 1,
+          "motion": "pop"
         }
       ]
     },
