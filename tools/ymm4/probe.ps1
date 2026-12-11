@@ -296,8 +296,10 @@ public static class YmmProbeWindows {
     $project | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $evidence 'project-info.json')
     $fps=[int]$project.fps
     if($fps -lt 1 -or $fps -gt 120){throw 'Native FPS was not detected'}
-    $state.profile=if($env:YMM4_PROBE_PROFILE -in @('baseline','craft','production')){$env:YMM4_PROBE_PROFILE}else{'skit'}
-    if($state.profile -eq 'skit'){
+    $state.profile=if($env:YMM4_PROBE_PROFILE -in @('baseline','craft','production','skit')){$env:YMM4_PROBE_PROFILE}else{'broadcast'}
+    if($state.profile -eq 'broadcast'){
+      . (Join-Path $PSScriptRoot 'broadcast.ps1')
+    }elseif($state.profile -eq 'skit'){
       . (Join-Path $PSScriptRoot 'skit.ps1')
     }elseif($state.profile -eq 'production'){
       . (Join-Path $PSScriptRoot 'production.ps1')
@@ -619,7 +621,7 @@ public static class YmmProbeMouse {
       SaveWindowEvidence $save 'save-path-verified.png'
       ClickNative $saveButton
       Mark 'native UI encoding'
-      $until=(Get-Date).AddSeconds($(if($state.profile -eq 'skit'){360}else{150}))
+      $until=(Get-Date).AddSeconds($(if($state.profile -in @('skit','broadcast')){360}else{150}))
       $previous=-1
       $stable=0
       $unlocked=$false
@@ -673,11 +675,11 @@ public static class YmmProbeMouse {
     $progress=Get-Content $progressLog -Raw
     if($meta -notmatch 'Duration:\s*(\d{2}):(\d{2}):(\d{2}\.\d+)'){throw 'No decoded input duration'}
     $seconds=3600*[int]$Matches[1]+60*[int]$Matches[2]+[double]::Parse($Matches[3],[Globalization.CultureInfo]::InvariantCulture)
-    $targetSeconds=if($state.profile -eq 'skit'){$state.expected_duration_seconds}else{6}
-    $targetFrames=if($state.profile -eq 'skit'){$state.expected_frames}else{360}
-    $targetWidth=if($state.profile -eq 'skit'){1080}else{1920}
-    $targetHeight=if($state.profile -eq 'skit'){1920}else{1080}
-    $targetFps=if($state.profile -eq 'skit'){30}else{60}
+    $targetSeconds=if($state.profile -in @('skit','broadcast')){$state.expected_duration_seconds}else{6}
+    $targetFrames=if($state.profile -in @('skit','broadcast')){$state.expected_frames}else{360}
+    $targetWidth=if($state.profile -in @('skit','broadcast')){$state.expected_width}else{1920}
+    $targetHeight=if($state.profile -in @('skit','broadcast')){$state.expected_height}else{1080}
+    $targetFps=if($state.profile -in @('skit','broadcast')){$state.expected_fps}else{60}
     if([math]::Abs($seconds-$targetSeconds) -gt 0.10){throw "Decoded duration $seconds differs from $targetSeconds"}
     # Input and output use the same stream numbers; only inspect the input header.
     $inputMeta=($meta -split 'Stream mapping:',2)[0]
@@ -726,6 +728,8 @@ public static class YmmProbeMouse {
       Test-ProductionRender
     }elseif($state.profile -eq 'skit'){
       Test-SkitRender
+    }elseif($state.profile -eq 'broadcast'){
+      Test-BroadcastRender
     }
     $state.mp4_sha256=(Get-FileHash $mp4).Hash
     $state.success=$true
