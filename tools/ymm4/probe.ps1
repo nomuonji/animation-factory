@@ -30,6 +30,36 @@ try {
     if($executables.Count -ne 1){throw 'Expected exactly one official executable'}
     $exe=$executables[0]
     $env:YMM4_PATH=$exe.DirectoryName
+    # Official YMM4 FAQ: download the two resources from the original vendors
+    # into the FFmpeg folder displayed by this pinned version. Do not publish
+    # or repackage these binaries; use only in the disposable runner.
+    Mark 'install official export resources'
+    $ffdir=Join-Path $env:YMM4_PATH 'user/resource/ffmpeg'
+    New-Item -ItemType Directory -Path $ffdir -Force | Out-Null
+    $ffzip=Join-Path $root 'FFmpeg_exe_7_0_0_win64.zip'
+    $ffstage=Join-Path $root 'ffmpeg-official'
+    Invoke-WebRequest -Uri 'https://files.manjubox.net/FFmpeg_exe_7_0_0_win64.zip' -OutFile $ffzip -TimeoutSec 90
+    $state.ffmpeg_archive_sha256=(Get-FileHash $ffzip -Algorithm SHA256).Hash
+    Expand-Archive -LiteralPath $ffzip -DestinationPath $ffstage -Force
+    $ffexe=@(Get-ChildItem $ffstage -Recurse -File -Filter ffmpeg.exe)
+    if($ffexe.Count -ne 1){throw 'Expected a unique official FFmpeg executable'}
+    Copy-Item (Join-Path $ffexe[0].DirectoryName '*') $ffdir -Recurse -Force
+    $h264=Join-Path $root 'openh264-2.4.1-win64.dll.bz2'
+    Invoke-WebRequest -Uri 'https://ciscobinary.openh264.org/openh264-2.4.1-win64.dll.bz2' -OutFile $h264 -TimeoutSec 90
+    $state.openh264_archive_sha256=(Get-FileHash $h264 -Algorithm SHA256).Hash
+    $seven=(Get-Command 7z -ErrorAction SilentlyContinue)
+    $sevenPath=if($seven){$seven.Source}else{'C:\Program Files\7-Zip\7z.exe'}
+    if(!(Test-Path $sevenPath)){throw '7-Zip not installed'}
+    & $sevenPath e $h264 "-o$ffdir" -y
+    $dll=Join-Path $ffdir 'openh264-2.4.1-win64.dll'
+    if(!(Test-Path $dll)){throw 'Cisco OpenH264 DLL missing after extraction'}
+    Move-Item $dll (Join-Path $ffdir 'libopenh264.dll') -Force
+    Push-Location $ffdir
+    try {
+      & (Join-Path $ffdir 'ffmpeg.exe') -version | Set-Content (Join-Path $evidence 'official-ffmpeg-version.txt')
+      & (Join-Path $ffdir 'ffmpeg.exe') -encoders | Set-Content (Join-Path $evidence 'official-ffmpeg-encoders.txt')
+    }finally{Pop-Location}
+    $state.ffmpeg_resources=@(Get-ChildItem $ffdir -File | Select-Object Name,Length)
     Mark 'build and deploy native plugin'
     dotnet build (Join-Path $src 'YMM4McpPlugin/YMM4McpPlugin.csproj') -c Release -p:DeployToYMM4=true
     $plugin=Join-Path $env:YMM4_PATH 'user/plugin/YMM4McpPlugin/YMM4McpPlugin.dll'
@@ -109,6 +139,16 @@ public static class YmmProbeWindows {
   [DllImport("user32.dll")] public static extern int GetDlgCtrlID(IntPtr h);
   [DllImport("user32.dll")] public static extern IntPtr GetParent(IntPtr h);
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  [StructLayout(LayoutKind.Sequential)] public struct Point {public int X,Y;}
+  [StructLayout(LayoutKind.Sequential)] public struct GuiThreadInfo {
+    public uint cbSize,flags;public IntPtr hwndActive,hwndFocus,hwndCapture,hwndMenuOwner,hwndMoveSize,hwndCaret;public Rect rcCaret;
+  }
+  [DllImport("user32.dll")] static extern bool GetGUIThreadInfo(uint thread,ref GuiThreadInfo info);
+  [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(Point p);
+  public static IntPtr FocusedWindow(){
+    var info=new GuiThreadInfo();info.cbSize=(uint)Marshal.SizeOf<GuiThreadInfo>();
+    return GetGUIThreadInfo(0,ref info)?info.hwndFocus:IntPtr.Zero;
+  }
   [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h,StringBuilder s,int n);
   [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h,StringBuilder s,int n);
   [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW",CharSet=CharSet.Unicode)] static extern IntPtr SendText(IntPtr h,uint msg,IntPtr wp,string lp,uint flags,uint ms,out IntPtr result);
@@ -139,6 +179,10 @@ public static class YmmProbeWindows {
   public static string SetAndRead(IntPtr h,string text){
     IntPtr r;
     if(SendText(h,0x000C,IntPtr.Zero,text,2,3000,out r)==IntPtr.Zero || r==IntPtr.Zero)throw new InvalidOperationException("WM_SETTEXT failed");
+    return Read(h);
+  }
+  public static string Read(IntPtr h){
+    IntPtr r;
     var buf=new StringBuilder(4096);
     if(ReadText(h,0x000D,(IntPtr)buf.Capacity,buf,2,3000,out r)==IntPtr.Zero)throw new InvalidOperationException("WM_GETTEXT failed");
     return buf.ToString();
@@ -446,9 +490,29 @@ public static class YmmProbeMouse {
         if(Test-Path $dialogLog){Get-Content $dialogLog -Tail 2 | Write-Host}
         throw 'Native Win32 Save As controls unavailable or blocked by another dialog'
       }
-      if([YmmProbeWindows]::SetAndRead($edit,$mp4) -cne $mp4){throw 'Save path readback mismatch'}
-      Write-Host 'Native Win32 save filename readback verified'
-      if(![YmmProbeWindows]::PostMessage($saveButton,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)){throw 'Native Save button click failed'}
+      function ClickNative($hwnd){
+        if([YmmProbeWindows]::Pid($hwnd) -ne $process.Id -or ![YmmProbeWindows]::IsWindowEnabled($hwnd) -or ![YmmProbeWindows]::IsWindowVisible($hwnd)){throw 'Unsafe native control target'}
+        $rect=[YmmProbeWindows+Rect]::new()
+        if(![YmmProbeWindows]::GetWindowRect($hwnd,[ref]$rect)){throw 'Cannot read native control bounds'}
+        $point=[YmmProbeWindows+Point]::new()
+        $point.X=[int](($rect.Left+$rect.Right)/2)
+        $point.Y=[int](($rect.Top+$rect.Bottom)/2)
+        if([YmmProbeWindows]::WindowFromPoint($point) -ne $hwnd){throw 'Native control is occluded'}
+        if(![YmmProbeMouse]::SetCursorPos($point.X,$point.Y)){throw 'Cannot focus native control'}
+        [YmmProbeMouse]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
+        [YmmProbeMouse]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
+        Start-Sleep -Milliseconds 150
+      }
+      if($mp4 -notmatch '^[A-Za-z]:\\[A-Za-z0-9_.\\-]+\.mp4$'){throw 'Probe output path not safe for keyboard entry'}
+      ClickNative $edit
+      if([YmmProbeWindows]::GetForegroundWindow() -ne $save -or [YmmProbeWindows]::FocusedWindow() -ne $edit){throw 'Filename input does not have focus'}
+      [System.Windows.Forms.SendKeys]::SendWait('^a')
+      [System.Windows.Forms.SendKeys]::SendWait($mp4)
+      Start-Sleep -Milliseconds 300
+      if([YmmProbeWindows]::Read($edit) -cne $mp4){throw 'Keyboard save path readback mismatch'}
+      Write-Host 'Native keyboard save filename readback verified'
+      SaveWindowEvidence $save 'save-path-verified.png'
+      ClickNative $saveButton
       Mark 'native UI encoding'
       $until=(Get-Date).AddSeconds(150)
       $previous=-1
