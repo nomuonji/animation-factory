@@ -36,8 +36,17 @@ try{
   if(!$speakerList){throw 'VOICEVOX engine did not start'}
   $a=@($speakerList | Where-Object name -eq '玄野武宏');$b=@($speakerList | Where-Object name -eq '白上虎太郎')
   if($a.Count -ne 1 -or $b.Count -ne 1){throw 'Expected Japanese speakers unavailable'}
-  $aid=@($a[0].styles | Where-Object name -eq 'ノーマル')[0].id;$bid=@($b[0].styles | Where-Object name -eq 'ノーマル')[0].id
-  if($null -eq $aid -or $null -eq $bid){throw 'Voice style missing'}
+  $speakerList | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'voice-speakers.json')
+  function ChooseStyle($speaker){
+    $styles=@($speaker.styles | Where-Object {$null -ne $_.id -and (!$_.type -or $_.type -eq 'talk')})
+    if(!$styles.Count){throw "No talk style for $($speaker.name)"}
+    $normal=@($styles | Where-Object {$_.name -match '^(ノーマル|普通|通常|normal|Normal)$'})
+    $chosen=if($normal.Count){$normal[0]}else{$styles[0]}
+    Write-Host "Voice: $($speaker.name) / $($chosen.name) / $($chosen.id)"
+    return [int]$chosen.id
+  }
+  $aid=ChooseStyle $a[0];$bid=ChooseStyle $b[0]
+  if($aid -eq $bid){throw 'Speaker IDs unexpectedly identical'}
   $state.speakers=@('VOICEVOX:玄野武宏','VOICEVOX:白上虎太郎')
   $ff=Join-Path $env:YMM4_PATH 'user/resource/ffmpeg/ffmpeg.exe'
   $t=0.75
