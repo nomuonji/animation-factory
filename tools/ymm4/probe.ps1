@@ -164,10 +164,15 @@ try {
     if($fps -lt 1 -or $fps -gt 120){throw 'Native FPS was not detected'}
     Mark 'add native timeline text'
     $first=Api POST 'items/text' @{frame=0;layer=0;length=$fps;text='YMM4'}
-    $second=Api POST 'items/text' @{frame=$fps;layer=0;length=$fps;text='クラウド編集'}
+    # The fresh YMM4 project displays a six-second minimum timeline.
+    # Align the fixture with that observed native duration rather than test
+    # a two-second fixture against a six-second native export.
+    $second=Api POST 'items/text' @{frame=$fps;layer=0;length=(5*$fps);text='クラウド編集'}
     $items=Api GET 'items'
     $items | ConvertTo-Json -Depth 15 | Set-Content (Join-Path $evidence 'items.json')
-    if(($items | ConvertTo-Json -Depth 15) -notmatch 'クラウド編集'){throw 'Native timeline readback did not contain second text'}
+    $expected=@($items.items | Sort-Object frame)
+    if($expected.Count -ne 2 -or $expected[0].text -ne 'YMM4' -or $expected[0].frame -ne 0 -or $expected[0].length -ne $fps -or $expected[1].text -ne 'クラウド編集' -or $expected[1].frame -ne $fps -or $expected[1].length -ne 5*$fps){throw 'Native timeline readback differs from fixture'}
+    $state.expected_duration_seconds=6
     Mark 'native MP4 export'
     $mp4=Join-Path $evidence 'native.mp4'
     $state.export_mode='native-api'
@@ -212,7 +217,18 @@ public static class YmmProbeMouse {
             }catch{}
           }
         }
-        return $results
+        # WPF exposes a popup both under the main window and as a desktop child.
+        # Deduplicate by native UIA identity, not merely the control's name.
+        $seen=@{}
+        foreach($n in $results){
+          try{
+            $key=$n.GetRuntimeId() -join ':'
+            if($key -and !$seen.ContainsKey($key)){
+              $seen[$key]=$true
+              $n
+            }
+          }catch{}
+        }
       }
       function LogExportUi {
         $cond=[System.Windows.Automation.PropertyCondition]::new(
@@ -241,6 +257,30 @@ public static class YmmProbeMouse {
         do {
           $found=@(Elements $type $name)
           if($found.Count -eq 1){return $found[0]}
+          if($found.Count -gt 1){
+            # Some WPF providers return distinct runtime IDs for the same
+            # visible menu item. Require a common physical hit target and
+            # ensure it belongs to this process and the expected command.
+            $hits=@{}
+            foreach($n in $found){
+              try{
+                $pt=$n.GetClickablePoint()
+                $hit=[System.Windows.Automation.AutomationElement]::FromPoint($pt)
+                for($depth=0;$hit -and $depth -lt 6;$depth++){
+                  if($hit.Current.ProcessId -eq $process.Id -and $hit.Current.ControlType.ProgrammaticName -eq "ControlType.$type" -and $hit.Current.Name -match $name){
+                    $id=$hit.GetRuntimeId() -join ':'
+                    if($id){$hits[$id]=$hit}
+                    break
+                  }
+                  $hit=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($hit)
+                }
+              }catch{}
+            }
+            if($hits.Count -eq 1){
+              Write-Host "Resolved duplicated UI representation: $type / $name"
+              return @($hits.Values)[0]
+            }
+          }
           Start-Sleep -Milliseconds 500
         }while((Get-Date) -lt $until)
         LogExportUi
@@ -253,7 +293,7 @@ public static class YmmProbeMouse {
       if($file.TryGetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern,[ref]$expand)){
         $expand.Expand()
       }else{ClickElement $file}
-      $videoOutput=WaitUnique 'MenuItem' '^(Video output|Export video|動画出力)(\s*\([Vv]\))?$'
+      $videoOutput=WaitUnique 'MenuItem' '^Video output$'
       ClickElement $videoOutput
       Start-Sleep -Seconds 1
       LogExportUi
@@ -289,6 +329,7 @@ public static class YmmProbeMouse {
       $until=(Get-Date).AddSeconds(150)
       $previous=-1
       $stable=0
+      $unlocked=$false
       do {
         Start-Sleep -Seconds 2
         if(Test-Path $mp4){
@@ -299,13 +340,14 @@ public static class YmmProbeMouse {
             try{
               $handle=[IO.File]::Open($mp4,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None)
               $handle.Dispose()
+              $unlocked=$true
               break
             }catch{}
           }
         }
       }while((Get-Date) -lt $until)
       LogExportUi
-      if($stable -lt 3 -or !(Test-Path $mp4)){throw 'Native UI export did not produce a stable file'}
+      if(!$unlocked -or $stable -lt 3 -or !(Test-Path $mp4)){throw 'Native UI export did not produce a stable file'}
     }elseif($job.status -ne 'completed' -or !(Test-Path $mp4)){
       throw "Native MP4 export failed: $($job.status) $($job.error_code)"
     }
@@ -316,7 +358,7 @@ public static class YmmProbeMouse {
     $probe | Set-Content (Join-Path $evidence 'ffprobe.json')
     $metadata=$probe | ConvertFrom-Json
     $video=@($metadata.streams | Where-Object codec_type -eq 'video')
-    if($video.Count -ne 1 -or [double]$metadata.format.duration -lt 1.8 -or [double]$metadata.format.duration -gt 3){throw 'Unexpected native video duration or stream count'}
+    if($video.Count -ne 1 -or [double]$metadata.format.duration -lt 5.95 -or [double]$metadata.format.duration -gt 6.05){throw 'Unexpected native video duration or stream count'}
     ffmpeg -v error -xerror -i $mp4 -map 0:v:0 -f null NUL
     ffmpeg -v error -ss 0.5 -i $mp4 -frames:v 1 (Join-Path $evidence 'first.png')
     ffmpeg -v error -ss 1.5 -i $mp4 -frames:v 1 (Join-Path $evidence 'second.png')
@@ -329,6 +371,7 @@ public static class YmmProbeMouse {
     $state.failure_stage=$state.stage
     $state.error=($_.Exception.Message -replace '(?i)(X-Ymm4-Token|token)\s*[:=]\s*\S+', '$1=[redacted]')
     Mark 'failed'
+    if(Get-Command LogExportUi -ErrorAction SilentlyContinue){try{LogExportUi}catch{}}
     throw
 } finally {
     if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
