@@ -234,11 +234,11 @@ public static class YmmProbeWindows {
       if(Test-Path $connectionPath){
         $state.connection_file_seen=$true
         try{
-          $c=Get-Content $connectionPath -Raw | ConvertFrom-Json
-          $base=[uri]$c.api_base
-          if(!$base.IsLoopback -or $base.Scheme -ne 'http' -or !$c.token){throw 'Invalid local connection'}
-          $headers=@{'X-Ymm4-Token'=$c.token}
-          $status=Invoke-RestMethod -Uri "$($c.api_base)/status" -Headers $headers -TimeoutSec 5
+          $nativeConnection=Get-Content $connectionPath -Raw | ConvertFrom-Json
+          $base=[uri]$nativeConnection.api_base
+          if(!$base.IsLoopback -or $base.Scheme -ne 'http' -or !$nativeConnection.token){throw 'Invalid local connection'}
+          $nativeHeaders=@{'X-Ymm4-Token'=$nativeConnection.token}
+          $status=Invoke-RestMethod -Uri "$($nativeConnection.api_base)/status" -Headers $nativeHeaders -TimeoutSec 5
           if($status.status -ne 'running'){throw 'Unexpected status'}
           $ready=$true
           break
@@ -281,11 +281,11 @@ public static class YmmProbeWindows {
     }while((Get-Date) -lt $until)
     if(!$editorReady){throw 'Main editor still blocked or not visible'}
     Mark 'verify authentication'
-    $bad=@{'X-Ymm4-Token'=('x' * $c.token.Length)}
-    $denied=Invoke-WebRequest -Uri "$($c.api_base)/status" -Headers $bad -SkipHttpErrorCheck -TimeoutSec 5
+    $bad=@{'X-Ymm4-Token'=('x' * $nativeConnection.token.Length)}
+    $denied=Invoke-WebRequest -Uri "$($nativeConnection.api_base)/status" -Headers $bad -SkipHttpErrorCheck -TimeoutSec 5
     if($denied.StatusCode -ne 401){throw 'Bad token was not rejected'}
     function Api($method,$path,$body=$null){
-      $p=@{Method=$method;Uri="$($c.api_base)/$path";Headers=$headers;TimeoutSec=30}
+      $p=@{Method=$method;Uri="$($nativeConnection.api_base)/$path";Headers=$nativeHeaders;TimeoutSec=30}
       if($null -ne $body){$p.ContentType='application/json';$p.Body=ConvertTo-Json -InputObject $body -Depth 10 -Compress}
       $r=Invoke-RestMethod @p
       if($r.success -eq $false){throw "Native API failed: $path ($($r.error_code) $($r.error))"}
@@ -400,7 +400,7 @@ public static class YmmProbeWindows {
       # This MCP's inventory reader rejects the legitimate two-endpoint
       # layout (no intermediate points). Record its response, but verify
       # the actual host serialization and the decoded movement instead.
-      $curve=Invoke-RestMethod -Uri "$($c.api_base)/items/keyframes?item_id=$($moved[0].item_id)&prop=X" -Headers $headers -TimeoutSec 15
+      $curve=Invoke-RestMethod -Uri "$($nativeConnection.api_base)/items/keyframes?item_id=$($moved[0].item_id)&prop=X" -Headers $nativeHeaders -TimeoutSec 15
       $curve | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'motion-readback.json')
       if($curve.success -eq $false -and $curve.error_code -ne 'ANIMATION_INVENTORY_INCOMPLETE'){throw "Unexpected animation inspection failure: $($curve.error_code)"}
       # A linear two-value animation can have no explicit intermediate frames.
@@ -426,7 +426,7 @@ public static class YmmProbeWindows {
     do {
       Start-Sleep -Seconds 2
       # Read terminal failure envelopes without throwing before saving diagnostics.
-      $job=Invoke-RestMethod -Uri "$($c.api_base)/jobs/$jobId" -Headers $headers -TimeoutSec 15
+      $job=Invoke-RestMethod -Uri "$($nativeConnection.api_base)/jobs/$jobId" -Headers $nativeHeaders -TimeoutSec 15
       $job | ConvertTo-Json -Depth 30 | Set-Content (Join-Path $evidence 'export-job.json')
       if($job.status -in @('failed','cancelled','interrupted')){break}
     }until($job.status -eq 'completed' -or (Get-Date) -ge $deadline)
