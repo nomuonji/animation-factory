@@ -307,6 +307,56 @@ public static class YmmProbeWindows {
     $expected=@($items.items | Sort-Object frame)
     if($expected.Count -ne 2 -or $expected[0].text -ne 'YMM4' -or $expected[0].frame -ne 0 -or $expected[0].length -ne $fps -or $expected[1].text -ne 'クラウド編集' -or $expected[1].frame -ne $fps -or $expected[1].length -ne 5*$fps){throw 'Native timeline readback differs from fixture'}
     $state.expected_duration_seconds=6
+    # Keep the original reproducible smoke fixture available explicitly.
+    $state.profile=if($env:YMM4_PROBE_PROFILE -eq 'baseline'){'baseline'}else{'craft'}
+    if($state.profile -eq 'craft'){
+      Mark 'native text styling and motion'
+      function Item([string]$id){
+        $matches=@((Api GET 'items').items | Where-Object item_id -eq $id)
+        if($matches.Count -ne 1){throw 'Expected exactly one live item ID'}
+        return $matches[0]
+      }
+      function Style([string]$id,[string]$prop,[string]$value){
+        $item=Item $id
+        $result=Api POST 'items/prop' @{item_id=$id;expected_revision=$item.revision;prop=$prop;value=$value}
+        if(!$result.verified){throw "Style not verified: $prop"}
+        $result | ConvertTo-Json -Depth 10 -Compress | Add-Content (Join-Path $evidence 'style.jsonl')
+      }
+      function Key([string]$id,[string]$prop,[int]$at,[double]$value){
+        $item=Item $id
+        $result=Api POST 'items/keyframe' @{item_id=$id;expected_revision=$item.revision;expected_timeline_id=$items.timeline_id;prop=$prop;at=$at;value=$value;action='set'}
+        $result | ConvertTo-Json -Depth 12 -Compress | Add-Content (Join-Path $evidence 'motion-edits.jsonl')
+      }
+      $hero=$expected[1].item_id
+      if(!$hero -or !$items.timeline_id){throw 'Missing item/timeline identity'}
+      $inventory=Api GET "items/keyframes?item_id=$hero"
+      $inventory | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'animation-inventory.json')
+      Style $hero 'Bold' 'True'
+      # Same caption moves horizontally over time, then holds near center.
+      foreach($key in @(@{at=0;v=-460},@{at=$fps;v=0},@{at=2*$fps;v=300},@{at=3*$fps;v=0})){
+        Key $hero 'X' $key.at $key.v
+      }
+      $curve=Api GET "items/keyframes?item_id=$hero&prop=X"
+      $curve | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'motion-readback.json')
+      $xkeys=@($curve.animations[0].keyframes)
+      foreach($key in @(@{at=0;v=-460},@{at=$fps;v=0},@{at=2*$fps;v=300},@{at=3*$fps;v=0})){
+        $match=@($xkeys | Where-Object {$_.at -eq $key.at -and [math]::Abs([double]$_.value-$key.v) -lt 0.001})
+        if($match.Count -ne 1){throw "Native X keyframe readback mismatch at $($key.at)"}
+      }
+      Mark 'native effect inventory'
+      $effectList=Api GET 'effects/list'
+      $effectList | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'effects-list.json')
+      # Only use an actual, discoverable built-in effect. Require readback;
+      # no substitute rasterized caption or synthetic animation.
+      $effect=@($effectList.effects | Where-Object {$_.fullName -eq 'ShadowEffect'})
+      if($effect.Count -ne 1){throw 'Built-in ShadowEffect not uniquely discoverable'}
+      $effectResult=Api POST 'items/effect/video' @{frame=$fps;layer=0;effect=$effect[0].fullName}
+      $effectRead=Api GET "items/effects?frame=$fps&layer=0"
+      $effectRead | ConvertTo-Json -Depth 30 | Set-Content (Join-Path $evidence 'effect-readback.json')
+      if(($effectRead | ConvertTo-Json -Depth 30) -notmatch 'ShadowEffect'){throw 'Effect attachment not verified'}
+      $state.native_motion_verified=$true
+      $state.native_effect_attached=$true
+    }
     Mark 'native MP4 export'
     $mp4=Join-Path $evidence 'native.mp4'
     $state.export_mode='native-api'
@@ -582,6 +632,34 @@ public static class YmmProbeMouse {
     $secondHash=(Get-FileHash (Join-Path $evidence 'second.png')).Hash
     if($firstHash -eq $secondHash){throw 'Native text change not visible in decoded frames'}
     $state.qa=@{width=1920;height=1080;fps=60;duration_seconds=$seconds;decoded_frames=360;video_codec='h264';audio_codec='aac';first_frame_sha256=$firstHash;second_frame_sha256=$secondHash;full_decode=$true}
+    if($state.profile -eq 'craft'){
+      Mark 'verify same-caption motion in rendered frames'
+      & $qaFfmpeg -v error -xerror -ss 1.25 -i $mp4 -map 0:v:0 -frames:v 1 -y (Join-Path $evidence 'motion-start.png')
+      & $qaFfmpeg -v error -xerror -ss 2.75 -i $mp4 -map 0:v:0 -frames:v 1 -y (Join-Path $evidence 'motion-middle.png')
+      # Read foreground bounds from rendered pixels, rather than merely
+      # comparing encoded file hashes or trusting successful API responses.
+      Add-Type -AssemblyName System.Drawing
+      function ForegroundBounds([string]$p){
+        $bmp=[System.Drawing.Bitmap]::new($p)
+        try{
+          $min=$bmp.Width;$max=-1;$n=0
+          for($y=0;$y -lt $bmp.Height;$y+=3){
+            for($x=0;$x -lt $bmp.Width;$x+=3){
+              $pixel=$bmp.GetPixel($x,$y)
+              if($pixel.R -gt 180 -and $pixel.G -gt 180 -and $pixel.B -gt 180){
+                $min=[math]::Min($min,$x);$max=[math]::Max($max,$x);$n++
+              }
+            }
+          }
+          if($n -lt 20){throw 'No visible text foreground in motion sample'}
+          return @{left=$min;right=$max;center=($min+$max)/2;pixels=$n}
+        }finally{$bmp.Dispose()}
+      }
+      $start=ForegroundBounds (Join-Path $evidence 'motion-start.png')
+      $middle=ForegroundBounds (Join-Path $evidence 'motion-middle.png')
+      $state.qa.motion=@{start=$start;middle=$middle;shift_px=($middle.center-$start.center)}
+      if($state.qa.motion.shift_px -lt 120){throw 'Rendered caption did not move sufficiently to the right'}
+    }
     $state.mp4_sha256=(Get-FileHash $mp4).Hash
     $state.success=$true
     Mark 'passed'
