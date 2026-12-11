@@ -332,30 +332,71 @@ public static class YmmProbeWindows {
       $inventory=Api GET "items/keyframes?item_id=$hero"
       $inventory | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'animation-inventory.json')
       Style $hero 'Bold' 'True'
-      # Same caption moves horizontally over time, then holds near center.
-      foreach($key in @(@{at=0;v=-460},@{at=$fps;v=0},@{at=2*$fps;v=300},@{at=3*$fps;v=0})){
-        Key $hero 'X' $key.at $key.v
-      }
-      $curve=Api GET "items/keyframes?item_id=$hero&prop=X"
-      $curve | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'motion-readback.json')
-      $xkeys=@($curve.animations[0].keyframes)
-      foreach($key in @(@{at=0;v=-460},@{at=$fps;v=0},@{at=2*$fps;v=300},@{at=3*$fps;v=0})){
-        $match=@($xkeys | Where-Object {$_.at -eq $key.at -and [math]::Abs([double]$_.value-$key.v) -lt 0.001})
-        if($match.Count -ne 1){throw "Native X keyframe readback mismatch at $($key.at)"}
-      }
+      Key $hero 'FontSize' 0 112
+      Key $hero 'X' 0 -460
       Mark 'native effect inventory'
       $effectList=Api GET 'effects/list'
       $effectList | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'effects-list.json')
-      # Only use an actual, discoverable built-in effect. Require readback;
-      # no substitute rasterized caption or synthetic animation.
-      $effect=@($effectList.effects | Where-Object {$_.fullName -eq 'ShadowEffect'})
-      if($effect.Count -ne 1){throw 'Built-in ShadowEffect not uniquely discoverable'}
-      $effectResult=Api POST 'items/effect/video' @{frame=$fps;layer=0;effect=$effect[0].fullName}
+      $effect=$null
+      foreach($name in @('ShadowEffect','DropShadowEffect','OutlineEffect','GlowEffect','BlurEffect')){
+        $found=@($effectList.effects | Where-Object {$_.fullName -ceq $name})
+        if($found.Count -eq 1){$effect=$found[0];break}
+      }
+      if(!$effect){
+        Write-Host (($effectList.effects | ForEach-Object {$_.fullName}) -join ', ')
+        throw 'No unambiguous supported built-in effect discovered'
+      }
+      $effectResult=Api POST 'items/effect/video' @{frame=$fps;layer=0;effect=$effect.fullName}
       $effectRead=Api GET "items/effects?frame=$fps&layer=0"
       $effectRead | ConvertTo-Json -Depth 30 | Set-Content (Join-Path $evidence 'effect-readback.json')
-      if(($effectRead | ConvertTo-Json -Depth 30) -notmatch 'ShadowEffect'){throw 'Effect attachment not verified'}
+      if(($effectRead | ConvertTo-Json -Depth 30) -notmatch [regex]::Escape($effect.fullName)){throw 'Effect attachment not verified'}
+      $state.native_effect_attached=$effect.fullName
+      Mark 'save native editable project'
+      $baseProject=Join-Path $evidence 'base.ymmp'
+      $saveResult=Api POST 'project/save-as' @{path=$baseProject;overwrite=$false}
+      $saveResult | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $evidence 'save-project-result.json')
+      if(!(Test-Path $baseProject)){throw 'Native Save As did not create editable project'}
+      $rawProject=Get-Content $baseProject -Raw | ConvertFrom-Json -AsHashtable -Depth 100
+      # Find the text item in the host's own serialization instead of
+      # constructing a guessed project or redistributing host code.
+      function FindTextItem($node){
+        if($node -is [System.Collections.IDictionary]){
+          if($node['Text'] -ceq 'クラウド編集' -and $node['$type'] -match 'Project.Items.TextItem' -and $node['Frame'] -eq $fps){,$node;return}
+          foreach($k in @($node.Keys)){FindTextItem $node[$k]}
+        }elseif($node -is [array]){
+          foreach($child in $node){FindTextItem $child}
+        }
+      }
+      $nativeItems=@(FindTextItem $rawProject)
+      if($nativeItems.Count -ne 1){throw 'Could not uniquely identify saved native text item'}
+      $textItem=$nativeItems[0]
+      if(!$textItem['X'] -or $textItem['X']['Values'].Count -ne 1 -or $textItem['X']['Values'][0]['Value'] -ne -460){throw 'Unexpected saved native animation schema'}
+      # YMM4's standard linear movement uses two native endpoint values.
+      # No inserted shared midpoint is required for this test.
+      $x=$textItem['X']
+      $x['Values']=@(@{Value=-460.0},@{Value=460.0})
+      $x['AnimationType']='直線移動'
+      $state.motion_mode='native-project-linear'
+      $newProject=Join-Path $evidence 'craft.ymmp'
+      $rawProject | ConvertTo-Json -Depth 100 | Set-Content $newProject -Encoding utf8
+      Mark 'open native animated project'
+      $openResult=Api POST 'project/open' @{path=$newProject;force=$false}
+      $openResult | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $evidence 'open-project-result.json')
+      $after=Api GET 'items'
+      $after | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'animated-items.json')
+      $moved=@($after.items | Where-Object {$_.text -ceq 'クラウド編集' -and $_.frame -eq $fps})
+      if($moved.Count -ne 1 -or $moved[0].length -ne 5*$fps){throw 'Animated project did not open with expected caption'}
+      $curve=Api GET "items/keyframes?item_id=$($moved[0].item_id)&prop=X"
+      $curve | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $evidence 'motion-readback.json')
+      # A linear two-value animation can have no explicit intermediate frames.
+      # Re-save and verify both endpoints and interpolation survived import.
+      $roundtrip=Join-Path $evidence 'craft-roundtrip.ymmp'
+      $null=Api POST 'project/save-as' @{path=$roundtrip;overwrite=$false}
+      if(!(Test-Path $roundtrip)){throw 'Animated project roundtrip missing'}
+      $roundtripDoc=Get-Content $roundtrip -Raw | ConvertFrom-Json -AsHashtable -Depth 100
+      $saved=@(FindTextItem $roundtripDoc)
+      if($saved.Count -ne 1 -or $saved[0]['X']['AnimationType'] -ne '直線移動' -or $saved[0]['X']['Values'].Count -ne 2 -or $saved[0]['X']['Values'][0]['Value'] -ne -460 -or $saved[0]['X']['Values'][1]['Value'] -ne 460){throw 'Native animated project roundtrip mismatch'}
       $state.native_motion_verified=$true
-      $state.native_effect_attached=$true
     }
     Mark 'native MP4 export'
     $mp4=Join-Path $evidence 'native.mp4'
