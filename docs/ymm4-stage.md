@@ -26,3 +26,15 @@ version=2, 1920×1080, fps=30。シーンは2–30、台詞は4–120、合成�
 ## 実行と制約
 experiment/ymm4-cloud の実験用 stage プロファイル。YMM4_PLAN_PATH でリポジトリ相対の別JSONを指定。以前の baseline/craft/production/skit/broadcast は維持。ネイティブYMMPを保存し、YMM4本体による再保存・映像・音声出力を検査する。
 実機エフェクト一覧にはノイズも含まれる。列挙だけの型は使用可能・検証済みとみなさない。使ったネイティブ型と出力は個別に検査する。メディアの任意取り込みは別受入試験が必要。商用利用の許諾未確認・本番統合なし・公開なし。
+
+## 実機検収（v2）
+- [初回成功](https://github.com/nomuonji/animation-factory/actions/runs/48860305620)
+- [仕上げ版成功](https://github.com/nomuonji/animation-factory/actions/runs/48861663472)（commit 064501619ba4a5381bad4dd587d0e9ef10a14de4）
+- [成果物](https://github.com/nomuonji/animation-factory/actions/runs/48861663472/artifacts/16561774485)
+- 45.3秒/1359映像フレーム、1920×1080/30fps、6シーン、13台詞、189ネイティブ項目、47視覚キュー、58口形区間。
+- OutlineEffect: StrokeBrush.Parameter.Color、StrokeThickness。ShadowEffect: Brush.Parameter.Color、X/Y/Blur/Opacity。HalfToneShadowEffect: Color、X/Y/Distance等。ネイティブ保存スキーマで確認。型一覧のみを対応済みと数えない。
+- VideoItem: 1280×352の6秒原創モーション素材を生成し、4.57秒間を実際のネイティブ動画項目で合成。任意の外部ファイル・映像のトリムや音声付き編集は別途受入試験を要する。
+- plan.pixelChecks: scene/line/x/y/rgb/name の宣言的実映像検査。正解色、追加セル、既存セル保存の5検査合格。
+- 音声のみ最終マスタリング。-15.88 LUFS、-1.43 dBTP、映像ストリームSHA256一致。元のYMM4 MP4とマスター両方保存。
+- 起動/認証/実機編集/再保存/全デコードを確認。映像の質、長尺の視聴維持、独立聴感評価、実際の素材権利、MCP商用許諾は別問題。
+- 既存mainを変更せず、実験ブランチのみ。定期監視なし。
