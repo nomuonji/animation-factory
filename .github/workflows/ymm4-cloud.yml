@@ -17,6 +17,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Validate PowerShell syntax before dependencies
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path ymm4-evidence -Force | Out-Null
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path './tools/ymm4/probe.ps1').Path, [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { "$($_.Extent.StartLineNumber): $($_.Message)" } | Set-Content ymm4-evidence/parse-errors.txt
+            throw 'PowerShell syntax validation failed'
+          }
+          'PowerShell syntax OK' | Set-Content ymm4-evidence/parse-ok.txt
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
