@@ -1,0 +1,623 @@
+{
+  "version": 2,
+  "title": "1％増と1ポイント増、違いは？",
+  "series": "数のウラ側",
+  "episode": "01",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "hosts": {
+    "A": {
+      "name": "レン",
+      "speaker": "玄野武宏",
+      "color": "#FF48D9CB"
+    },
+    "B": {
+      "name": "ミオ",
+      "speaker": "春日部つむぎ",
+      "color": "#FFFFC04B"
+    }
+  },
+  "assets": {},
+  "scenes": [
+    {
+      "theme": "midnight",
+      "hosts": "corners",
+      "transition": "cut",
+      "chapter": "オープニング",
+      "lines": [
+        {
+          "who": "B",
+          "text": "十パーセントが十一パーセントに！ 一パーセント増えたってこと？",
+          "caption": "10％が11％に！|1％増えたってこと？",
+          "emotion": "excited",
+          "gap": 0.35
+        },
+        {
+          "who": "A",
+          "text": "惜しい！ それだと、数字の意味が変わるんだ。",
+          "caption": "惜しい！ 数字の意味が変わる。",
+          "emotion": "confident",
+          "gap": 0.35
+        }
+      ],
+      "cues": [
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 104,
+          "y": 172,
+          "w": 1712,
+          "h": 470,
+          "fill": "#172D48",
+          "radius": 28
+        },
+        {
+          "type": "text",
+          "text": "10％",
+          "x": 210,
+          "y": 270,
+          "size": 202,
+          "style": "hero"
+        },
+        {
+          "type": "text",
+          "text": "→",
+          "x": 816,
+          "y": 288,
+          "size": 150,
+          "style": "muted"
+        },
+        {
+          "type": "text",
+          "text": "11％",
+          "x": 1090,
+          "y": 270,
+          "size": 202,
+          "style": "gold",
+          "motion": "pop"
+        },
+        {
+          "type": "text",
+          "text": "増えたのは何％？",
+          "x": 235,
+          "y": 555,
+          "size": 88,
+          "style": "paper"
+        },
+        {
+          "type": "text",
+          "text": "ちょっと待った！",
+          "x": 600,
+          "y": 710,
+          "size": 100,
+          "style": "impact",
+          "line": 1,
+          "motion": "pop",
+          "duration": 1.35
+        },
+        {
+          "type": "sound",
+          "name": "hit",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "theme": "paper",
+      "hosts": "duet",
+      "transition": "wipe",
+      "chapter": "問題",
+      "lines": [
+        {
+          "who": "B",
+          "text": "え、じゃあ答えはどっち？",
+          "caption": "え、じゃあ答えはどっち？",
+          "emotion": "confused",
+          "gap": 1.15
+        },
+        {
+          "who": "A",
+          "text": "正解は、十パーセント増！",
+          "caption": "正解は、10％増！",
+          "emotion": "confident",
+          "gap": 0.45
+        }
+      ],
+      "cues": [
+        {
+          "type": "text",
+          "text": "増加率はどっち？",
+          "x": 110,
+          "y": 128,
+          "size": 85,
+          "style": "ink"
+        },
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 110,
+          "y": 294,
+          "w": 800,
+          "h": 346,
+          "fill": "#DDE8E5",
+          "radius": 30
+        },
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 1010,
+          "y": 294,
+          "w": 800,
+          "h": 346,
+          "fill": "#E4E1D8",
+          "radius": 30
+        },
+        {
+          "type": "text",
+          "text": "A",
+          "x": 165,
+          "y": 319,
+          "size": 48,
+          "style": "ink"
+        },
+        {
+          "type": "text",
+          "text": "B",
+          "x": 1064,
+          "y": 319,
+          "size": 48,
+          "style": "ink"
+        },
+        {
+          "type": "text",
+          "text": "1％",
+          "x": 290,
+          "y": 405,
+          "size": 150,
+          "style": "ink"
+        },
+        {
+          "type": "text",
+          "text": "10％",
+          "x": 1150,
+          "y": 405,
+          "size": 150,
+          "style": "ink"
+        },
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 1010,
+          "y": 294,
+          "w": 800,
+          "h": 346,
+          "fill": "#117D74",
+          "radius": 30,
+          "line": 1,
+          "layer": 12,
+          "motion": "fade"
+        },
+        {
+          "type": "text",
+          "text": "正解",
+          "x": 1070,
+          "y": 326,
+          "size": 52,
+          "style": "paper",
+          "line": 1,
+          "layer": 13
+        },
+        {
+          "type": "text",
+          "text": "10％",
+          "x": 1150,
+          "y": 405,
+          "size": 150,
+          "style": "gold",
+          "line": 1,
+          "layer": 14,
+          "motion": "pop"
+        },
+        {
+          "type": "sound",
+          "name": "answer",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "theme": "paper",
+      "hosts": "corners",
+      "transition": "cut",
+      "chapter": "図解",
+      "lines": [
+        {
+          "who": "A",
+          "text": "百人のうち、十人が選んでいたとするね。",
+          "caption": "100人のうち、10人が選択。",
+          "emotion": "neutral"
+        },
+        {
+          "who": "A",
+          "text": "そこに一人加わって、十一人になった。",
+          "caption": "そこに1人加わって、11人に。",
+          "emotion": "confident",
+          "gap": 0.3
+        },
+        {
+          "who": "B",
+          "text": "百人全体なら、確かに一ポイント増だ！",
+          "caption": "全体で見ると、確かに1ポイント増！",
+          "emotion": "excited"
+        }
+      ],
+      "cues": [
+        {
+          "type": "text",
+          "text": "全体は100人",
+          "x": 90,
+          "y": 113,
+          "size": 72,
+          "style": "ink"
+        },
+        {
+          "type": "grid",
+          "x": 110,
+          "y": 240,
+          "w": 760,
+          "h": 600,
+          "columns": 10,
+          "rows": 10,
+          "filled": 10,
+          "fill": "#148C83",
+          "empty": "#D3DFDC"
+        },
+        {
+          "type": "grid",
+          "x": 110,
+          "y": 240,
+          "w": 760,
+          "h": 600,
+          "columns": 10,
+          "rows": 10,
+          "filled": 11,
+          "fill": "#148C83",
+          "last": "#EEA62D",
+          "empty": "#D3DFDC",
+          "line": 1,
+          "layer": 12
+        },
+        {
+          "type": "text",
+          "text": "10人",
+          "x": 1020,
+          "y": 300,
+          "size": 142,
+          "style": "ink"
+        },
+        {
+          "type": "text",
+          "text": "＋1人",
+          "x": 1015,
+          "y": 500,
+          "size": 140,
+          "style": "ink",
+          "line": 1,
+          "motion": "slide"
+        },
+        {
+          "type": "text",
+          "text": "1ポイント増",
+          "x": 1000,
+          "y": 712,
+          "size": 82,
+          "style": "teal",
+          "line": 2,
+          "motion": "pop"
+        },
+        {
+          "type": "sound",
+          "name": "tick",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "theme": "midnight",
+      "hosts": "none",
+      "transition": "flash",
+      "chapter": "視点を変える",
+      "lines": [
+        {
+          "who": "A",
+          "text": "でも、増加率は元の十人を基準に考える。",
+          "caption": "増加率は元の10人が基準。",
+          "emotion": "neutral"
+        },
+        {
+          "who": "A",
+          "text": "十人に対して一人増えた。だから一割、十パーセント増なんだ。",
+          "caption": "10人に対して1人増えた。|だから1割、10％増。",
+          "emotion": "confident",
+          "gap": 0.45
+        }
+      ],
+      "cues": [
+        {
+          "type": "text",
+          "text": "元の10人だけを見る",
+          "x": 94,
+          "y": 125,
+          "size": 82,
+          "style": "paper"
+        },
+        {
+          "type": "grid",
+          "x": 130,
+          "y": 312,
+          "w": 1320,
+          "h": 230,
+          "columns": 10,
+          "rows": 1,
+          "filled": 10,
+          "fill": "#49D9C7",
+          "empty": "#34485F"
+        },
+        {
+          "type": "grid",
+          "x": 1495,
+          "y": 312,
+          "w": 132,
+          "h": 230,
+          "columns": 1,
+          "rows": 1,
+          "filled": 1,
+          "fill": "#FFC04B",
+          "empty": "#34485F",
+          "line": 1,
+          "motion": "slide"
+        },
+        {
+          "type": "text",
+          "text": "＋",
+          "x": 1390,
+          "y": 360,
+          "size": 100,
+          "style": "gold",
+          "line": 1
+        },
+        {
+          "type": "text",
+          "text": "1 ÷ 10 × 100",
+          "x": 200,
+          "y": 650,
+          "size": 109,
+          "style": "hero",
+          "line": 1
+        },
+        {
+          "type": "text",
+          "text": "＝10％",
+          "x": 1110,
+          "y": 640,
+          "size": 132,
+          "style": "gold",
+          "line": 1,
+          "motion": "pop"
+        },
+        {
+          "type": "sound",
+          "name": "hit",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "theme": "paper",
+      "hosts": "duet",
+      "transition": "wipe",
+      "chapter": "比較",
+      "lines": [
+        {
+          "who": "B",
+          "text": "なるほど、数字の差と、元に対する割合は別なのね。",
+          "caption": "数字の差と、元に対する割合は別。",
+          "emotion": "excited"
+        },
+        {
+          "who": "A",
+          "text": "ニュースで見るときは、基準が何かを確認しよう。",
+          "caption": "ニュースでは、基準を確認しよう。",
+          "emotion": "confident",
+          "gap": 0.4
+        }
+      ],
+      "cues": [
+        {
+          "type": "text",
+          "text": "同じ変化でも、意味は違う",
+          "x": 100,
+          "y": 125,
+          "size": 78,
+          "style": "ink"
+        },
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 110,
+          "y": 285,
+          "w": 800,
+          "h": 420,
+          "fill": "#D9E9E2",
+          "radius": 24
+        },
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 1010,
+          "y": 285,
+          "w": 800,
+          "h": 420,
+          "fill": "#F0E2C5",
+          "radius": 24
+        },
+        {
+          "type": "text",
+          "text": "差",
+          "x": 155,
+          "y": 325,
+          "size": 61,
+          "style": "teal"
+        },
+        {
+          "type": "text",
+          "text": "1 pt",
+          "x": 160,
+          "y": 414,
+          "size": 130,
+          "style": "ink"
+        },
+        {
+          "type": "text",
+          "text": "11 − 10",
+          "x": 160,
+          "y": 605,
+          "size": 58,
+          "style": "ink"
+        },
+        {
+          "type": "text",
+          "text": "相対的な増加率",
+          "x": 1055,
+          "y": 325,
+          "size": 54,
+          "style": "ink"
+        },
+        {
+          "type": "text",
+          "text": "10％",
+          "x": 1065,
+          "y": 414,
+          "size": 130,
+          "style": "ink"
+        },
+        {
+          "type": "text",
+          "text": "(11 − 10) ÷ 10 × 100",
+          "x": 1055,
+          "y": 605,
+          "size": 51,
+          "style": "ink"
+        },
+        {
+          "type": "text",
+          "text": "基準を確認！",
+          "x": 560,
+          "y": 730,
+          "size": 90,
+          "style": "impact",
+          "line": 1,
+          "motion": "pop"
+        },
+        {
+          "type": "sound",
+          "name": "tick",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "theme": "midnight",
+      "hosts": "corners",
+      "transition": "cut",
+      "chapter": "結論",
+      "lines": [
+        {
+          "who": "A",
+          "text": "差はポイント。元を基準にした増加率はパーセント。",
+          "caption": "差はポイント。増加率は％。",
+          "emotion": "confident"
+        },
+        {
+          "who": "B",
+          "text": "これなら、ニュースで間違えないね！",
+          "caption": "これならニュースで間違えない！",
+          "emotion": "excited",
+          "gap": 1
+        }
+      ],
+      "cues": [
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 100,
+          "y": 154,
+          "w": 1720,
+          "h": 310,
+          "fill": "#19354C",
+          "radius": 28
+        },
+        {
+          "type": "text",
+          "text": "差は",
+          "x": 160,
+          "y": 240,
+          "size": 92,
+          "style": "paper"
+        },
+        {
+          "type": "text",
+          "text": "ポイント",
+          "x": 520,
+          "y": 220,
+          "size": 136,
+          "style": "hero",
+          "motion": "slide"
+        },
+        {
+          "type": "shape",
+          "shape": "rect",
+          "x": 100,
+          "y": 488,
+          "w": 1720,
+          "h": 310,
+          "fill": "#19354C",
+          "radius": 28
+        },
+        {
+          "type": "text",
+          "text": "増加率は",
+          "x": 160,
+          "y": 572,
+          "size": 92,
+          "style": "paper"
+        },
+        {
+          "type": "text",
+          "text": "％",
+          "x": 870,
+          "y": 542,
+          "size": 170,
+          "style": "gold",
+          "motion": "pop"
+        },
+        {
+          "type": "text",
+          "text": "何を基準にしている？",
+          "x": 410,
+          "y": 818,
+          "size": 65,
+          "style": "paper",
+          "line": 1,
+          "motion": "fade"
+        },
+        {
+          "type": "sound",
+          "name": "answer",
+          "line": 1
+        }
+      ]
+    }
+  ]
+}
