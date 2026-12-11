@@ -62,14 +62,16 @@ try {
         # (or close the application's informational release notes).
         if($full -match '利用規約|使用許諾|セキュリティ|ライセンス|同意|エラー|error'){continue}
         $choice=$null
-        if($title -match '更新を確認|アップデート' -and $full -match '更新|アップデート'){
+        if($title -eq 'YukkuriMovieMaker.ViewModels.UpdateNotiferViewModel' -and $full -match 'A newer version of YukkuriMovieMaker 4 is available' -and $full -match 'v4\.57\.0\.1\s*->\s*v4\.58\.0\.0'){
+          $choice=@($buttons | Where-Object {$_.Current.Name -ceq 'Cancel'})
+        }elseif($title -match '更新を確認|アップデート' -and $full -match '更新|アップデート'){
           $choice=@($buttons | Where-Object {$_.Current.Name -match '^(更新しない|後で|キャンセル|いいえ|閉じる)$'})
         }elseif($full -match '関連付け' -and $full -match '拡張子|ymmp|ymme'){
           $choice=@($buttons | Where-Object {$_.Current.Name -match '^(いいえ|キャンセル|関連付けない)$'})
         }elseif($title -match '^ゆっくりMovieMakerについて$'){
           $choice=@($buttons | Where-Object {$_.Current.Name -eq '閉じる'})
         }
-        if($choice.Count -eq 1){
+        if(@($choice | Where-Object {$_}).Count -eq 1){
           $invoke=$null
           if($choice[0].TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$invoke)){
             $label=$choice[0].Current.Name
