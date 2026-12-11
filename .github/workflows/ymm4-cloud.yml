@@ -1,0 +1,33 @@
+name: YMM4 cloud native render probe
+on:
+  push:
+    branches: [experiment/ymm4-cloud]
+    paths: ['.github/workflows/ymm4-cloud.yml', 'tools/ymm4/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ymm4-cloud-probe
+  cancel-in-progress: true
+jobs:
+  native-render:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Native render probe
+        shell: pwsh
+        run: ./tools/ymm4/probe.ps1
+      - name: Upload only probe evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ymm4-native-probe
+          path: ymm4-evidence/
+          if-no-files-found: error
+          retention-days: 7
