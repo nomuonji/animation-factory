@@ -18,7 +18,16 @@
       "color": "#FFFFC04B"
     }
   },
-  "assets": {},
+  "assets": {
+    "motionPlate": {
+      "kind": "video",
+      "source": "original-motion-grid",
+      "width": 1280,
+      "height": 352,
+      "seconds": 6,
+      "rights": "Original procedural motion graphic; no third-party footage"
+    }
+  },
   "scenes": [
     {
       "theme": "midnight",
@@ -43,6 +52,16 @@
       ],
       "cues": [
         {
+          "type": "asset",
+          "asset": "motionPlate",
+          "x": 104,
+          "y": 172,
+          "w": 1712,
+          "h": 470,
+          "endLine": 0,
+          "layer": 3
+        },
+        {
           "type": "shape",
           "shape": "rect",
           "x": 104,
@@ -50,7 +69,8 @@
           "w": 1712,
           "h": 470,
           "fill": "#172D48",
-          "radius": 28
+          "radius": 28,
+          "line": 1
         },
         {
           "type": "text",
@@ -629,6 +649,48 @@
           "line": 1
         }
       ]
+    }
+  ],
+  "pixelChecks": [
+    {
+      "name": "quiz before answer",
+      "scene": 1,
+      "line": 0,
+      "x": 1050,
+      "y": 600,
+      "rgb": "#E4E1D8"
+    },
+    {
+      "name": "quiz correct answer revealed",
+      "scene": 1,
+      "line": 1,
+      "x": 1050,
+      "y": 600,
+      "rgb": "#117D74"
+    },
+    {
+      "name": "100-cell grid before addition",
+      "scene": 2,
+      "line": 0,
+      "x": 148,
+      "y": 330,
+      "rgb": "#D3DFDC"
+    },
+    {
+      "name": "exact additional cell highlighted",
+      "scene": 2,
+      "line": 1,
+      "x": 148,
+      "y": 330,
+      "rgb": "#EEA62D"
+    },
+    {
+      "name": "original ten preserved",
+      "scene": 2,
+      "line": 1,
+      "x": 148,
+      "y": 270,
+      "rgb": "#148C83"
     }
   ]
 }
