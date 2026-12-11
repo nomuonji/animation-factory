@@ -145,16 +145,141 @@ try {
     if(($items | ConvertTo-Json -Depth 15) -notmatch 'クラウド編集'){throw 'Native timeline readback did not contain second text'}
     Mark 'native MP4 export'
     $mp4=Join-Path $evidence 'native.mp4'
+    $state.export_mode='native-api'
     $job=Api POST 'project/export' @{path=$mp4;format='mp4';overwrite=$false;timeout_seconds=120;idempotency_key='cloud-probe-v1'}
     if(!$job.job_id){throw 'No native export job ID'}
+    $jobId=$job.job_id
     $deadline=(Get-Date).AddSeconds(145)
     do {
       Start-Sleep -Seconds 2
-      $job=Api GET "jobs/$($job.job_id)"
-      $job | ConvertTo-Json -Depth 15 | Set-Content (Join-Path $evidence 'export-job.json')
-      if($job.status -in @('failed','cancelled','interrupted')){throw "Native export ended: $($job.status)"}
+      # Read terminal failure envelopes without throwing before saving diagnostics.
+      $job=Invoke-RestMethod -Uri "$($c.api_base)/jobs/$jobId" -Headers $headers -TimeoutSec 15
+      $job | ConvertTo-Json -Depth 30 | Set-Content (Join-Path $evidence 'export-job.json')
+      if($job.status -in @('failed','cancelled','interrupted')){break}
     }until($job.status -eq 'completed' -or (Get-Date) -ge $deadline)
-    if($job.status -ne 'completed' -or !(Test-Path $mp4)){throw 'Native MP4 export did not finish'}
+    if($job.status -eq 'failed' -and $job.error_code -eq 'EXPORT_DIALOG_REQUIRED'){
+      # The API explicitly did not invoke an exporter. Use the normal YMM4
+      # File > Video output command, not a replacement FFmpeg renderer.
+      if(Test-Path $mp4){throw 'Unexpected file before UI fallback'}
+      $state.export_mode='native-ui'
+      Mark 'native UI export fallback'
+      Add-Type -AssemblyName System.Windows.Forms
+      Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class YmmProbeMouse {
+ [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
+ [DllImport("user32.dll")] public static extern void mouse_event(uint flags,uint x,uint y,uint data,UIntPtr extra);
+}
+'@
+      $exportLog=Join-Path $evidence 'export-ui.jsonl'
+      function Elements([string]$type,[string]$name) {
+        $cond=[System.Windows.Automation.PropertyCondition]::new(
+          [System.Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)
+        $windows=$desktop.FindAll([System.Windows.Automation.TreeScope]::Children,$cond)
+        $results=@()
+        foreach($w in $windows){
+          $nodes=$w.FindAll([System.Windows.Automation.TreeScope]::Descendants,
+            [System.Windows.Automation.Condition]::TrueCondition)
+          foreach($n in $nodes){
+            try{
+              if(!$n.Current.IsOffscreen -and $n.Current.IsEnabled -and $n.Current.ControlType.ProgrammaticName -eq "ControlType.$type" -and $n.Current.Name -match $name){$results+=,$n}
+            }catch{}
+          }
+        }
+        return $results
+      }
+      function LogExportUi {
+        $cond=[System.Windows.Automation.PropertyCondition]::new(
+          [System.Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)
+        foreach($w in $desktop.FindAll([System.Windows.Automation.TreeScope]::Children,$cond)){
+          $nodes=$w.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
+          $info=@()
+          foreach($n in $nodes){
+            try{
+              if(!$n.Current.IsOffscreen -and $n.Current.ControlType.ProgrammaticName -match 'Button|MenuItem|Edit|Text|CheckBox|ComboBox'){
+                $info+=@{name=$n.Current.Name;id=$n.Current.AutomationId;type=$n.Current.ControlType.ProgrammaticName}
+              }
+            }catch{}
+          }
+          @{at=(Get-Date).ToString('o');title=$w.Current.Name;class=$w.Current.ClassName;elements=$info} | ConvertTo-Json -Depth 5 -Compress | Add-Content $exportLog -Encoding utf8
+        }
+      }
+      function ClickElement($element) {
+        $point=$element.GetClickablePoint()
+        if(![YmmProbeMouse]::SetCursorPos([int]$point.X,[int]$point.Y)){throw 'Cannot position UI cursor'}
+        [YmmProbeMouse]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
+        [YmmProbeMouse]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
+      }
+      function WaitUnique([string]$type,[string]$name,[int]$seconds=20){
+        $until=(Get-Date).AddSeconds($seconds)
+        do {
+          $found=@(Elements $type $name)
+          if($found.Count -eq 1){return $found[0]}
+          Start-Sleep -Milliseconds 500
+        }while((Get-Date) -lt $until)
+        LogExportUi
+        throw "Expected unique enabled UI element: $type / $name; found $($found.Count)"
+      }
+      LogExportUi
+      $file=WaitUnique 'MenuItem' '^(File|ファイル)(\s*\([Ff]\))?$'
+      ClickElement $file
+      $videoOutput=WaitUnique 'MenuItem' '^(Video output|Export video|動画出力)(\s*\([Vv]\))?$'
+      ClickElement $videoOutput
+      Start-Sleep -Seconds 1
+      LogExportUi
+      # Use the normal export-settings button, not a license/download prompt.
+      $outButton=WaitUnique 'Button' '^(Output|Export|出力)$'
+      $hardware=@(Elements 'CheckBox' '^(Hardware encoding|ハードウェアエンコード)$')
+      if($hardware.Count -eq 1){
+        $toggle=$null
+        if($hardware[0].TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern,[ref]$toggle) -and $toggle.Current.ToggleState -eq [System.Windows.Automation.ToggleState]::On){$toggle.Toggle()}
+      }
+      ClickElement $outButton
+      Mark 'native UI save dialog'
+      $until=(Get-Date).AddSeconds(30)
+      $save=$null
+      do {
+        $cond=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)
+        $dialogs=@($desktop.FindAll([System.Windows.Automation.TreeScope]::Children,$cond) | Where-Object {$_.Current.ClassName -eq '#32770' -and $_.Current.Name -match 'Save|名前を付けて保存|保存'})
+        if($dialogs.Count -eq 1){$save=$dialogs[0];break}
+        Start-Sleep -Milliseconds 500
+      }while((Get-Date) -lt $until)
+      LogExportUi
+      if(!$save){throw 'Native save dialog not found'}
+      $editCond=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty,'1001')
+      $edit=$save.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$editCond)
+      $value=$null
+      if(!$edit -or !$edit.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern,[ref]$value)){throw 'Native filename field not found'}
+      $value.SetValue($mp4)
+      if($value.Current.Value -ne $mp4){throw 'Save path readback mismatch'}
+      $saveButton=$save.FindFirst([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty,'1'))
+      if(!$saveButton){throw 'Save button not found'}
+      ClickElement $saveButton
+      Mark 'native UI encoding'
+      $until=(Get-Date).AddSeconds(150)
+      $previous=-1
+      $stable=0
+      do {
+        Start-Sleep -Seconds 2
+        if(Test-Path $mp4){
+          $len=(Get-Item $mp4).Length
+          if($len -gt 0 -and $len -eq $previous){$stable++}else{$stable=0}
+          $previous=$len
+          if($stable -ge 3){
+            try{
+              $handle=[IO.File]::Open($mp4,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None)
+              $handle.Dispose()
+              break
+            }catch{}
+          }
+        }
+      }while((Get-Date) -lt $until)
+      LogExportUi
+      if($stable -lt 3 -or !(Test-Path $mp4)){throw 'Native UI export did not produce a stable file'}
+    }elseif($job.status -ne 'completed' -or !(Test-Path $mp4)){
+      throw "Native MP4 export failed: $($job.status) $($job.error_code)"
+    }
     Mark 'decode and verify visual change'
     if(!(Get-Command ffmpeg -ErrorAction SilentlyContinue)){throw 'ffmpeg missing on runner'}
     if(!(Get-Command ffprobe -ErrorAction SilentlyContinue)){throw 'ffprobe missing on runner'}
