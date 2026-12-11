@@ -93,6 +93,82 @@ try {
         }
       }
     }
+    # Native dialogs may be absent from UI Automation. Use only YMM4-owned HWNDs.
+    Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class YmmProbeWindows {
+  delegate bool EnumProc(IntPtr hwnd, IntPtr lparam);
+  [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb,IntPtr l);
+  [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h,EnumProc cb,IntPtr l);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
+  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr h);
+  [DllImport("user32.dll")] public static extern int GetDlgCtrlID(IntPtr h);
+  [DllImport("user32.dll")] public static extern IntPtr GetParent(IntPtr h);
+  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h,StringBuilder s,int n);
+  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h,StringBuilder s,int n);
+  [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW",CharSet=CharSet.Unicode)] static extern IntPtr SendText(IntPtr h,uint msg,IntPtr wp,string lp,uint flags,uint ms,out IntPtr result);
+  [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW",CharSet=CharSet.Unicode)] static extern IntPtr ReadText(IntPtr h,uint msg,IntPtr wp,StringBuilder lp,uint flags,uint ms,out IntPtr result);
+  [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h,uint msg,IntPtr w,IntPtr l);
+  [StructLayout(LayoutKind.Sequential)] public struct Rect {public int Left,Top,Right,Bottom;}
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h,out Rect r);
+  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h,IntPtr dc,uint flags);
+  public static uint Pid(IntPtr h){uint p;GetWindowThreadProcessId(h,out p);return p;}
+  public static string Class(IntPtr h){var s=new StringBuilder(256);GetClassName(h,s,256);return s.ToString();}
+  public static string Title(IntPtr h){var s=new StringBuilder(512);GetWindowText(h,s,512);return s.ToString();}
+  public static IntPtr[] Children(IntPtr h){var list=new List<IntPtr>();EnumChildWindows(h,(c,l)=>{list.Add(c);return true;},IntPtr.Zero);return list.ToArray();}
+  public static IntPtr[] Dialogs(uint pid) {
+    var result=new HashSet<IntPtr>();
+    EnumProc check=(h,l)=>{if(Pid(h)==pid && IsWindowVisible(h) && Class(h)=="#32770")result.Add(h);return true;};
+    EnumWindows((h,l)=>{check(h,l);if(Pid(h)==pid)EnumChildWindows(h,check,IntPtr.Zero);return true;},IntPtr.Zero);
+    return new List<IntPtr>(result).ToArray();
+  }
+  public static bool IsFilename(IntPtr h,IntPtr root){
+    if(Class(h)!="Edit")return false;
+    int id=GetDlgCtrlID(h);
+    if(id==1152)return true; // classic edt1
+    for(IntPtr p=GetParent(h);p!=IntPtr.Zero && p!=root;p=GetParent(p)){
+      if(GetDlgCtrlID(p)==1148 && (Class(p)=="ComboBoxEx32" || Class(p)=="ComboBox"))return true; // cmb13
+    }
+    return id==1001;
+  }
+  public static string SetAndRead(IntPtr h,string text){
+    IntPtr r;
+    if(SendText(h,0x000C,IntPtr.Zero,text,2,3000,out r)==IntPtr.Zero || r==IntPtr.Zero)throw new InvalidOperationException("WM_SETTEXT failed");
+    var buf=new StringBuilder(4096);
+    if(ReadText(h,0x000D,(IntPtr)buf.Capacity,buf,2,3000,out r)==IntPtr.Zero)throw new InvalidOperationException("WM_GETTEXT failed");
+    return buf.ToString();
+  }
+}
+'@
+    $nativeLog=Join-Path $evidence 'native-dialogs.jsonl'
+    function ReadNativeDialogs([int]$pidToInspect,[string]$phase){
+      foreach($hwnd in [YmmProbeWindows]::Dialogs([uint32]$pidToInspect)){
+        $children=@(foreach($h in [YmmProbeWindows]::Children($hwnd)){
+          if([YmmProbeWindows]::Pid($h) -eq $pidToInspect){
+            @{hwnd=$h.ToInt64();id=[YmmProbeWindows]::GetDlgCtrlID($h);class=[YmmProbeWindows]::Class($h);text=[YmmProbeWindows]::Title($h);visible=[YmmProbeWindows]::IsWindowVisible($h);enabled=[YmmProbeWindows]::IsWindowEnabled($h)}
+          }
+        })
+        $entry=@{phase=$phase;at=(Get-Date).ToString('o');title=[YmmProbeWindows]::Title($hwnd);hwnd=$hwnd.ToInt64();foreground=([YmmProbeWindows]::GetForegroundWindow() -eq $hwnd);enabled=[YmmProbeWindows]::IsWindowEnabled($hwnd);children=$children}
+        $entry | ConvertTo-Json -Depth 6 -Compress | Add-Content $nativeLog -Encoding utf8
+        $entry
+      }
+    }
+    function DeclineAssociation([int]$pidToInspect){
+      $dialogs=@(ReadNativeDialogs $pidToInspect 'startup')
+      foreach($dialog in $dialogs){
+        $messages=@($dialog.children | Where-Object {$_.class -eq 'Static' -and $_.visible -and $_.text -match '^The extension for YMM4 is not associated with YUUKURI MovieMaker4\.' -and $_.text -match 'Do you want to associate the following extensions' -and $_.text -match '\.ymmp: Project file' -and $_.text -match '\.ymmt: Template file' -and $_.text -match '\.ymme: Plugin file'})
+        $no=@($dialog.children | Where-Object {$_.class -eq 'Button' -and $_.id -eq 7 -and $_.text -ceq '&No' -and $_.visible -and $_.enabled})
+        if($dialog.title -ceq 'Confirm' -and $messages.Count -eq 1 -and $no.Count -eq 1){
+          if(![YmmProbeWindows]::PostMessage([IntPtr][long]$no[0].hwnd,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)){throw 'Could not decline file association'}
+          Write-Host 'Declined observed English file-association prompt'
+        }
+      }
+    }
     $process=Start-Process -FilePath $exe.FullName -WorkingDirectory $exe.DirectoryName -PassThru
     $connectionPath=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'YMM4MCP/connection.json'
     $deadline=(Get-Date).AddSeconds(120)
@@ -122,7 +198,7 @@ try {
       }
       if(((Get-Date)-$lastUi).TotalSeconds -ge 10){
         $lastUi=Get-Date
-        try{InspectStartup $process.Id}catch{$state.ui_error_type=$_.Exception.GetType().Name}
+        try{InspectStartup $process.Id;DeclineAssociation $process.Id}catch{$state.ui_error_type=$_.Exception.GetType().Name}
       }
       Start-Sleep -Seconds 2
     }
@@ -138,14 +214,16 @@ try {
     $until=(Get-Date).AddSeconds(60)
     do {
       InspectStartup $process.Id
+      DeclineAssociation $process.Id
+      $nativeBlockers=@([YmmProbeWindows]::Dialogs([uint32]$process.Id))
       $cond=[System.Windows.Automation.PropertyCondition]::new(
         [System.Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)
       $windows=@($desktop.FindAll([System.Windows.Automation.TreeScope]::Children,$cond))
       $blockers=@($windows | Where-Object {$_.Current.Name -match 'AboutViewModel|UpdateNotiferViewModel|Starting YukkuriMovieMaker'})
-      if($blockers.Count -eq 0 -and $windows.Count -gt 0){break}
+      if($blockers.Count -eq 0 -and $nativeBlockers.Count -eq 0 -and $windows.Count -gt 0){break}
       Start-Sleep -Milliseconds 800
     }while((Get-Date) -lt $until)
-    if($blockers.Count -gt 0 -or $windows.Count -eq 0){throw 'Main editor still blocked or not visible'}
+    if($blockers.Count -gt 0 -or $nativeBlockers.Count -gt 0 -or $windows.Count -eq 0){throw 'Main editor still blocked or not visible'}
     Mark 'verify authentication'
     $bad=@{'X-Ymm4-Token'=('x' * $c.token.Length)}
     $denied=Invoke-WebRequest -Uri "$($c.api_base)/status" -Headers $bad -SkipHttpErrorCheck -TimeoutSec 5
@@ -306,59 +384,6 @@ public static class YmmProbeMouse {
       }
       ClickElement $outButton
       Mark 'native UI save dialog'
-      # Save As is a native dialog, but its Edit/Save controls are absent
-      # from the UIA provider on this runner. Use same-process Win32 handles.
-      Add-Type -TypeDefinition @'
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
-using System.Text;
-public static class YmmProbeWindows {
-  delegate bool EnumProc(IntPtr hwnd, IntPtr lparam);
-  [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb,IntPtr l);
-  [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h,EnumProc cb,IntPtr l);
-  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
-  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
-  [DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr h);
-  [DllImport("user32.dll")] public static extern int GetDlgCtrlID(IntPtr h);
-  [DllImport("user32.dll")] public static extern IntPtr GetParent(IntPtr h);
-  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
-  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h,StringBuilder s,int n);
-  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h,StringBuilder s,int n);
-  [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW",CharSet=CharSet.Unicode)] static extern IntPtr SendText(IntPtr h,uint msg,IntPtr wp,string lp,uint flags,uint ms,out IntPtr result);
-  [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW",CharSet=CharSet.Unicode)] static extern IntPtr ReadText(IntPtr h,uint msg,IntPtr wp,StringBuilder lp,uint flags,uint ms,out IntPtr result);
-  [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h,uint msg,IntPtr w,IntPtr l);
-  [StructLayout(LayoutKind.Sequential)] public struct Rect {public int Left,Top,Right,Bottom;}
-  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h,out Rect r);
-  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h,IntPtr dc,uint flags);
-  public static uint Pid(IntPtr h){uint p;GetWindowThreadProcessId(h,out p);return p;}
-  public static string Class(IntPtr h){var s=new StringBuilder(256);GetClassName(h,s,256);return s.ToString();}
-  public static string Title(IntPtr h){var s=new StringBuilder(512);GetWindowText(h,s,512);return s.ToString();}
-  public static IntPtr[] Children(IntPtr h){var list=new List<IntPtr>();EnumChildWindows(h,(c,l)=>{list.Add(c);return true;},IntPtr.Zero);return list.ToArray();}
-  public static IntPtr[] Dialogs(uint pid) {
-    var result=new HashSet<IntPtr>();
-    EnumProc check=(h,l)=>{if(Pid(h)==pid && IsWindowVisible(h) && Class(h)=="#32770")result.Add(h);return true;};
-    EnumWindows((h,l)=>{check(h,l);if(Pid(h)==pid)EnumChildWindows(h,check,IntPtr.Zero);return true;},IntPtr.Zero);
-    return new List<IntPtr>(result).ToArray();
-  }
-  public static bool IsFilename(IntPtr h,IntPtr root){
-    if(Class(h)!="Edit")return false;
-    int id=GetDlgCtrlID(h);
-    if(id==1152)return true; // classic edt1
-    for(IntPtr p=GetParent(h);p!=IntPtr.Zero && p!=root;p=GetParent(p)){
-      if(GetDlgCtrlID(p)==1148 && (Class(p)=="ComboBoxEx32" || Class(p)=="ComboBox"))return true; // cmb13
-    }
-    return id==1001;
-  }
-  public static string SetAndRead(IntPtr h,string text){
-    IntPtr r;
-    if(SendText(h,0x000C,IntPtr.Zero,text,2,3000,out r)==IntPtr.Zero || r==IntPtr.Zero)throw new InvalidOperationException("WM_SETTEXT failed");
-    var buf=new StringBuilder(4096);
-    if(ReadText(h,0x000D,(IntPtr)buf.Capacity,buf,2,3000,out r)==IntPtr.Zero)throw new InvalidOperationException("WM_GETTEXT failed");
-    return buf.ToString();
-  }
-}
-'@
       $until=(Get-Date).AddSeconds(30)
       $save=[IntPtr]::Zero
       $edit=[IntPtr]::Zero
@@ -415,8 +440,14 @@ public static class YmmProbeWindows {
       $previous=-1
       $stable=0
       $unlocked=$false
+      $lastEncodingScan=(Get-Date).AddSeconds(-10)
       do {
         Start-Sleep -Seconds 2
+        if(((Get-Date)-$lastEncodingScan).TotalSeconds -ge 5){
+          $lastEncodingScan=Get-Date
+          $dialogs=@(ReadNativeDialogs $process.Id 'encoding')
+          if($dialogs.Count -gt 0){Write-Host ('Encoding dialogs: '+(($dialogs | ForEach-Object {$_.title}) -join ', '))}
+        }
         if(Test-Path $mp4){
           $len=(Get-Item $mp4).Length
           if($len -gt 0 -and $len -eq $previous){$stable++}else{$stable=0}
@@ -432,7 +463,15 @@ public static class YmmProbeWindows {
         }
       }while((Get-Date) -lt $until)
       LogExportUi
-      if(!$unlocked -or $stable -lt 3 -or !(Test-Path $mp4)){throw 'Native UI export did not produce a stable file'}
+      if(!$unlocked -or $stable -lt 3 -or !(Test-Path $mp4)){
+        foreach($hwnd in [YmmProbeWindows]::Dialogs([uint32]$process.Id)){SaveWindowEvidence $hwnd ("encoding-dialog-"+$hwnd.ToInt64()+".png")}
+        $state.output_exists=Test-Path $mp4
+        $state.output_files=@(Get-ChildItem -Path $evidence -File | Select-Object Name,Length)
+        $ffdir=Join-Path $env:YMM4_PATH 'user/resource/ffmpeg'
+        $state.ffmpeg_resources=@(Get-ChildItem -Path $ffdir -File -ErrorAction SilentlyContinue | Select-Object Name,Length)
+        if(Test-Path $nativeLog){Get-Content $nativeLog -Tail 3 | Write-Host}
+        throw 'Native UI export did not produce a stable file'
+      }
     }elseif($job.status -ne 'completed' -or !(Test-Path $mp4)){
       throw "Native MP4 export failed: $($job.status) $($job.error_code)"
     }
