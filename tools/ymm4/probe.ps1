@@ -158,8 +158,8 @@ public static class YmmProbeWindows {
         $entry
       }
     }
-    function DeclineAssociation([int]$pidToInspect){
-      $dialogs=@(ReadNativeDialogs $pidToInspect 'startup')
+    function DeclineAssociation([int]$pidToInspect,[string]$phase='startup'){
+      $dialogs=@(ReadNativeDialogs $pidToInspect $phase)
       foreach($dialog in $dialogs){
         $messages=@($dialog.children | Where-Object {$_.class -eq 'Static' -and $_.visible -and $_.text -match '^The extension for YMM4 is not associated with YUUKURI MovieMaker4\.' -and $_.text -match 'Do you want to associate the following extensions' -and $_.text -match '\.ymmp: Project file' -and $_.text -match '\.ymmt: Template file' -and $_.text -match '\.ymme: Plugin file'})
         $no=@($dialog.children | Where-Object {$_.class -eq 'Button' -and $_.id -eq 7 -and $_.text -ceq '&No' -and $_.visible -and $_.enabled})
@@ -218,7 +218,9 @@ public static class YmmProbeWindows {
     }
     # Plugin can become ready while the splash/About dialog still blocks the main UI.
     Mark 'wait for main editor'
-    $until=(Get-Date).AddSeconds(60)
+    $until=(Get-Date).AddSeconds(80)
+    $quietSince=$null
+    $editorReady=$false
     do {
       InspectStartup $process.Id
       DeclineAssociation $process.Id
@@ -227,10 +229,13 @@ public static class YmmProbeWindows {
         [System.Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)
       $windows=@($desktop.FindAll([System.Windows.Automation.TreeScope]::Children,$cond))
       $blockers=@($windows | Where-Object {$_.Current.Name -match 'AboutViewModel|UpdateNotiferViewModel|Starting YukkuriMovieMaker'})
-      if($blockers.Count -eq 0 -and $nativeBlockers.Count -eq 0 -and $windows.Count -gt 0){break}
+      if($blockers.Count -eq 0 -and $nativeBlockers.Count -eq 0 -and @($windows | Where-Object {$_.Current.Name -eq 'YukkuriMovieMaker v4.57.0.1 Lite'}).Count -eq 1){
+        if(!$quietSince){$quietSince=Get-Date}
+        if(((Get-Date)-$quietSince).TotalSeconds -ge 12){$editorReady=$true;break}
+      }else{$quietSince=$null}
       Start-Sleep -Milliseconds 800
     }while((Get-Date) -lt $until)
-    if($blockers.Count -gt 0 -or $nativeBlockers.Count -gt 0 -or $windows.Count -eq 0){throw 'Main editor still blocked or not visible'}
+    if(!$editorReady){throw 'Main editor still blocked or not visible'}
     Mark 'verify authentication'
     $bad=@{'X-Ymm4-Token'=('x' * $c.token.Length)}
     $denied=Invoke-WebRequest -Uri "$($c.api_base)/status" -Headers $bad -SkipHttpErrorCheck -TimeoutSec 5
@@ -340,6 +345,7 @@ public static class YmmProbeMouse {
       function WaitUnique([string]$type,[string]$name,[int]$seconds=20){
         $until=(Get-Date).AddSeconds($seconds)
         do {
+          DeclineAssociation $process.Id 'export-menu'
           $found=@(Elements $type $name)
           if($found.Count -eq 1){return $found[0]}
           if($found.Count -gt 1){
@@ -412,6 +418,7 @@ public static class YmmProbeMouse {
         }catch{Write-Host "Window capture failed: $($_.Exception.GetType().Name)"}
       }
       do {
+        DeclineAssociation $process.Id 'save-dialog'
         $candidates=@()
         foreach($hwnd in [YmmProbeWindows]::Dialogs([uint32]$process.Id)){
           $title=[YmmProbeWindows]::Title($hwnd)
@@ -452,7 +459,8 @@ public static class YmmProbeMouse {
         Start-Sleep -Seconds 2
         if(((Get-Date)-$lastEncodingScan).TotalSeconds -ge 5){
           $lastEncodingScan=Get-Date
-          $dialogs=@(ReadNativeDialogs $process.Id 'encoding')
+          DeclineAssociation $process.Id 'encoding'
+          $dialogs=@(ReadNativeDialogs $process.Id 'encoding-after-known-prompts')
           if($dialogs.Count -gt 0){Write-Host ('Encoding dialogs: '+(($dialogs | ForEach-Object {$_.title}) -join ', '))}
         }
         if(Test-Path $mp4){
