@@ -66,7 +66,17 @@ New-Item -ItemType Directory -Path $assetDir -Force | Out-Null
 $assetMap=@{}
 foreach($key in $plan.assets.Keys){
   $a=$plan.assets[$key]
-  if($key -notmatch '^[a-zA-Z0-9_-]{1,60}$' -or !$a.rights -or !$a.path -or $a.kind -notin @('image','video')){throw 'Asset needs kind, path and rights'}
+  if($key -notmatch '^[a-zA-Z0-9_-]{1,60}$' -or !$a.rights -or $a.kind -notin @('image','video')){throw 'Asset needs kind and rights'}
+  if($a.source -eq 'original-motion-grid'){
+    if($a.kind -ne 'video' -or $a.width -ne 1280 -or $a.height -ne 352 -or $a.seconds -ne 6){throw 'Original motion plate format mismatch'}
+    $target=Join-Path $assetDir ("media-"+$key+".mp4")
+    $ff=Join-Path $env:YMM4_PATH 'user/resource/ffmpeg/ffmpeg.exe'
+    & $ff -v error -y -f lavfi -i 'color=c=0x172D48:s=1280x352:r=30:d=0.04' -vf "drawgrid=w=80:h=80:t=2:c=0x294765,zoompan=z='1.0+0.0012*on':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=180:s=1280x352:fps=30,format=yuv420p" -frames:v 180 -c:v libopenh264 -an $target
+    if($LASTEXITCODE -ne 0 -or !(Test-Path $target)){throw 'Original motion plate creation failed'}
+    $assetMap[$key]=@{path=$target;kind='video';width=1280;height=352;seconds=6;rights=$a.rights}
+    continue
+  }
+  if(!$a.path){throw 'File asset path required'}
   $p=(Resolve-Path (Join-Path $PSScriptRoot $a.path)).Path
   $safe=(Resolve-Path (Join-Path $PSScriptRoot 'media')).Path+[IO.Path]::DirectorySeparatorChar
   if(!$p.StartsWith($safe,[StringComparison]::OrdinalIgnoreCase)){throw 'Asset outside media folder'}
@@ -372,9 +382,16 @@ function SetFxNumber($fx,[string[]]$names,[double]$value){
 function Effects([string]$style){
   foreach($name in $styles[$style].fx){
     $fx=Clone $fxSeeds[$name]
-    if($fx.Contains('Color')){$fx.Color=if($name -eq 'HalfToneShadowEffect'){'#FFBF4837'}else{'#FF16243A'}}
-    if($name -eq 'OutlineEffect'){SetFxNumber $fx @('Thickness','Width','Size','Length') 5}
-    else{
+    if($name -eq 'OutlineEffect'){
+      if(!$fx.StrokeBrush.Parameter.Contains('Color')){throw 'Native solid stroke brush schema changed'}
+      $fx.StrokeBrush.Parameter.Color='#FF142137'
+      Anim $fx 'StrokeThickness' $(if($style -eq 'subtitle'){2.2}elseif($style -eq 'impact'){7}else{5})
+    }elseif($name -eq 'ShadowEffect'){
+      if(!$fx.Brush.Parameter.Contains('Color')){throw 'Native shadow brush schema changed'}
+      $fx.Brush.Parameter.Color='#FF081322'
+      Anim $fx 'X' 6;Anim $fx 'Y' 7;Anim $fx 'Blur' 4;Anim $fx 'Opacity' 82
+    }else{
+      $fx.Color='#FFB94331'
       SetFxNumber $fx @('X') 7;SetFxNumber $fx @('Y') 7
       SetFxNumber $fx @('Blur') 3;SetFxNumber $fx @('Distance') 5
       SetFxNumber $fx @('Opacity') 95
@@ -545,11 +562,17 @@ foreach($cue in $cueRecords){
   if($cue.effects.Count){
     $found=@($items|Where-Object {(@($_.VideoEffects|ForEach-Object {$_['$type']}) -join '|') -ceq ($cue.effects -join '|')})
     if(!$found.Count){throw 'Native effect stack lost during roundtrip'}
+    foreach($fx in $found[0].VideoEffects){
+      if($fx['$type'] -match '\.OutlineEffect,' -and ($fx.StrokeBrush.Parameter.Color -cne '#FF142137' -or $fx.StrokeThickness.Values[0].Value -lt 2)){throw 'Native stroke brush roundtrip mismatch'}
+      if($fx['$type'] -match '\.ShadowEffect,' -and $fx.Brush.Parameter.Color -cne '#FF081322'){throw 'Native shadow brush roundtrip mismatch'}
+    }
   }
 }
 $state.native_item_count=$timeline.Count
 $state.stage_cues=$cueRecords.Count;$state.stage_scenes=$plan.scenes.Count
 $state.stage_native_effects=@($required)
+$state.native_video_items=@($at.Items|Where-Object {$_['$type'] -match 'Project.Items.VideoItem,'}).Count
+if($hasVideo -and $state.native_video_items -lt 1){throw 'Requested media video missing after native roundtrip'}
 $state.voice_lines=$lines.Count
 $state.mouth_segments=(@($lines|ForEach-Object {$_.segments.Count})|Measure-Object -Sum).Sum
 ($state.speakers -join [Environment]::NewLine)|Set-Content (Join-Path $evidence 'voice-credits.txt') -Encoding utf8
@@ -579,5 +602,30 @@ function Test-StageRender {
     if($peak -lt 700 -or $rms -lt 100){throw "Missing voice at frame $($l.frame)"}
     $audio+=@{frame=$l.frame;peak=$peak;rms=$rms}
   }
-  $state.qa.stage=@{scenes=$reports;voices=$audio;native_effects=$required;cue_count=$cueRecords.Count;native_items=$timeline.Count}
+  $pixelReports=@()
+  foreach($test in @($plan.pixelChecks)){
+    if(!$test){continue}
+    $sl=@($lines|Where-Object scene -eq $test.scene)
+    if($test.line -lt 0 -or $test.line -ge $sl.Count -or $test.x -lt 0 -or $test.x -ge 1920 -or $test.y -lt 0 -or $test.y -ge 1080 -or $test.rgb -notmatch '^#[0-9a-fA-F]{6}$'){throw 'Invalid pixel assertion'}
+    $line=$sl[[int]$test.line]
+    $f=$line.frame+[int][math]::Min($line.hold-1, [math]::Max(12,$line.length*.55))
+    $p=Join-Path $evidence ("pixel-check-"+$pixelReports.Count+".png")
+    & $qaFfmpeg -v error -xerror -ss ($f/30.0) -i $mp4 -map 0:v:0 -frames:v 1 -y $p
+    $b=[System.Drawing.Bitmap]::new($p)
+    try{
+      $px=$b.GetPixel($test.x,$test.y);$wanted=C $test.rgb
+      $diff=[math]::Abs($px.R-$wanted.R)+[math]::Abs($px.G-$wanted.G)+[math]::Abs($px.B-$wanted.B)
+      if($diff -gt 45){throw "Rendered editorial state mismatch: $($test.name) ($diff)"}
+      $pixelReports+=@{name=$test.name;frame=$f;actual=@($px.R,$px.G,$px.B);expected=$test.rgb;difference=$diff}
+    }finally{$b.Dispose()}
+  }
+  $state.qa.stage=@{scenes=$reports;voices=$audio;native_effects=$required;cue_count=$cueRecords.Count;native_items=$timeline.Count;pixel_checks=$pixelReports;video_items=$state.native_video_items}
+  # Export a separate audio-mastered deliverable, retaining YMM4's encoded video.
+  Mark 'master broadcast loudness without video re-encoding'
+  $master=Join-Path $evidence 'stage-master.mp4'
+  & $qaFfmpeg -v error -xerror -y -i $mp4 -map 0:v:0 -map 0:a:0 -c:v copy -af 'loudnorm=I=-16:TP=-1.5:LRA=11' -ar 48000 -c:a aac -b:a 192k -movflags +faststart $master
+  if($LASTEXITCODE -ne 0){throw 'Final mastering failed'}
+  & $qaFfmpeg -v error -xerror -i $master -map 0:v:0 -map 0:a:0 -f null NUL
+  if($LASTEXITCODE -ne 0){throw 'Master decode failed'}
+  $state.master_sha256=(Get-FileHash $master).Hash
 }
