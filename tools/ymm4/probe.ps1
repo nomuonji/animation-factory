@@ -166,6 +166,13 @@ public static class YmmProbeWindows {
         if($dialog.title -ceq 'Confirm' -and $messages.Count -eq 1 -and $no.Count -eq 1){
           if(![YmmProbeWindows]::PostMessage([IntPtr][long]$no[0].hwnd,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)){throw 'Could not decline file association'}
           Write-Host 'Declined observed English file-association prompt'
+        }elseif($dialog.title -ceq 'Notification'){
+          $notices=@($dialog.children | Where-Object {$_.class -eq 'Static' -and $_.visible -and $_.text -match '^If you want to associate in the future, please click' -and $_.text -match 'Help \(H\).*Associate extension for YMM4.*Register' -and $_.text -match 'to register the file\.'})
+          $ok=@($dialog.children | Where-Object {$_.class -eq 'Button' -and $_.id -eq 2 -and $_.text -ceq 'OK' -and $_.visible -and $_.enabled})
+          if($notices.Count -eq 1 -and $ok.Count -eq 1){
+            if(![YmmProbeWindows]::PostMessage([IntPtr][long]$ok[0].hwnd,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)){throw 'Could not close file-association information'}
+            Write-Host 'Closed observed informational file-association notification'
+          }
         }
       }
     }
