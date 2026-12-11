@@ -569,9 +569,11 @@ public static class YmmProbeMouse {
     if($meta -notmatch 'Duration:\s*(\d{2}):(\d{2}):(\d{2}\.\d+)'){throw 'No decoded input duration'}
     $seconds=3600*[int]$Matches[1]+60*[int]$Matches[2]+[double]::Parse($Matches[3],[Globalization.CultureInfo]::InvariantCulture)
     if([math]::Abs($seconds-6) -gt 0.05){throw 'Decoded input duration does not match 6-second fixture'}
-    $videoLines=@($meta -split '\r?\n' | Where-Object {$_ -match '^\s*Stream #0:\d+.*Video:'})
+    # Input and output use the same stream numbers; only inspect the input header.
+    $inputMeta=($meta -split 'Stream mapping:',2)[0]
+    $videoLines=@($inputMeta -split '\r?\n' | Where-Object {$_ -match '^\s*Stream #0:\d+.*Video:'})
     if($videoLines.Count -ne 1 -or $videoLines[0] -notmatch 'Video: h264.*1920x1080.*60 fps'){throw 'Unexpected decoded input video format'}
-    if($meta -notmatch 'Stream #0:\d+.*Audio: aac'){throw 'Expected AAC stream not found'}
+    if($inputMeta -notmatch 'Stream #0:\d+.*Audio: aac'){throw 'Expected AAC stream not found'}
     $frameMatches=[regex]::Matches($progress,'(?m)^frame=\s*(\d+)\s*$')
     if($frameMatches.Count -eq 0 -or [int]$frameMatches[$frameMatches.Count-1].Groups[1].Value -ne 360 -or $progress -notmatch '(?m)^progress=end\s*$'){throw 'Full decoder did not report exactly 360 frames and completion'}
     & $qaFfmpeg -v error -xerror -ss 0.5 -i $mp4 -map 0:v:0 -frames:v 1 -y (Join-Path $evidence 'first.png')
