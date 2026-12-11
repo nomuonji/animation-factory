@@ -555,17 +555,31 @@ public static class YmmProbeMouse {
       throw "Native MP4 export failed: $($job.status) $($job.error_code)"
     }
     Mark 'decode and verify visual change'
-    if(!(Get-Command ffmpeg -ErrorAction SilentlyContinue)){throw 'ffmpeg missing on runner'}
-    if(!(Get-Command ffprobe -ErrorAction SilentlyContinue)){throw 'ffprobe missing on runner'}
-    $probe=ffprobe -v error -show_streams -show_format -of json $mp4 | Out-String
-    $probe | Set-Content (Join-Path $evidence 'ffprobe.json')
-    $metadata=$probe | ConvertFrom-Json
-    $video=@($metadata.streams | Where-Object codec_type -eq 'video')
-    if($video.Count -ne 1 -or [double]$metadata.format.duration -lt 5.95 -or [double]$metadata.format.duration -gt 6.05){throw 'Unexpected native video duration or stream count'}
-    ffmpeg -v error -xerror -i $mp4 -map 0:v:0 -f null NUL
-    ffmpeg -v error -ss 0.5 -i $mp4 -frames:v 1 (Join-Path $evidence 'first.png')
-    ffmpeg -v error -ss 1.5 -i $mp4 -frames:v 1 (Join-Path $evidence 'second.png')
-    if((Get-FileHash (Join-Path $evidence 'first.png')).Hash -eq (Get-FileHash (Join-Path $evidence 'second.png')).Hash){throw 'Native text change not visible in decoded frames'}
+    # The official encoder installed above is not in PATH, and its archive
+    # does not include ffprobe. Use the known binary for full decoding,
+    # inspect input stream metadata and count the actual decoded frames.
+    $qaFfmpeg=Join-Path $env:YMM4_PATH 'user/resource/ffmpeg/ffmpeg.exe'
+    if(!(Test-Path $qaFfmpeg)){throw 'Official FFmpeg executable unavailable for QA'}
+    $decodeLog=Join-Path $evidence 'decode.log'
+    $progressLog=Join-Path $evidence 'decode-progress.txt'
+    & $qaFfmpeg -hide_banner -v info -xerror -nostats -progress pipe:1 -i $mp4 -map 0:v:0 -map 0:a:0 -f null NUL 2> $decodeLog | Set-Content $progressLog
+    if($LASTEXITCODE -ne 0){throw 'Full media decode failed'}
+    $meta=Get-Content $decodeLog -Raw
+    $progress=Get-Content $progressLog -Raw
+    if($meta -notmatch 'Duration:\s*(\d{2}):(\d{2}):(\d{2}\.\d+)'){throw 'No decoded input duration'}
+    $seconds=3600*[int]$Matches[1]+60*[int]$Matches[2]+[double]::Parse($Matches[3],[Globalization.CultureInfo]::InvariantCulture)
+    if([math]::Abs($seconds-6) -gt 0.05){throw 'Decoded input duration does not match 6-second fixture'}
+    $videoLines=@($meta -split '\r?\n' | Where-Object {$_ -match '^\s*Stream #0:\d+.*Video:'})
+    if($videoLines.Count -ne 1 -or $videoLines[0] -notmatch 'Video: h264.*1920x1080.*60 fps'){throw 'Unexpected decoded input video format'}
+    if($meta -notmatch 'Stream #0:\d+.*Audio: aac'){throw 'Expected AAC stream not found'}
+    $frameMatches=[regex]::Matches($progress,'(?m)^frame=\s*(\d+)\s*$')
+    if($frameMatches.Count -eq 0 -or [int]$frameMatches[$frameMatches.Count-1].Groups[1].Value -ne 360 -or $progress -notmatch '(?m)^progress=end\s*$'){throw 'Full decoder did not report exactly 360 frames and completion'}
+    & $qaFfmpeg -v error -xerror -ss 0.5 -i $mp4 -map 0:v:0 -frames:v 1 -y (Join-Path $evidence 'first.png')
+    & $qaFfmpeg -v error -xerror -ss 1.5 -i $mp4 -map 0:v:0 -frames:v 1 -y (Join-Path $evidence 'second.png')
+    $firstHash=(Get-FileHash (Join-Path $evidence 'first.png')).Hash
+    $secondHash=(Get-FileHash (Join-Path $evidence 'second.png')).Hash
+    if($firstHash -eq $secondHash){throw 'Native text change not visible in decoded frames'}
+    $state.qa=@{width=1920;height=1080;fps=60;duration_seconds=$seconds;decoded_frames=360;video_codec='h264';audio_codec='aac';first_frame_sha256=$firstHash;second_frame_sha256=$secondHash;full_decode=$true}
     $state.mp4_sha256=(Get-FileHash $mp4).Hash
     $state.success=$true
     Mark 'passed'
