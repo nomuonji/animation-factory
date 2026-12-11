@@ -60,6 +60,18 @@ try {
         $full="$title $($names -join ' ')"
         # Only act on known optional prompts, and only on an explicit refusal
         # (or close the application's informational release notes).
+        # Exact observed informational About window. Close only; never accept terms.
+        if($title -ceq 'YukkuriMovieMaker.ViewModels.AboutViewModel' -and $names -contains 'YukkuriMovieMaker4 Lite'){
+          $close=@($buttons | Where-Object {$_.Current.Name -ceq 'Close'})
+          if($close.Count -eq 1){
+            $invoke=$null
+            if($close[0].TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$invoke)){
+              $invoke.Invoke()
+              Write-Host 'Closed informational YMM4 About window'
+            }
+          }
+          continue
+        }
         if($full -match '利用規約|使用許諾|セキュリティ|ライセンス|同意|エラー|error'){continue}
         $choice=$null
         if($title -eq 'YukkuriMovieMaker.ViewModels.UpdateNotiferViewModel' -and $full -match 'A newer version of YukkuriMovieMaker 4 is available' -and $full -match 'v4\.57\.0\.1\s*->\s*v4\.58\.0\.0'){
@@ -121,6 +133,19 @@ try {
       if(Test-Path $uiLog){Get-Content $uiLog -Tail 5 | Write-Host}
       throw 'Authenticated native plugin handshake not available; startup UI and connection diagnostics recorded'
     }
+    # Plugin can become ready while the splash/About dialog still blocks the main UI.
+    Mark 'wait for main editor'
+    $until=(Get-Date).AddSeconds(60)
+    do {
+      InspectStartup $process.Id
+      $cond=[System.Windows.Automation.PropertyCondition]::new(
+        [System.Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)
+      $windows=@($desktop.FindAll([System.Windows.Automation.TreeScope]::Children,$cond))
+      $blockers=@($windows | Where-Object {$_.Current.Name -match 'AboutViewModel|UpdateNotiferViewModel|Starting YukkuriMovieMaker'})
+      if($blockers.Count -eq 0 -and $windows.Count -gt 0){break}
+      Start-Sleep -Milliseconds 800
+    }while((Get-Date) -lt $until)
+    if($blockers.Count -gt 0 -or $windows.Count -eq 0){throw 'Main editor still blocked or not visible'}
     Mark 'verify authentication'
     $bad=@{'X-Ymm4-Token'=('x' * $c.token.Length)}
     $denied=Invoke-WebRequest -Uri "$($c.api_base)/status" -Headers $bad -SkipHttpErrorCheck -TimeoutSec 5
@@ -219,12 +244,95 @@ public static class YmmProbeMouse {
           Start-Sleep -Milliseconds 500
         }while((Get-Date) -lt $until)
         LogExportUi
+        Get-Content $exportLog -Tail 4 | Write-Host
         throw "Expected unique enabled UI element: $type / $name; found $($found.Count)"
       }
       LogExportUi
       $file=WaitUnique 'MenuItem' '^(File|ファイル)(\s*\([Ff]\))?$'
-      ClickElement $file
-      $videoOutput=WaitUnique 'MenuItem' '^(Video output|Export video|動画出力)(\s*\([Vv]\))?$'
+      $expand=$null
+      if($file.TryGetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern,[ref]$expand)){
+        $expand.Expand()
+      }else{ClickElement $file}
+      $videoOutput=WaitUnique 'MenuItem' '^(Video output|Export video|動画出力)(\s*\([Vv]\))?
+      Start-Sleep -Seconds 1
+      LogExportUi
+      # Use the normal export-settings button, not a license/download prompt.
+      $outButton=WaitUnique 'Button' '^(Output|Export|出力)$'
+      $hardware=@(Elements 'CheckBox' '^(Hardware encoding|ハードウェアエンコード)$')
+      if($hardware.Count -eq 1){
+        $toggle=$null
+        if($hardware[0].TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern,[ref]$toggle) -and $toggle.Current.ToggleState -eq [System.Windows.Automation.ToggleState]::On){$toggle.Toggle()}
+      }
+      ClickElement $outButton
+      Mark 'native UI save dialog'
+      $until=(Get-Date).AddSeconds(30)
+      $save=$null
+      do {
+        $cond=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)
+        $dialogs=@($desktop.FindAll([System.Windows.Automation.TreeScope]::Children,$cond) | Where-Object {$_.Current.ClassName -eq '#32770' -and $_.Current.Name -match 'Save|名前を付けて保存|保存'})
+        if($dialogs.Count -eq 1){$save=$dialogs[0];break}
+        Start-Sleep -Milliseconds 500
+      }while((Get-Date) -lt $until)
+      LogExportUi
+      if(!$save){throw 'Native save dialog not found'}
+      $editCond=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty,'1001')
+      $edit=$save.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$editCond)
+      $value=$null
+      if(!$edit -or !$edit.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern,[ref]$value)){throw 'Native filename field not found'}
+      $value.SetValue($mp4)
+      if($value.Current.Value -ne $mp4){throw 'Save path readback mismatch'}
+      $saveButton=$save.FindFirst([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty,'1'))
+      if(!$saveButton){throw 'Save button not found'}
+      ClickElement $saveButton
+      Mark 'native UI encoding'
+      $until=(Get-Date).AddSeconds(150)
+      $previous=-1
+      $stable=0
+      do {
+        Start-Sleep -Seconds 2
+        if(Test-Path $mp4){
+          $len=(Get-Item $mp4).Length
+          if($len -gt 0 -and $len -eq $previous){$stable++}else{$stable=0}
+          $previous=$len
+          if($stable -ge 3){
+            try{
+              $handle=[IO.File]::Open($mp4,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None)
+              $handle.Dispose()
+              break
+            }catch{}
+          }
+        }
+      }while((Get-Date) -lt $until)
+      LogExportUi
+      if($stable -lt 3 -or !(Test-Path $mp4)){throw 'Native UI export did not produce a stable file'}
+    }elseif($job.status -ne 'completed' -or !(Test-Path $mp4)){
+      throw "Native MP4 export failed: $($job.status) $($job.error_code)"
+    }
+    Mark 'decode and verify visual change'
+    if(!(Get-Command ffmpeg -ErrorAction SilentlyContinue)){throw 'ffmpeg missing on runner'}
+    if(!(Get-Command ffprobe -ErrorAction SilentlyContinue)){throw 'ffprobe missing on runner'}
+    $probe=ffprobe -v error -show_streams -show_format -of json $mp4 | Out-String
+    $probe | Set-Content (Join-Path $evidence 'ffprobe.json')
+    $metadata=$probe | ConvertFrom-Json
+    $video=@($metadata.streams | Where-Object codec_type -eq 'video')
+    if($video.Count -ne 1 -or [double]$metadata.format.duration -lt 1.8 -or [double]$metadata.format.duration -gt 3){throw 'Unexpected native video duration or stream count'}
+    ffmpeg -v error -xerror -i $mp4 -map 0:v:0 -f null NUL
+    ffmpeg -v error -ss 0.5 -i $mp4 -frames:v 1 (Join-Path $evidence 'first.png')
+    ffmpeg -v error -ss 1.5 -i $mp4 -frames:v 1 (Join-Path $evidence 'second.png')
+    if((Get-FileHash (Join-Path $evidence 'first.png')).Hash -eq (Get-FileHash (Join-Path $evidence 'second.png')).Hash){throw 'Native text change not visible in decoded frames'}
+    $state.mp4_sha256=(Get-FileHash $mp4).Hash
+    $state.success=$true
+    Mark 'passed'
+} catch {
+    # Avoid writing exception objects containing connection credentials.
+    $state.failure_stage=$state.stage
+    $state.error=($_.Exception.Message -replace '(?i)(X-Ymm4-Token|token)\s*[:=]\s*\S+', '$1=[redacted]')
+    Mark 'failed'
+    throw
+} finally {
+    if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
+}
+
       ClickElement $videoOutput
       Start-Sleep -Seconds 1
       LogExportUi
