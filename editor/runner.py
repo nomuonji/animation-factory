@@ -1,5 +1,5 @@
 """Data-only editor jobs. Run from repository root."""
-import sys, re, json, hashlib, subprocess as sp, os, zipfile, math
+import shutil, sys, re, json, hashlib, subprocess as sp, os, zipfile, math
 from pathlib import Path
 from urllib.parse import urljoin
 home=Path('.claude/skills/youtube-duo-edit')
@@ -66,12 +66,24 @@ def render(job):
         save(work/'dialogue.json',job['dialogue'])
         run(sys.executable,home/'scripts/duo.py',work/'dialogue.json',work/'base',*(['--vertical'] if job.get('vertical') else []))
         src=work/'base/duo.mp4'
+        for filename in ('dialogue.srt','YMM4.csv'):
+            shutil.copyfile(work/'base'/filename,out/filename)
         lines,times,dur=load(work/'base/timeline.json')
         save(out/'timeline.json',dict(lines=lines,start=times,duration=dur))
     meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',src]))
     video=next(x for x in meta['streams'] if x['codec_type']=='video')
     width,height=video['width'],video['height']
-    length=float(meta['format']['duration'])
+    length=float(video.get('duration',meta['format']['duration']))
+    audio=next(x for x in meta['streams'] if x['codec_type']=='audio')
+    if abs(float(audio.get('duration',length))-length)>.15:
+        raise ValueError('input A/V length mismatch')
+    beats=job.get('beats',[])
+    if not beats and times:
+        for j,row in enumerate(job['dialogue']):
+            beats.append(dict(start=times[j] if j else 0,end=times[j+1] if j+1<len(times) else length,
+                              question=job.get('promise','構成要確認'),change=lines[j],picture=row.get('headline') or row.get('caption') or lines[j],
+                              sound=row['role'],payoff=row.get('purpose','要試写')))
+    if not beats:raise ValueError('provide beats for existing video')
     args=['ffmpeg','-y','-v','error','-filter_complex_threads','2','-i',src]
     filters=[]; picture='0:v'; sounds=['[0:a]']; cues=[];index=0
     for i,c in enumerate(job['cues']):
@@ -107,10 +119,17 @@ def render(job):
     if len(sounds)<2 or picture=='0:v':raise ValueError('need picture and sound')
     filters.append(''.join(sounds)+f'amix=inputs={len(sounds)}:duration=first:normalize=0,loudnorm=I=-16:TP=-1.8:LRA=8[mix]')
     final=out/'final.mp4'
-    run(*args,'-filter_complex',';'.join(filters),'-map','['+picture+']','-map','[mix]','-c:v','libx264','-crf','16','-preset','veryfast','-pix_fmt','yuv420p','-ar','48000','-c:a','aac','-b:a','192k','-movflags','+faststart',final)
+    run(*args,'-filter_complex',';'.join(filters),'-map','['+picture+']','-map','[mix]','-t',str(length),'-c:v','libx264','-crf','16','-preset','veryfast','-pix_fmt','yuv420p','-ar','48000','-c:a','aac','-b:a','192k','-movflags','+faststart',final)
+    streams=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',final]))['streams']
+    sizes={x['codec_type']:float(x['duration']) for x in streams}
+    if any(abs(sizes[k]-length)>.09 for k in ('audio','video')) or abs(sizes['audio']-sizes['video'])>.09:
+        raise ValueError('rendered A/V drift')
+    save(out/'duration.json',dict(input_seconds=length,rendered_seconds=sizes))
     (out/'reviews').mkdir(exist_ok=True)
-    save(out/'cut.json',dict(promise=job.get('promise','Review actual edit'),beats=job.get('beats') or [dict(start=0,end=length,question='未記録',change='未記録',picture='実素材合成',sound='実音源ミックス',payoff='要試写')],cues=cues,expected_sha256=sha(final)))
+    save(out/'cut.json',dict(promise=job.get('promise','Review actual edit'),beats=beats,cues=cues,expected_sha256=sha(final)))
     run(sys.executable,home/'scripts/retention.py','review',out,final)
+    report=load(next((out/'reviews').glob(sha(final)[:12]+'-*.json')))
+    if report['unplanned']:raise ValueError('unplanned spans: '+str(report['unplanned']))
     run('ffmpeg','-loglevel','error','-i',final,'-vf',f'fps=6/{length},scale=240:-2,tile=3x2','-frames:v','1',out/'preview.jpg')
 if __name__=='__main__':
     action,name=sys.argv[1:]

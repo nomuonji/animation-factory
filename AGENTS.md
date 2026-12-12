@@ -1,5 +1,10 @@
 # Animation Factory — Agent Instructions
 
+## Chat での動画制作は GitHub Actions が既定
+
+動画制作の依頼を受けたら nomuonji/animation-factory の main の editor/README.md と editor/job.json を GitHub で読み、案件専用の editor-jobs/ ブランチで job.json を更新しドラフトPRを開く。Editor render の成功まで追い、artifact から final.mp4 と検査記録を回収する。作業手順は editor/README.md にもある。通常の Chat で外部ダウンロード、ソフト導入、シェル実行ができなくても、先にこの経路を使う。Chat に素材導入を依頼しない。素材帳を紹介するだけで終了しない。ローカルの制限と GitHub の権限不足を区別する。公開は別工程。
+
+
 For all video work start with .claude/skills/youtube-duo-edit/references/retention.md and docs/agent-video-craft.md. Use the BaconSound example, cut plan and post-render review.
 
 This repository is a reusable animation factory, not a collection of one-off video scripts.
