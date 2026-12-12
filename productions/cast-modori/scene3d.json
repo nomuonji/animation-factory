@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "id": "cast-modori",
+    "kind": "character-sheet",
+    "title": "モドリ｜造形・表情・可動確認",
+    "fps": 24,
+    "width": 720,
+    "height": 1280
+  },
+  "set": {
+    "kind": "studio"
+  },
+  "cameras": {
+    "full": {
+      "pos": [
+        0,
+        0.54,
+        2.65
+      ],
+      "target": [
+        0,
+        0.53,
+        0
+      ],
+      "fov": 31
+    },
+    "close": {
+      "pos": [
+        0,
+        0.79,
+        1.45
+      ],
+      "target": [
+        0,
+        0.76,
+        0
+      ],
+      "fov": 31
+    },
+    "angle": {
+      "pos": [
+        1.65,
+        0.73,
+        2.1
+      ],
+      "target": [
+        0,
+        0.52,
+        0
+      ],
+      "fov": 31
+    }
+  },
+  "captions": {
+    "y": 0.75
+  },
+  "actors": {
+    "modori": {
+      "cast": "modori",
+      "root": {
+        "x": 0,
+        "z": 0,
+        "ry": 0
+      },
+      "pose": "idle"
+    }
+  },
+  "beats": [
+    {
+      "id": "front",
+      "shot": "full",
+      "dur": 0.8
+    },
+    {
+      "id": "turn",
+      "shot": "full",
+      "dur": 2.1,
+      "do": [
+        {
+          "at": 0,
+          "move": "modori",
+          "to": {
+            "ry": 3.141592653589793
+          },
+          "dur": 1
+        },
+        {
+          "at": 1.05,
+          "move": "modori",
+          "to": {
+            "ry": 6.283185307179586
+          },
+          "dur": 1
+        }
+      ]
+    },
+    {
+      "id": "doubt",
+      "shot": "close",
+      "line": {
+        "who": "modori",
+        "text": "それ、／もう一回見せて。"
+      },
+      "do": [
+        {
+          "at": 0,
+          "face": "modori",
+          "to": "doubtful",
+          "dur": 0.15
+        },
+        {
+          "at": 0,
+          "look": "modori",
+          "to": {
+            "yaw": 0.18,
+            "pitch": 0.14
+          },
+          "dur": 0.2
+        },
+        {
+          "at": "lineEnd",
+          "look": "modori",
+          "to": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "dur": 0.15
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "id": "surprise",
+      "shot": "close",
+      "dur": 0.7,
+      "do": [
+        {
+          "at": 0,
+          "face": "modori",
+          "to": "surprised",
+          "dur": 0.1
+        }
+      ]
+    },
+    {
+      "id": "gesture",
+      "shot": "angle",
+      "dur": 1.3,
+      "do": [
+        {
+          "at": 0,
+          "face": "modori",
+          "to": "polite",
+          "dur": 0.2
+        },
+        {
+          "at": 0,
+          "pose": "modori",
+          "to": "hand-up",
+          "dur": 0.35
+        },
+        {
+          "at": 0.9,
+          "pose": "modori",
+          "to": "idle",
+          "dur": 0.25
+        }
+      ]
+    },
+    {
+      "id": "bow",
+      "shot": "full",
+      "dur": 1,
+      "do": [
+        {
+          "at": 0,
+          "pose": "modori",
+          "to": "bow",
+          "dur": 0.3
+        },
+        {
+          "at": 0.65,
+          "pose": "modori",
+          "to": "idle",
+          "dur": 0.3
+        }
+      ]
+    }
+  ]
+}
