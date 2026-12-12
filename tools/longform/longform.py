@@ -168,7 +168,7 @@ def cached(out, key):
         return None
 
 
-def caption_image(text, width):
+def caption_image(text, width, background=(0, 0, 0, 160)):
     import render as R
     import numpy as np
     from PIL import Image, ImageDraw
@@ -189,12 +189,28 @@ def caption_image(text, width):
         if size < 14:
             raise ValueError('caption too long; split the caption chunks')
     lh = round(size * 1.4)
-    img = Image.new('RGBA', (width, lh * len(lines) + 20), (0, 0, 0, 160))
+    img = Image.new('RGBA', (width, lh * len(lines) + 20), background)
     d = ImageDraw.Draw(img)
     for i, line in enumerate(lines):
         d.text(((width - d.textlength(line, font=font)) / 2, i * lh + 6), line,
                font=font, fill='white', stroke_width=1, stroke_fill='black')
     return np.array(img)
+
+
+def subtitle_band(text, width, height):
+    """Opaque lower band only while a subtitle cue is active; labels remain independent."""
+    import numpy as np
+    color = (11, 20, 35, 255)
+    caption = caption_image(text, width, background=color)
+    padding = round(height * .039)
+    band_height = max(round(height * .132), caption.shape[0] + padding)
+    if band_height > height * .30:
+        raise ValueError('subtitle exceeds lower safe area; split caption chunks')
+    band = np.empty((band_height, width, 4), dtype=np.uint8)
+    band[:] = color
+    top = (band_height - padding - caption.shape[0]) // 2
+    band[top:top+caption.shape[0]] = caption
+    return band
 
 
 def render_chapter(b, lock, out, profile):
@@ -205,6 +221,14 @@ def render_chapter(b, lock, out, profile):
     out.mkdir(parents=True, exist_ok=True)
     with landscape(profile) as R:
         tl = R.build_timeline(b, lock)
+        # Shorts holds its final caption until the cut. In a long-form real
+        # audio clip, authored transcript timestamps are authoritative; an
+        # uncued observation interval must remain uncued, including in SRT/VTT.
+        for authored, beat in zip(b['beats'], tl['beats']):
+            clip = authored.get('clip')
+            if clip and not clip.get('tts') and beat['captions']:
+                end = beat['start'] + beat['lead'] + float(clip['lines'][-1]['to'])
+                beat['captions'][-1][1] = min(beat['captions'][-1][1], end)
         if not 0 < tl['total'] <= 180:
             raise ValueError('chapters must be <=180s; split by a meaningful scene boundary')
         silent = out / 'silent.mp4'
@@ -239,9 +263,9 @@ def render_chapter(b, lock, out, profile):
                         for a, e, text in bt['captions']:
                             if a <= t < e:
                                 if text not in text_cache:
-                                    text_cache[text] = caption_image(text, R.W)
+                                    text_cache[text] = subtitle_band(text, R.W, R.H)
                                 ov = text_cache[text]
-                                R._blend(fr, ov, R.H - ov.shape[0] - round(R.H * .055))
+                                R._blend(fr, ov, R.H - ov.shape[0])
                                 break
                         if bt.get('headline'):
                             key = 'headline:' + bt['headline']
