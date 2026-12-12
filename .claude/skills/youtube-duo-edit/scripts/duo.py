@@ -17,8 +17,13 @@ ap.add_argument('script', type=Path)
 ap.add_argument('out', type=Path)
 ap.add_argument('--takes', type=Path)
 ap.add_argument('--vertical', action='store_true')
+ap.add_argument('--cast-job',type=Path)
 args = ap.parse_args()
 rows = json.loads(args.script.read_text(encoding='utf-8'))
+cast = None
+if args.cast_job:
+    from castedit import CastEdit
+    cast=CastEdit(json.loads(args.cast_job.read_text()),Path.cwd().resolve(),args.script.resolve().parent)
 if not rows:
     raise ValueError('empty dialogue')
 for row in rows:
@@ -77,7 +82,7 @@ def note(at, h, vol=0.05, dec=8, sweep=0, noise=0):
     k = int(sr * at)
     u = np.arange(sr) / sr
     z[k:k + sr] += vol * (np.sin(6.283 * (h * u + sweep * u * u)) + noise * np.random.randn(sr)) * np.exp(-dec * u) * np.minimum(1, u * 300)
-for k, t in enumerate(np.arange(0, n / sr, 0.125)):
+for k, t in enumerate([] if cast else np.arange(0, n / sr, 0.125)):
     if rows[max(0, np.searchsorted(times, t, side='right') - 1)].get('quiet'):
         continue
     root = [146.83, 196, 130.81, 164.81][k // 16 % 4]
@@ -88,7 +93,7 @@ for k, t in enumerate(np.arange(0, n / sr, 0.125)):
         note(t, 200, 0.019, 35, 0, 1)
     if k % 8 in (1, 4, 7):
         note(t, root * [2, 3, 2.5, 4][k // 3 % 4], 0.026, 13)
-for j, row in enumerate(rows):
+for j, row in enumerate([] if cast else rows):
     at = times[j] + row.get('reveal',0) * dur[j]
     if row.get('stage') == 'weeks':
         for beat, pitch in enumerate((440,554,659,830)):
@@ -113,6 +118,9 @@ for e in events:
     if 'sound' in e:
         pos=round(e['at']*sr)
         z[pos:pos+sr]+=fx.sound(e['sound'],sr)*e.get('gain',.55)
+if cast:
+    z+=cast.prepare(times,dur,n,sr)
+    Path('cast-cues.json').write_text(json.dumps(dict(cues=cast.cue_records,music=cast.music_records),ensure_ascii=False))
 for name, stem in [('dialogue', dialogue), ('music-fx', z - dialogue)]:
     with wave.open(name + '.wav', 'wb') as w:
         w.setparams((1, 2, sr, 0, 'NONE', ''))
@@ -215,7 +223,10 @@ for frame in range(math.ceil(n / sr * 30)):
     row = rows[j]
     focus = row.get('close', False)
     x = 330 if V else 640
-    if row.get('stage') and not focus:
+    if cast:
+        im=cast.draw(j,t,u,q,float(np.std(dialogue[frame*800:frame*800+800])))
+        d=ImageDraw.Draw(im)
+    elif row.get('stage') and not focus:
         import office
         office.draw(im, row, u, q, t, font, host, g, V)
     elif focus:
@@ -230,7 +241,7 @@ for frame in range(math.ceil(n / sr * 30)):
             talk = g == h and q < 1
             host(x + (-1 if h else 1) * (153 if V else 305), (633 if V else 342) - (10 * math.sin(u * 14) if talk else 0), h, (1.33 if V else 1.85) * (1.07 if talk else 1), talk)
     early = q < row.get('reveal', 0)
-    if not early:
+    if not early and not cast:
         words(row.get('headline', ''), x if V or not focus else 895, 274 if V else 296 if focus else 87, 580 if V or focus else 1090, 76 if focus else 55, Y)
     if events:
         height = 820 if V else 535
