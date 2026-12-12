@@ -38,3 +38,9 @@ Irodori CPU v0.1.1 の導入は nomuonji/animation-factory の .github/workflows
 ~~~bash
 ffmpeg -hide_banner -i out/duo.mp4 -vf blackdetect=d=0.05 -af ebur128=peak=true -f null -
 ~~~
+
+## 実物でギャグを回収する
+
+職場コントなら references/calendar.json を参照。scripts/office.py が予定表・招待・空席・通知などの小道具を描く。stage はこの作例の場面名で、他の題材に「働く時間がない」などの作例文言を流用しない。異なる題材では stage を省略するか専用の素材を作る。台詞に出る前に結論を小道具で漏らさないこと。検証結果は references/edit-notes.md に追記する。
+
+レンダリング後に python scripts/check.py out を実行する。完成MP4の字幕帯に文字が存在する時刻とSRTを全フレームで照合し、out/review.jpg を作る。文字列の正しさ・表情・声質・笑いは別途確認。反応待ちで字幕を消す仕様。旧作や任意動画の検査には使わない。
