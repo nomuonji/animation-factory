@@ -3,96 +3,337 @@
   "dialogue": [
     {
       "role": "A",
-      "text": "会議が半分になったよ。",
-      "headline": "働き方改革",
+      "text": "英語でノーって言ったのに、窓を開けていいんだよ。",
+      "caption": "NOなのに\n開けていい！？",
+      "headline": "英語の罠",
       "hit": "up",
-      "purpose": "改善を予告"
+      "purpose": "矛盾を提示"
     },
     {
       "role": "B",
-      "text": "どうやったの？",
-      "gap": 0.3,
-      "purpose": "方法を尋ねる"
+      "text": "え、拒否されたんじゃないの？",
+      "caption": "拒否されたのでは？",
+      "gap": 0.22,
+      "purpose": "自然な誤読"
     },
     {
       "role": "A",
-      "text": "前半と後半に分けた。",
-      "before": "前半と…",
-      "reveal": 0.5,
-      "quiet": true,
-      "gap": 0.35,
-      "purpose": "半分の意味を反転"
+      "text": "例えば、ドゥーユーマインド、イフアイオープンザウィンドウ？",
+      "caption": "Do you mind if I\nopen the window?",
+      "headline": "窓を開けたい",
+      "purpose": "具体的な英語の問い"
     },
     {
       "role": "B",
-      "text": "増えてるじゃん！",
-      "headline": "２本立て",
+      "text": "イエス！ 開けていいよ！",
+      "caption": "Yes! 開けていいよ！",
+      "headline": "許可のつもり",
+      "hit": "up",
+      "gap": 0.25,
+      "purpose": "視聴者と同じ誤答"
+    },
+    {
+      "role": "A",
+      "text": "待って。それだと、気になりますって答えてる。",
+      "caption": "Yes = 気になる",
+      "headline": "まさかの拒否",
+      "before": "Yes = …？",
+      "reveal": 0.42,
+      "quiet": true,
       "close": true,
-      "gap": 0.65,
-      "purpose": "回数が増えたと指摘"
+      "hit": "drop",
+      "gap": 0.35,
+      "purpose": "誤答の意味を反転"
+    },
+    {
+      "role": "B",
+      "text": "じゃあ、何て言えばいいの？",
+      "caption": "正解は？",
+      "gap": 0.95,
+      "purpose": "短い想起"
+    },
+    {
+      "role": "A",
+      "text": "ノー、ノットアットオール。全然気にしません。",
+      "caption": "No, not at all.\n全然気にしません",
+      "headline": "NOが正解",
+      "before": "正解は…",
+      "reveal": 0.28,
+      "hit": "up",
+      "close": true,
+      "purpose": "許可の回答と理由"
+    },
+    {
+      "role": "A",
+      "text": "マインドは、気にするという意味だからね。",
+      "caption": "mind = 気にする",
+      "headline": "質問の中身",
+      "purpose": "原語と意味を接続"
+    },
+    {
+      "role": "B",
+      "text": "つまり、気にするか聞かれたら、ノーで許可か。",
+      "caption": "気にする？→ No.\nだから許可になる",
+      "purpose": "理解の再構成"
+    },
+    {
+      "role": "A",
+      "text": "でも、キャンアイ、ならイエスでいい。",
+      "caption": "Can I ...?\nYes. = 許可",
+      "headline": "ここだけ注意",
+      "hit": "up",
+      "purpose": "別の質問への誤一般化防止"
+    },
+    {
+      "role": "B",
+      "text": "英語、返事する前に質問ちゃんと聞かなきゃ。",
+      "caption": "答えは質問次第。",
+      "headline": "Yes？ No？",
+      "gap": 0.5,
+      "purpose": "冒頭の疑問を回収"
     }
   ],
   "cues": [
     {
       "id": "a0",
       "line": 0,
-      "offset": -0.22,
-      "length": 0.6
+      "length": 0.65,
+      "fraction": 0,
+      "offset": -0.15,
+      "db": -7
     },
     {
       "id": "blue",
       "line": 0,
-      "length": 0.54
+      "length": 0.65,
+      "fraction": 0,
+      "offset": 0
     },
     {
-      "id": "a130",
+      "id": "a53",
       "line": 0,
-      "offset": 0.58,
-      "length": 0.43
+      "length": 0.38,
+      "fraction": 0.46,
+      "offset": 0,
+      "db": -10
+    },
+    {
+      "id": "white",
+      "line": 0,
+      "length": 0.65,
+      "fraction": 0.46,
+      "offset": 0
     },
     {
       "id": "a22",
       "line": 1,
-      "length": 0.4
+      "length": 0.3,
+      "fraction": 0,
+      "offset": 0,
+      "db": -7
     },
     {
-      "id": "a24",
+      "id": "a26",
       "line": 2,
-      "length": 0.48
+      "length": 0.4,
+      "fraction": 0,
+      "offset": -0.1,
+      "db": -9
     },
     {
-      "id": "black",
+      "id": "a31",
       "line": 2,
-      "fraction": 0.5,
-      "length": 0.72
+      "length": 0.7,
+      "fraction": 0.18,
+      "offset": 0,
+      "db": -10
     },
     {
-      "id": "a53",
+      "id": "a118",
       "line": 2,
-      "fraction": 0.5,
-      "length": 0.4
+      "length": 0.28,
+      "fraction": 0.7,
+      "offset": 0,
+      "db": -8
+    },
+    {
+      "id": "a130",
+      "line": 3,
+      "length": 0.53,
+      "fraction": 0,
+      "offset": 0,
+      "db": -8
     },
     {
       "id": "white",
       "line": 3,
-      "length": 0.86
+      "length": 0.48,
+      "fraction": 0,
+      "offset": 0
+    },
+    {
+      "id": "a24",
+      "line": 4,
+      "length": 0.46,
+      "fraction": 0,
+      "offset": 0,
+      "db": -7
+    },
+    {
+      "id": "black",
+      "line": 4,
+      "length": 0.75,
+      "fraction": 0.42,
+      "offset": 0
     },
     {
       "id": "shake",
-      "line": 3,
-      "length": 0.3
+      "line": 4,
+      "length": 0.35,
+      "fraction": 0.42,
+      "offset": 0
     },
     {
-      "id": "a134",
-      "line": 3,
-      "length": 0.34
+      "id": "a53",
+      "line": 4,
+      "length": 0.45,
+      "fraction": 0.42,
+      "offset": 0,
+      "db": -7
     },
     {
       "id": "a122",
-      "line": 3,
-      "offset": 0.53,
-      "length": 0.75
+      "line": 4,
+      "length": 0.6,
+      "fraction": 0.85,
+      "offset": 0,
+      "db": -10
+    },
+    {
+      "id": "a94",
+      "line": 5,
+      "length": 0.48,
+      "fraction": 0,
+      "offset": -0.15,
+      "db": -8
+    },
+    {
+      "id": "a6",
+      "line": 5,
+      "length": 0.75,
+      "fraction": 0.8,
+      "offset": 0,
+      "db": -11
+    },
+    {
+      "id": "a8",
+      "line": 6,
+      "length": 0.6,
+      "fraction": 0.28,
+      "offset": 0,
+      "db": -9
+    },
+    {
+      "id": "white",
+      "line": 6,
+      "length": 0.75,
+      "fraction": 0.28,
+      "offset": 0
+    },
+    {
+      "id": "a96",
+      "line": 6,
+      "length": 0.7,
+      "fraction": 0.36,
+      "offset": 0,
+      "db": -8
+    },
+    {
+      "id": "a130",
+      "line": 6,
+      "length": 0.55,
+      "fraction": 0.82,
+      "offset": 0,
+      "db": -10
+    },
+    {
+      "id": "a120",
+      "line": 7,
+      "length": 0.32,
+      "fraction": 0.25,
+      "offset": 0,
+      "db": -9
+    },
+    {
+      "id": "a59",
+      "line": 7,
+      "length": 0.53,
+      "fraction": 0.55,
+      "offset": 0,
+      "db": -10
+    },
+    {
+      "id": "blue",
+      "line": 7,
+      "length": 0.48,
+      "fraction": 0.25,
+      "offset": 0
+    },
+    {
+      "id": "a22",
+      "line": 8,
+      "length": 0.32,
+      "fraction": 0,
+      "offset": 0,
+      "db": -9
+    },
+    {
+      "id": "a107",
+      "line": 8,
+      "length": 0.5,
+      "fraction": 0.62,
+      "offset": 0,
+      "db": -8
+    },
+    {
+      "id": "a2",
+      "line": 9,
+      "length": 0.43,
+      "fraction": 0,
+      "offset": 0,
+      "db": -9
+    },
+    {
+      "id": "blue",
+      "line": 9,
+      "length": 0.62,
+      "fraction": 0,
+      "offset": 0
+    },
+    {
+      "id": "a118",
+      "line": 9,
+      "length": 0.3,
+      "fraction": 0.65,
+      "offset": 0,
+      "db": -8
+    },
+    {
+      "id": "a134",
+      "line": 10,
+      "length": 0.32,
+      "fraction": 0.3,
+      "offset": 0,
+      "db": -9
+    },
+    {
+      "id": "a130",
+      "line": 10,
+      "length": 0.6,
+      "fraction": 0.85,
+      "offset": 0,
+      "db": -10
     }
   ],
-  "promise": "会議をどうやって半分にした？"
+  "promise": "『Do you mind if I open the window?』へのNoは許可になる。Can I?との対比で理由まで理解できる。"
 }
