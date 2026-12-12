@@ -1,0 +1,76 @@
+{
+ "reviewed":"2026-12-13",
+ "sources":[
+ {
+  "id": "S1",
+  "url": "https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/",
+  "title": "YouTube × Jenny Hoyos"
+ },
+ {
+  "id": "S2",
+  "url": "https://support.google.com/youtube/answer/9314415?hl=en-on-2",
+  "title": "YouTube 視聴者維持率"
+ },
+ {
+  "id": "S3",
+  "url": "https://link.springer.com/article/10.1007/s11747-025-01137-x",
+  "title": "JAMS・広告映像と注意"
+ },
+ {
+  "id": "S4",
+  "url": "https://www.adobe.com/jp/creativecloud/video/discover/j-cut-and-l-cut.html",
+  "title": "Adobe J/Lカット"
+ },
+ {
+  "id": "S5",
+  "url": "https://www.ipsj.or.jp/event/taikai/83/ipsj_web2021/data/pdf/1ZB-03.html",
+  "title": "情報処理学会・共感チャネル"
+ },
+ {
+  "id": "S6",
+  "url": "https://thetv.jp/news/detail/222819/",
+  "title": "ザテレビジョン・ワイプ芸"
+ },
+ {
+  "id": "S7",
+  "url": "https://www.dga.org/craft/dgaq/issues/1103-fall-2011/television-football",
+  "title": "DGA・CBSのスポーツ中継"
+ },
+ {
+  "id": "S8",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27482091/",
+  "title": "PNAS・スローの判断バイアス"
+ },
+ {
+  "id": "S9",
+  "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/acp.3973",
+  "title": "Applied Cognitive Psychology・視線計測"
+ },
+ {
+  "id": "S10",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13055605/",
+  "title": "オンライン学習40研究のメタ分析"
+ },
+ {
+  "id": "S11",
+  "url": "https://juhokim.com/files/LAS2014-Engagement.pdf#page=1",
+  "title": "Guoほか・edXの視聴ログ"
+ },
+ {
+  "id": "S12",
+  "url": "https://escholarship.org/uc/item/55v7s9t1",
+  "title": "Fiorella・図解実験"
+ }
+],
+ "studies":[
+ {"id":"hook","name":"冒頭先出し","goal":"冒頭離脱を抑える","evidence":"制作者の経験・公式推奨","sources":["S1","S2"],"finding":"Jenny Hoyosは最初の1秒を重視。YouTubeは後半の人気箇所を早く出す案を提示。","use":"結果の直前を短く見せ、原因を追う。","avoid":"答えまで見せると疑問が消える。","test":"順番だけ変え、短尺は冒頭の視聴継続、横長は30秒残存率を比較。"},
+ {"id":"jump","name":"ジャンプカット","goal":"注意を戻す","evidence":"広告の視線研究","sources":["S3"],"finding":"場面転換と短時間の注意集中に関連。増やすほど効果が伸びるわけではない。","use":"意味が変わらない待ち時間だけを抜く。","avoid":"笑いの前の沈黙や因果に必要な過程を残す。","test":"編集点前後の離脱と初見の理解を対照版と比較。"},
+ {"id":"jcut","name":"Jカット","goal":"次の話者へつなぐ","evidence":"映画編集の慣行","sources":["S4"],"finding":"次の音が画面より早く入る。普及の根拠に限る。","use":"相手の表情を残して次の声を入れる。","avoid":"口元がずれる同期素材を避ける。","test":"誰が話し始めたかの取り違えとつながりの自然さ。"},
+ {"id":"lcut","name":"Lカット","goal":"反応を見せる","evidence":"映画編集の慣行","sources":["S4"],"finding":"前の音が次の画に続く。普及の根拠に限る。","use":"言い終わる少し前に聞き手や対象へ切る。","avoid":"表情で答えを先に教えない。","test":"カット直後の違和感と結末の予測位置。"},
+ {"id":"reaction","name":"リアクションワイプ","goal":"面白さ・共感","evidence":"国内視聴実験・番組例","sources":["S5","S6"],"finding":"ワイプの内容により面白さや感情の評価が変わった。常設の優位性は未確認。","use":"本編と異なる反応が出る瞬間だけ同期した小窓を入れる。","avoid":"本編と同じ顔の重複や無関係な反応の偽装を避ける。","test":"同じ声で小窓あり・なしを比較。笑った時刻と見落としを記録。"},
+ {"id":"replay","name":"実速からスロー再生","goal":"見逃しを回収","evidence":"中継の慣行・判断実験","sources":["S7","S8"],"finding":"CBSが1963年の試合で即時再生。別の4実験ではスローで意図的に見えやすくなった。","use":"実速を残し、再生倍率を表示して対象を再提示。","avoid":"スローだけで人物の意図や反応の速さを判断させない。","test":"見逃した動作の正答率と誤認を比較。"},
+ {"id":"cue","name":"同期ハイライト","goal":"視線誘導・理解","evidence":"視線実験・メタ分析","sources":["S9","S10"],"finding":"教材の動的な目印は関連箇所への注意を助けた。強調の重ね過ぎに注意。","use":"話題の数値や部位を一つずつ囲う。","avoid":"画面に答えがまだない時点から強調しない。","test":"該当数値を言えた割合を同一素材の無強調版と比較。"},
+ {"id":"draw","name":"段階的な描き込み","goal":"順序・経路の理解","evidence":"視聴ログ・関連実験","sources":["S11","S12"],"finding":"edXの4講座、約690万視聴セッションの観察と、事前知識等で結果が異なる講師作図実験。線のアニメ単独は未実証。","use":"話の順に始点から終点まで線を伸ばす。","avoid":"既知の図を延々と描かない。","test":"完成図のみの版と、順序を再現できた割合を比較。"}
+ ],
+ "trials":[]
+}
