@@ -1,7 +1,6 @@
 name: Editor render
 on:
-  push:
-    branches: ['editor-jobs/**']
+  pull_request:
     paths: ['editor/job.json', 'editor/runner.py', '.github/workflows/editor-render.yml']
   workflow_dispatch:
     inputs:
