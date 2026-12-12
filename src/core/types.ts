@@ -203,7 +203,7 @@ export type TimelineEvent =
   | ExhibitEvent;
 
 export type TtsEventKind = "dialogue.say" | "ui.speech";
-export type TtsProvider = "none" | "espeak-ng" | "piper-plus" | "voicevox" | "voicevox-nemo";
+export type TtsProvider = "none" | "espeak-ng" | "piper-plus" | "voicevox" | "voicevox-nemo" | "irodori-cpu";
 export type BgmPreset = "office-night" | "retro-drone";
 export type SfxPreset = "heal" | "impact" | "coin" | "alert";
 
@@ -215,6 +215,10 @@ export interface TtsVoiceProfile {
   volume?: number;
   speedScale?: number;
   intonationScale?: number;
+  instructions?: string;
+  seed?: number;
+  voiceCaption?: string;
+  irodoriModel?: "irodori-tts-v5-mf" | "irodori-tts-v5";
 }
 
 export interface TtsConfig {

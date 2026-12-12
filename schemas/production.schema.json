@@ -198,7 +198,8 @@
                 "espeak-ng",
                 "piper-plus",
                 "voicevox",
-                "voicevox-nemo"
+                "voicevox-nemo",
+                "irodori-cpu"
               ]
             },
             "events": {
@@ -453,6 +454,25 @@
           "type": "number",
           "minimum": 0.5,
           "maximum": 2
+        },
+        "instructions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "voiceCaption": {
+          "type": "string",
+          "minLength": 1
+        },
+        "irodoriModel": {
+          "enum": [
+            "irodori-tts-v5-mf",
+            "irodori-tts-v5"
+          ]
         }
       }
     }
