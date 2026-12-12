@@ -48,6 +48,7 @@ tear 破り紙
 scan 走査線切替"""
 LABELS=dict(line.split() for line in NAMES.splitlines())
 KEYS=list(LABELS)
+import tv
 SOUNDS='pop ding click thud low sweep zip scratch bell fail success snap tick sparkle drum roll'.split()
 K='#121321'
 Y='#ffdb35'
@@ -67,6 +68,7 @@ def zoom(im,x,y,z):
 
 def fx(im,e,p,old=None):
     key=e['fx']
+    if key in tv.MODES:return tv.render(im,e,p)
     idx=KEYS.index(key)
     w,h=im.size
     m=min(w,h)
@@ -292,6 +294,13 @@ def validate(events):
         if not all(0<=e.get(k,.5)<=1 for k in ['x','y']):raise ValueError(e)
         if 'sound' in e and e['sound'] not in SOUNDS:raise ValueError(e)
         if 'fx' in e:
+            if e['fx'] in tv.MODES:
+                chunks=e.get('text','').split('|')
+                if not all(chunks) or (e['fx'] in ('speaker','split-talk') and len(chunks)!=2):
+                    raise ValueError(e)
+                if 'beats' in e and (len(e['beats'])!=len(chunks)-1 or any(not 0<b<1 for b in e['beats']) or sorted(set(e['beats']))!=e['beats']):
+                    raise ValueError('bad word timing')
+                continue
             if 8<=KEYS.index(e['fx'])<16 and not e.get('text'):raise ValueError(e)
         elif 'sound' not in e:raise ValueError(e)
 
@@ -302,7 +311,7 @@ def apply(im,events,t,previous,cache):
         if p>=1:
             cache.pop(i,None)
             continue
-        if KEYS.index(e['fx'])>=32 and i not in cache:cache[i]=previous or I.new('RGB',im.size,K)
+        if e['fx'] in KEYS[32:] and i not in cache:cache[i]=previous or I.new('RGB',im.size,K)
         im=fx(im,e,p,cache.get(i))
     return im
 

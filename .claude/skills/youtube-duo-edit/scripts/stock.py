@@ -30,6 +30,13 @@ def build():
         length=sum(round(x['dur']*30) for x in shots[key])/30
         add('edit.'+key,s.pop('name'),'編集',s.pop('goal'),'Edit08',t,length,shots[key],**s)
         t+=length
+    from external import catalog
+    lookup={i['id']:i for i in catalog()}
+    for i,(name,key,words,origin) in enumerate(read('tv')):
+        src=lookup['yt.'+str(origin) if isinstance(origin,int) else 'hf.components.'+origin]
+        db['sources'].append(dict(id=src['id'],title=src['kind']+' / '+src['name'],url=src['url']))
+        add('tv.'+key,name,'外部参考・自作',name,'TV10',i*2,2,dict(at=0,dur=2,fx=key,text=words),
+            sources=[src['id']],evidence='公開章から着想' if isinstance(origin,int) else '外部コードの動作原理を独自実装')
     ids={r['id'] for r in rows}
     assert len(ids)==len(rows) and set(shots)=={r['id'] for r in db['studies']}
     for trial in db['trials']:

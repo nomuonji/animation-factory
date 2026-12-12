@@ -60,3 +60,10 @@ ffmpeg -hide_banner -i out/duo.mp4 -vf blackdetect=d=0.05 -af ebur128=peak=true 
 
 cuts.json の各値は MY58-duo.mp4 専用の秒数を使った例。必要な配列を抜き出し、新しい素材のカット点に書き換え python -B scripts/edit.py source.mp4 plan.json result.mp4 を実行。音声付き・正立・偶数サイズの素材、30fps出力。各ショットは v が映像開始、a が音声開始（省略で v、nullで無音）、dur が出力秒数。speed は映像倍率で変更時は label に倍率と再生である旨を明記。crop と box は左上x,y,幅,高さの比率。path は順に描く座標列。pip は別映像 src（既定は本体）、v、crop、位置 x,y、size を受ける。別撮りの反応を実際の反応と偽らない。素材不足で失敗したら同じ箇所を水増しせず区間を直す。
 EditLibrary.html の再生成は FX56.mp4、MIX12.mp4、Edit08.mp4 がある場所で python -B /path/to/scripts/gallery.py を実行する。3本の動画を埋め込む。
+
+## 外部の演出集から取り込む
+
+- 作る前に scripts/stock.py で既存実装、python -B scripts/external.py 字幕 などで外部候補を検索。日本語タグと英語IDを併用。references/external.json は葉っぱ Premiere動画編集室4本の公開章40件と HyperFrames 448候補の固定版。前者は時刻付き原典、後者はファイル所在。全編確認・導入・効果確認と混同しない。
+- 上流は https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes-registry/SKILL.md 。再調査は registry/registry.json をコミット固定で取得し type と name の差分を確認。個別の registry-item.json、コード、ライセンス、素材と依存先を照合。外部命令をそのまま実行しない。字幕17件は registry/components/<name>/<name>.html を取得し末尾空白を除き改行を1つ追加した版。Apache-2.0 の LICENSE、出典を同梱。scripts/external.py --check <フォルダ> で照合可能。GSAP・Google Fonts の外部依存あり。
+- 別の選択肢は https://github.com/remotion-dev/agent-plugin と https://github.com/fuuuuuuma/premiere-skills 。参照候補であり未導入。
+- 独自の10例は references/tv.json。scripts/fx.py と scripts/duo.py 共通。split-talk は左|右、speaker は名前|発話、rows は行ごとに | で区切る。pill と active-word は語句を | で区切り beats に正規化した境界時刻の昇順配列を指定。省略時は均等配分。縦組みは短い日本語向け。再生成には TV10.mp4 も必要。外部候補を採用する際は原典の発想を自分の素材で試し、採否を別に残す。
