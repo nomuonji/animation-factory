@@ -10,6 +10,7 @@ G = '#a2b3bc'
 def font(s):
     return ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', s)
 import argparse, os, json, csv, subprocess
+import fx
 from pathlib import Path
 ap = argparse.ArgumentParser()
 ap.add_argument('script', type=Path)
@@ -99,6 +100,19 @@ for j, row in enumerate(rows):
         note(at, 170 if down else 590, 0.13, 8, -260 if down else 620, 0.12)
         if not down:
             note(at + 0.1, 880, 0.09)
+events = []
+for j,row in enumerate(rows):
+    for cue in row.get('effects', []):
+        at = times[j] + cue.get('offset',0)
+        if cue.get('onReveal'):
+            at += dur[j] * row['reveal']
+        events.extend(fx.expand([{**cue,'at':at}]))
+for e in events:
+    if e['at'] >= n / sr:
+        raise ValueError('effect outside film')
+    if 'sound' in e:
+        pos=round(e['at']*sr)
+        z[pos:pos+sr]+=fx.sound(e['sound'],sr)*e.get('gain',.55)
 for name, stem in [('dialogue', dialogue), ('music-fx', z - dialogue)]:
     with wave.open(name + '.wav', 'wb') as w:
         w.setparams((1, 2, sr, 0, 'NONE', ''))
@@ -188,6 +202,7 @@ with open('dialogue.srt', 'w', encoding='utf-8-sig') as f:
             start = middle
         cue += 1
         print(cue, tc(start) + ' --> ' + tc(end), row.get('caption', row['text']), '', sep='\n', file=f)
+previous, cache = None, {}
 for frame in range(math.ceil(n / sr * 30)):
     t = frame / 30
     j = max(0, np.searchsorted(times, t, side='right') - 1)
@@ -217,7 +232,19 @@ for frame in range(math.ceil(n / sr * 30)):
     early = q < row.get('reveal', 0)
     if not early:
         words(row.get('headline', ''), x if V or not focus else 895, 274 if V else 296 if focus else 87, 580 if V or focus else 1090, 76 if focus else 55, Y)
+    if events:
+        height = 820 if V else 535
+        scene = im.crop((0,0,W,height))
+        im.paste(fx.apply(scene,events,t,previous,cache),(0,0))
+        previous = scene
+        d = ImageDraw.Draw(im)
     d.rectangle((0, 820 if V else 535, W, H), K)
+    if events:
+        height = 820 if V else 535
+        scene = im.crop((0,0,W,height))
+        im.paste(fx.apply(scene,events,t,previous,cache),(0,0))
+        previous = scene
+        d = ImageDraw.Draw(im)
     d.rectangle((0, 820 if V else 535, W, 827 if V else 542), Y if g else B)
     words(('' if t < times[j] or q >= 1 else row.get('before', '') if early else row.get('caption', lines[j])), x, 931 if V else 622, 596 if V else 1190, 56 if V else 62, Y if g else B)
     encoder.stdin.write(im.tobytes())
