@@ -31,16 +31,16 @@ jobs:
           irodori-cpu --version
           irodori-cpu pull irodori-tts-v5-mf
           mkdir -p takes
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '学問が、才能を磨く。じゃあ、学問を磨くのは、誰？' -o takes/0.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'この一文、途中で主役が入れ替わったように見えませんか？' -o takes/1.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '答えは、経験。でも、主語はずっと、学問のまま。' -o takes/2.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '前半は、学問が、生まれ持った才能を磨く。' -o takes/3.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'ところが後半、今度は学問のほうが、磨かれる。' -o takes/4.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'ここで、同じ主語をもう一度、書き足してみて。' -o takes/5.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'ね。変わったのは、磨く側から、磨かれる側へってこと。' -o takes/6.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'たとえば、敬語の本を百冊読んでも、' -o takes/7.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '初めての電話で、もしもし、母です、って言っちゃう。' -o takes/8.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '学問を磨くのは、経験です。' -o takes/9.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 1 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '学問が、才能を磨く。じゃあ、学問を磨くのは、誰？' -o takes/0.wav
+
+          irodori-cpu say irodori-tts-v5-mf --threads 1 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '答えは、経験。でも、主語はずっと、学問のまま。' -o takes/2.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 1 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '前半は、学問が、生まれ持った才能を磨く。' -o takes/3.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 1 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'ところが後半、今度は学問のほうが、磨かれる。' -o takes/4.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 1 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'ここで、同じ主語をもう一度、書き足してみて。' -o takes/5.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 1 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'ね。変わったのは、磨く側から、磨かれる側へってこと。' -o takes/6.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 1 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'たとえば、敬語の本を百冊読んでも、' -o takes/7.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 1 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '初めての電話で、もしもし、母です、って言っちゃう。' -o takes/8.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 1 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '学問を磨くのは、経験です。' -o takes/9.wav
       - uses: actions/upload-artifact@v4
         if: always()
         with:
