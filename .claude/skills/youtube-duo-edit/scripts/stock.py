@@ -1,11 +1,11 @@
 """Build the stock from implementation files. Search or export without a server."""
 import argparse, json, re
 from pathlib import Path
-from fx import KEYS,LABELS,SOUNDS
 root=Path(__file__).resolve().parent.parent/'references'
 def read(name):
     return json.loads((root/(name+'.json')).read_text(encoding='utf8'))
-def build():
+def archived_build():
+    from fx import KEYS,LABELS,SOUNDS
     db=read('evidence')
     refs={x['id'] for x in db['sources']}
     rows=[]
@@ -30,7 +30,7 @@ def build():
         length=sum(round(x['dur']*30) for x in shots[key])/30
         add('edit.'+key,s.pop('name'),'編集',s.pop('goal'),'Edit08',t,length,shots[key],**s)
         t+=length
-    from external import catalog
+    from external import archived_catalog as catalog
     lookup={i['id']:i for i in catalog()}
     for i,(name,key,words,origin) in enumerate(read('tv')):
         src=lookup['yt.'+str(origin) if isinstance(origin,int) else 'hf.components.'+origin]
@@ -46,14 +46,12 @@ def build():
         row.setdefault('evidence','自作・効果未検証')
         row['implementation']='scripts/edit.py' if row['group']=='編集' else 'scripts/fx.py'
     return dict(reviewed=db['reviewed'],sources=db['sources'],items=rows)
+
+from editors import items
+def build():
+    return dict(items=list(items()))
+def catalog():
+    return items()
 if __name__=='__main__':
-    ap=argparse.ArgumentParser()
-    ap.add_argument('query',nargs='?',default='')
-    ap.add_argument('--json',action='store_true')
-    ap.add_argument('--research',action='store_true')
-    args=ap.parse_args()
-    data=build()
-    data['items']=[r for r in data['items'] if args.query.lower() in json.dumps(r,ensure_ascii=False).lower() and (not args.research or r.get('sources'))]
-    if args.json: print(json.dumps(data,ensure_ascii=False,indent=1))
-    else:
-        for r in data['items']:print(r['id'],r['name'],r['goal'],r['evidence'],r['clip'],r['start'])
+    from editors import main
+    main()

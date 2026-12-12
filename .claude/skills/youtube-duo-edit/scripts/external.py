@@ -3,7 +3,7 @@ import json,hashlib,sys
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent/'references'
 data=json.loads((root/'external.json').read_text(encoding='utf8'))
-def catalog():
+def archived_catalog():
     for i,(video,time,title) in enumerate(data['chapters']):
         yield dict(id='yt.'+str(i),name=title,kind='葉っぱ・公開章',url=f'https://www.youtube.com/watch?v={video}&t={time}s')
     for group in ['blocks','components']:
@@ -17,9 +17,12 @@ def check(folder):
         if hashlib.sha256((Path(folder)/name).read_bytes()).hexdigest()!=digest:
             raise ValueError(name)
     print(len(data['files']),'verified')
+
+from editors import items
+def build():
+    return dict(items=list(items()))
+def catalog():
+    return items()
 if __name__=='__main__':
-    if sys.argv[1:2]==['--check']:check(sys.argv[2])
-    else:
-        for item in catalog():
-            if ' '.join(sys.argv[1:]).lower() in json.dumps(item,ensure_ascii=False).lower():
-                print(item['id'],item['name'],item['url'])
+    from editors import main
+    main()

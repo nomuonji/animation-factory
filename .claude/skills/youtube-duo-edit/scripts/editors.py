@@ -1,0 +1,20 @@
+"""Read the human editing shelf without importing a rendering engine."""
+from pathlib import Path
+import html,sys,json
+source=Path(__file__).resolve().parent.parent/'references/editors.md'
+def items():
+    section=''
+    for line in source.read_text(encoding='utf8').splitlines():
+        if line.startswith('## '):section=line[3:]
+        if line.startswith('- ') and ' | ' in line:
+            code,name,note,url=line[2:].split(' | ')
+            yield dict(id=code,name=name,group=section,goal=note,url=url)
+def main():
+    args=sys.argv[1:]
+    if '--research' in args:raise SystemExit('Use references/evidence.json for previous studies.')
+    query=' '.join(a for a in args if not a.startswith('--')).lower()
+    rows=[r for r in items() if query in ' '.join(r.values()).lower()]
+    if '--json' in args:print(json.dumps(dict(items=rows),ensure_ascii=False))
+    else:
+        for row in rows:print(*row.values())
+if __name__=='__main__':main()
