@@ -1,0 +1,22 @@
+{
+  "vertical": true,
+  "dialogue": [
+    {"role":"A","text":"会議が半分になったよ。","headline":"働き方改革","hit":"up"},
+    {"role":"B","text":"どうやったの？","gap":0.3},
+    {"role":"A","text":"前半と後半に分けた。","before":"前半と…","reveal":0.5,"quiet":true,"gap":0.35},
+    {"role":"B","text":"増えてるじゃん！","headline":"２本立て","close":true,"gap":0.65}
+  ],
+  "cues": [
+    {"id":"a0","line":0,"offset":-0.22,"length":0.6},
+    {"id":"blue","line":0,"length":0.54},
+    {"id":"a130","line":0,"offset":0.58,"length":0.43},
+    {"id":"a22","line":1,"length":0.4},
+    {"id":"a24","line":2,"length":0.48},
+    {"id":"black","line":2,"fraction":0.5,"length":0.72},
+    {"id":"a53","line":2,"fraction":0.5,"length":0.4},
+    {"id":"white","line":3,"length":0.86},
+    {"id":"shake","line":3,"length":0.3},
+    {"id":"a134","line":3,"length":0.34},
+    {"id":"a122","line":3,"offset":0.53,"length":0.75}
+  ]
+}

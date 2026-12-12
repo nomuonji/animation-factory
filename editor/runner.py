@@ -1,0 +1,119 @@
+"""Data-only editor jobs. Run from repository root."""
+import sys, re, json, hashlib, subprocess as sp, os, zipfile, math
+from pathlib import Path
+from urllib.parse import urljoin
+home=Path('.claude/skills/youtube-duo-edit')
+work=Path('.editor-work')
+out=Path('editor-output')
+def load(path):
+    return json.loads(path.read_text(encoding='utf8'))
+def save(path,obj):
+    path.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf8')
+def sha(p):
+    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def run(*args):
+    sp.run(args,check=True)
+def download(url,p,page):
+    if not url.startswith(('https://www.aomoya.com/','https://miirriin.com/','https://soundeffect-lab.info/')):
+        raise ValueError('unapproved source')
+    run('curl','-fsSL','--proto','=https','--max-filesize','50000000','--retry','3','--max-time','90','-e',page,url,'-o',p)
+def fetch(job):
+    assets={}
+    pictures=load(home/'references/BaconFX-sources.json')['assets']
+    for key,x in zip(('timer','blue','white','shake','black','retort'),pictures,strict=True):
+        if key in ('blue','white','black','shake'):
+            assets[key]=dict(x,track='picture')
+    for path in (home/'references').glob('SoundStock*.json'):
+        bank=load(path)
+        for x in bank['assets']:
+            key=x['id'] if path.stem=='SoundStock' else path.stem+'.'+x['id']
+            assets[key]=dict(name=x['name'],source=x['page'],terms=bank['terms'],sha256=x['sha256'],track='sound')
+    report={}
+    for c in job['cues']:
+        key=c['id']
+        if not re.fullmatch(r'[\w.-]+',key) or key not in assets:raise ValueError('unknown asset '+key)
+        if key in report:continue
+        x=assets[key].copy()
+        page=x['source']
+        print('Fetch',key,x['name'])
+        dest=work/('asset-'+key)
+        if x['track']=='sound':
+            listing=work/('list-'+hashlib.sha256(page.encode()).hexdigest())
+            if not listing.exists():download(page,listing,page)
+            links=re.findall(r'href="([^"]+\.mp3)"\s+download="([^"]+)\.mp3"',listing.read_text())
+            rel=next((u for u,n in links if n==x['name']),None)
+            if not rel:raise ValueError('sound not found: '+x['name'])
+            download(urljoin(page,rel),dest,page)
+        else:
+            download(x.pop('download'),dest,page)
+            if key in ('white','black'):
+                with zipfile.ZipFile(dest) as z:
+                    if z.getinfo(x['name']).file_size>30000000:raise ValueError('unexpected size')
+                    data=z.read(x['name'])
+                dest.write_bytes(data)
+        if sha(dest)!=x['sha256']:raise ValueError('source changed: '+key)
+        report[key]=x
+        save(out/'sources.json',report)
+    if not report:raise ValueError('no real assets')
+    with open(os.environ['GITHUB_ENV'],'a') as f:print('NARRATE='+('no' if 'video' in job else 'yes'),file=f)
+def render(job):
+    sources=load(out/'sources.json')
+    if 'video' in job:
+        src=Path(job['video']).resolve()
+        if not src.is_relative_to(Path.cwd()) or src.suffix!='.mp4':raise ValueError('repository MP4 required')
+        times=dur=[]
+    else:
+        save(work/'dialogue.json',job['dialogue'])
+        run(sys.executable,home/'scripts/duo.py',work/'dialogue.json',work/'base',*(['--vertical'] if job.get('vertical') else []))
+        src=work/'base/duo.mp4'
+        lines,times,dur=load(work/'base/timeline.json')
+        save(out/'timeline.json',dict(lines=lines,start=times,duration=dur))
+    meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',src]))
+    video=next(x for x in meta['streams'] if x['codec_type']=='video')
+    width,height=video['width'],video['height']
+    length=float(meta['format']['duration'])
+    args=['ffmpeg','-y','-v','error','-filter_complex_threads','2','-i',src]
+    filters=[]; picture='0:v'; sounds=['[0:a]']; cues=[];index=0
+    for i,c in enumerate(job['cues']):
+        k=c['id'];x=sources[k];file=work/('asset-'+k)
+        if sha(file)!=x['sha256']:raise ValueError(k)
+        if 'line' in c:
+            j=c['line']
+            if not 0<=j<len(times):raise ValueError('line index')
+            t=times[j]+dur[j]*c.get('fraction',0)+c.get('offset',0)
+        else:t=c['at']
+        end=min(t+c['length'],length)
+        if not 0<=t<end:raise ValueError(c)
+        method='direct'
+        if k=='shake':
+            method='partial'
+            with zipfile.ZipFile(file) as z:
+                move,rotate=json.loads(z.read('catalog.json'))['ItemTemplates'][0]['Items'][0]['VideoEffects']
+            dx,dy,angle=[float(obj[axis]['Values'][0]['Value']) for obj,axis in ((move,'X'),(move,'Y'),(rotate,'Z'))]
+            filters.append(f"[{picture}]split[still{i}][j{i}];[j{i}]scale=trunc(iw*0.58)*2:trunc(ih*0.58)*2,rotate='{angle}*PI/180*sin(t*123)',crop={width}:{height}:'(iw-ow)/2+{dx}*sin(t*113)':'(ih-oh)/2+{dy}*cos(t*87)'[r{i}];[still{i}][r{i}]overlay=enable='between(t,{t},{end})'[p{i}]")
+            picture=f'p{i}'
+        else:
+            args+=['-i',file];index+=1
+            if x['track']=='sound':
+                db=float(c.get('db',-12))
+                if not -50<=db<=0:raise ValueError('gain')
+                filters.append(f'[{index}:a]aresample=48000,atrim=duration={end-t},asetpts=PTS-STARTPTS,afade=t=out:st={max(0,end-t-.06)}:d=0.06,volume={db}dB,adelay={round(1000*t)}:all=1[a{i}]')
+                sounds.append(f'[a{i}]')
+            else:
+                key={'blue':'colorchannelmixer=rr=0.08:gg=0.42:bb=1:aa=0.37','black':'colorkey=0x00ff00:0.4:0.15','white':'colorkey=black:0.14:0.24'}[k]
+                filters.append(f"[{index}:v]scale={width}:{height},format=rgba,{key},setpts=PTS-STARTPTS+{t}/TB[o{i}];[{picture}][o{i}]overlay=enable='between(t,{t},{end})'[p{i}]")
+                picture=f'p{i}'
+        cues.append(dict(x,id=k,start=t,end=end,method=method))
+    if len(sounds)<2 or picture=='0:v':raise ValueError('need picture and sound')
+    filters.append(''.join(sounds)+f'amix=inputs={len(sounds)}:duration=first:normalize=0,loudnorm=I=-16:TP=-1.8:LRA=8[mix]')
+    final=out/'final.mp4'
+    run(*args,'-filter_complex',';'.join(filters),'-map','['+picture+']','-map','[mix]','-c:v','libx264','-crf','16','-preset','veryfast','-pix_fmt','yuv420p','-ar','48000','-c:a','aac','-b:a','192k','-movflags','+faststart',final)
+    (out/'reviews').mkdir(exist_ok=True)
+    save(out/'cut.json',dict(promise=job.get('promise','Review actual edit'),beats=job.get('beats') or [dict(start=0,end=length,question='未記録',change='未記録',picture='実素材合成',sound='実音源ミックス',payoff='要試写')],cues=cues,expected_sha256=sha(final)))
+    run(sys.executable,home/'scripts/retention.py','review',out,final)
+    run('ffmpeg','-loglevel','error','-i',final,'-vf',f'fps=6/{length},scale=240:-2,tile=3x2','-frames:v','1',out/'preview.jpg')
+if __name__=='__main__':
+    action,name=sys.argv[1:]
+    if not re.fullmatch(r'[\w-]+\.json',name):raise ValueError('job filename')
+    work.mkdir(exist_ok=True);out.mkdir(exist_ok=True)
+    {'fetch':fetch,'render':render}[action](load(Path('editor')/name))
