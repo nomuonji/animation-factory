@@ -106,3 +106,55 @@
 - 講座38 | 古い映画の質感 | 一般編 18:12 から | https://www.youtube.com/watch?v=1JFLv_MyBvo&t=1092s
 - 講座39 | 放射状の線 | 一般編 19:49 から | https://www.youtube.com/watch?v=1JFLv_MyBvo&t=1189s
 - 講座40 | 残響 | 一般編 21:44 から | https://www.youtube.com/watch?v=1JFLv_MyBvo&t=1304s
+
+## YMM4　あおもや追加分（用途は編集案）
+- A09 | アニメ_カクカク反復回転 | 迷った二択で顔を往復 | https://www.aomoya.com/templates/#:~:text=%E3%82%A2%E3%83%8B%E3%83%A1_%E3%82%AB%E3%82%AF%E3%82%AB%E3%82%AF%E5%8F%8D%E5%BE%A9%E5%9B%9E%E8%BB%A2
+- A10 | 切り絵風ポップ加工 | 写真を挟む回想 | https://www.aomoya.com/templates/#:~:text=%E5%88%87%E3%82%8A%E7%B5%B5%E9%A2%A8%E3%83%9D%E3%83%83%E3%83%97%E5%8A%A0%E5%B7%A5
+- A13 | 画面効果_画面拡大左下・右下 | 画面隅の証拠を寄りで見せる | https://www.aomoya.com/templates/#:~:text=%E7%94%BB%E9%9D%A2%E5%8A%B9%E6%9E%9C_%E7%94%BB%E9%9D%A2%E6%8B%A1%E5%A4%A7%E5%B7%A6%E4%B8%8B%E3%83%BB%E5%8F%B3%E4%B8%8B
+- A14 | ボイス字幕_ポップでおこな9色のセリフ用字幕 | 抗議する話者 | https://www.aomoya.com/templates/#:~:text=%E3%83%9C%E3%82%A4%E3%82%B9%E5%AD%97%E5%B9%95_%E3%83%9D%E3%83%83%E3%83%97%E3%81%A7%E3%81%8A%E3%81%93%E3%81%AA9%E8%89%B2%E3%81%AE%E3%82%BB%E3%83%AA%E3%83%95%E7%94%A8%E5%AD%97%E5%B9%95
+- A15 | ボイス字幕_ポップでグラデな9色のセリフ用字幕 | 明るい掛け合い | https://www.aomoya.com/templates/#:~:text=%E3%83%9C%E3%82%A4%E3%82%B9%E5%AD%97%E5%B9%95_%E3%83%9D%E3%83%83%E3%83%97%E3%81%A7%E3%82%B0%E3%83%A9%E3%83%87%E3%81%AA9%E8%89%B2%E3%81%AE%E3%82%BB%E3%83%AA%E3%83%95%E7%94%A8%E5%AD%97%E5%B9%95
+- A17 | 星とリボンのテロップ | コーナー名 | https://www.aomoya.com/templates/#:~:text=%E6%98%9F%E3%81%A8%E3%83%AA%E3%83%9C%E3%83%B3%E3%81%AE%E3%83%86%E3%83%AD%E3%83%83%E3%83%97
+- A18 | パーティクル_雪 | 冬の時間経過 | https://www.aomoya.com/templates/#:~:text=%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%82%AF%E3%83%AB_%E9%9B%AA
+- A19 | パーティクル_雨 | 帰り道 | https://www.aomoya.com/templates/#:~:text=%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%82%AF%E3%83%AB_%E9%9B%A8
+- A20 | ピンクと水色リボンのテロップ | 二人の紹介 | https://www.aomoya.com/templates/#:~:text=%E3%83%94%E3%83%B3%E3%82%AF%E3%81%A8%E6%B0%B4%E8%89%B2%E3%83%AA%E3%83%9C%E3%83%B3%E3%81%AE%E3%83%86%E3%83%AD%E3%83%83%E3%83%97
+- A21 | 2色の斜めトランジション 3種類 | 別視点へ | https://www.aomoya.com/templates/#:~:text=2%E8%89%B2%E3%81%AE%E6%96%9C%E3%82%81%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3%203%E7%A8%AE%E9%A1%9E
+- A22 | キャラモーション_ジャンプ3種類 | 喜びの反応 | https://www.aomoya.com/templates/#:~:text=%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%A2%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3_%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%973%E7%A8%AE%E9%A1%9E
+- A23 | フルバレ○トファイアー再現文字装飾 | 決め台詞 | https://www.aomoya.com/templates/#:~:text=%E3%83%95%E3%83%AB%E3%83%90%E3%83%AC%E2%97%8B%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%83%BC%E5%86%8D%E7%8F%BE%E6%96%87%E5%AD%97%E8%A3%85%E9%A3%BE
+- A25 | テロップ_ステッチなテロップ(3色) | 手芸の手順 | https://www.aomoya.com/templates/#:~:text=%E3%83%86%E3%83%AD%E3%83%83%E3%83%97_%E3%82%B9%E3%83%86%E3%83%83%E3%83%81%E3%81%AA%E3%83%86%E3%83%AD%E3%83%83%E3%83%97(3%E8%89%B2)
+- A27 | 「ずも……」ってした字幕の動画素材 | 無言の圧 | https://www.aomoya.com/templates/#:~:text=%E3%80%8C%E3%81%9A%E3%82%82%E2%80%A6%E2%80%A6%E3%80%8D%E3%81%A3%E3%81%A6%E3%81%97%E3%81%9F%E5%AD%97%E5%B9%95%E3%81%AE%E5%8B%95%E7%94%BB%E7%B4%A0%E6%9D%90
+- A29 | 字幕装飾_ツッコミな文字装飾 | 訂正の一言 | https://www.aomoya.com/templates/#:~:text=%E5%AD%97%E5%B9%95%E8%A3%85%E9%A3%BE_%E3%83%84%E3%83%83%E3%82%B3%E3%83%9F%E3%81%AA%E6%96%87%E5%AD%97%E8%A3%85%E9%A3%BE
+- A31 | テロップ_木製看板テロップ | 看板で場所紹介 | https://www.aomoya.com/templates/#:~:text=%E3%83%86%E3%83%AD%E3%83%83%E3%83%97_%E6%9C%A8%E8%A3%BD%E7%9C%8B%E6%9D%BF%E3%83%86%E3%83%AD%E3%83%83%E3%83%97
+- A34 | 場面切り替え_ペイントトランジション | 工作の章替え | https://www.aomoya.com/templates/#:~:text=%E5%A0%B4%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88_%E3%83%9A%E3%82%A4%E3%83%B3%E3%83%88%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3
+- A35 | テロップ_ドッグタグ風テロップ | 装備紹介 | https://www.aomoya.com/templates/#:~:text=%E3%83%86%E3%83%AD%E3%83%83%E3%83%97_%E3%83%89%E3%83%83%E3%82%B0%E3%82%BF%E3%82%B0%E9%A2%A8%E3%83%86%E3%83%AD%E3%83%83%E3%83%97
+- A36 | エフェクト_オーラ | 対決直前 | https://www.aomoya.com/templates/#:~:text=%E3%82%A8%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88_%E3%82%AA%E3%83%BC%E3%83%A9
+- A37 | 場面切り替え_ハイライトブルーム | 思い出から戻る | https://www.aomoya.com/templates/#:~:text=%E5%A0%B4%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88_%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%83%96%E3%83%AB%E3%83%BC%E3%83%A0
+- A38 | 演出素材_針を回せる時計 | 経過時間 | https://www.aomoya.com/templates/#:~:text=%E6%BC%94%E5%87%BA%E7%B4%A0%E6%9D%90_%E9%87%9D%E3%82%92%E5%9B%9E%E3%81%9B%E3%82%8B%E6%99%82%E8%A8%88
+- A39 | エフェクト_後光 | 正解発表 | https://www.aomoya.com/templates/#:~:text=%E3%82%A8%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88_%E5%BE%8C%E5%85%89
+- A40 | 場面切り替え_くるくるトランジション | 話が一周 | https://www.aomoya.com/templates/#:~:text=%E5%A0%B4%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88_%E3%81%8F%E3%82%8B%E3%81%8F%E3%82%8B%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3
+- A41 | 場面切り替え_しゅばブラー(30F) | 移動の省略 | https://www.aomoya.com/templates/#:~:text=%E5%A0%B4%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88_%E3%81%97%E3%82%85%E3%81%B0%E3%83%96%E3%83%A9%E3%83%BC(30F)
+- A42 | 場面切り替え_じわっと抽象化切り替え(40F) | 夢に入る | https://www.aomoya.com/templates/#:~:text=%E5%A0%B4%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88_%E3%81%98%E3%82%8F%E3%81%A3%E3%81%A8%E6%8A%BD%E8%B1%A1%E5%8C%96%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88(40F)
+- A43 | 画面外から跳ねて登場 | 遅れて割り込む | https://www.aomoya.com/templates/#:~:text=%E7%94%BB%E9%9D%A2%E5%A4%96%E3%81%8B%E3%82%89%E8%B7%B3%E3%81%AD%E3%81%A6%E7%99%BB%E5%A0%B4
+- A45 | SFっぽい吹き出し | 通信中の声 | https://www.aomoya.com/templates/#:~:text=SF%E3%81%A3%E3%81%BD%E3%81%84%E5%90%B9%E3%81%8D%E5%87%BA%E3%81%97
+- A46 | 画面効果_モニターの走査線 | 過去の録画 | https://www.aomoya.com/templates/#:~:text=%E7%94%BB%E9%9D%A2%E5%8A%B9%E6%9E%9C_%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC%E3%81%AE%E8%B5%B0%E6%9F%BB%E7%B7%9A
+- A47 | 画面効果_雨 | 落胆 | https://www.aomoya.com/templates/#:~:text=%E7%94%BB%E9%9D%A2%E5%8A%B9%E6%9E%9C_%E9%9B%A8
+- A48 | 画面効果_周辺カラークリスタルノイズ | 異変 | https://www.aomoya.com/templates/#:~:text=%E7%94%BB%E9%9D%A2%E5%8A%B9%E6%9E%9C_%E5%91%A8%E8%BE%BA%E3%82%AB%E3%83%A9%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%82%BF%E3%83%AB%E3%83%8E%E3%82%A4%E3%82%BA
+- A49 | 画面効果_水の中風 | 水中の主観 | https://www.aomoya.com/templates/#:~:text=%E7%94%BB%E9%9D%A2%E5%8A%B9%E6%9E%9C_%E6%B0%B4%E3%81%AE%E4%B8%AD%E9%A2%A8
+- A50 | ちょっとポップ加工 | 軽い補足 | https://www.aomoya.com/templates/#:~:text=%E3%81%A1%E3%82%87%E3%81%A3%E3%81%A8%E3%83%9D%E3%83%83%E3%83%97%E5%8A%A0%E5%B7%A5
+- A51 | 黒板落書き風 | 板書に切替 | https://www.aomoya.com/templates/#:~:text=%E9%BB%92%E6%9D%BF%E8%90%BD%E6%9B%B8%E3%81%8D%E9%A2%A8
+- A52 | ドット絵風加工 | ゲームの回想 | https://www.aomoya.com/templates/#:~:text=%E3%83%89%E3%83%83%E3%83%88%E7%B5%B5%E9%A2%A8%E5%8A%A0%E5%B7%A5
+- A53 | 場面切り替え_ページめくり風その2 | 次の例文へ | https://www.aomoya.com/templates/#:~:text=%E5%A0%B4%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88_%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%81%E3%81%8F%E3%82%8A%E9%A2%A8%E3%81%9D%E3%81%AE2
+- A54 | 場面切り替え_円形端から暗転 | 小話の幕引き | https://www.aomoya.com/templates/#:~:text=%E5%A0%B4%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88_%E5%86%86%E5%BD%A2%E7%AB%AF%E3%81%8B%E3%82%89%E6%9A%97%E8%BB%A2
+- A55 | 汎用_上下黒帯(レターボックス) | 映画の真似 | https://www.aomoya.com/templates/#:~:text=%E6%B1%8E%E7%94%A8_%E4%B8%8A%E4%B8%8B%E9%BB%92%E5%B8%AF(%E3%83%AC%E3%82%BF%E3%83%BC%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9)
+- A56 | 背景_青桃ライン_黄色背景 | 余談の地 | https://www.aomoya.com/templates/#:~:text=%E8%83%8C%E6%99%AF_%E9%9D%92%E6%A1%83%E3%83%A9%E3%82%A4%E3%83%B3_%E9%BB%84%E8%89%B2%E8%83%8C%E6%99%AF
+- A57 | 汎用_矢印_ピンク | 見落とした一語 | https://www.aomoya.com/templates/#:~:text=%E6%B1%8E%E7%94%A8_%E7%9F%A2%E5%8D%B0_%E3%83%94%E3%83%B3%E3%82%AF
+- A58 | 場面切り替え_ガタッて落ちる(120F) | 失敗で落とす | https://www.aomoya.com/templates/#:~:text=%E5%A0%B4%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88_%E3%82%AC%E3%82%BF%E3%83%83%E3%81%A6%E8%90%BD%E3%81%A1%E3%82%8B(120F)
+- A60 | エフェクト_SFにありそうなモニターに映った効果 | 監視映像 | https://www.aomoya.com/templates/#:~:text=%E3%82%A8%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88_SF%E3%81%AB%E3%81%82%E3%82%8A%E3%81%9D%E3%81%86%E3%81%AA%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC%E3%81%AB%E6%98%A0%E3%81%A3%E3%81%9F%E5%8A%B9%E6%9E%9C
+- A63 | 四隅対応カットイン_青 | 聞き手を隅に出す | https://www.aomoya.com/templates/#:~:text=%E5%9B%9B%E9%9A%85%E5%AF%BE%E5%BF%9C%E3%82%AB%E3%83%83%E3%83%88%E3%82%A4%E3%83%B3_%E9%9D%92
+- A64 | 場面切り替え_ページめくり風 | 引用を開く | https://www.aomoya.com/templates/#:~:text=%E5%A0%B4%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88_%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%81%E3%81%8F%E3%82%8A%E9%A2%A8
+- A65 | 場面切り替え_リール回転風(120F/2秒想定) | 抽選 | https://www.aomoya.com/templates/#:~:text=%E5%A0%B4%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88_%E3%83%AA%E3%83%BC%E3%83%AB%E5%9B%9E%E8%BB%A2%E9%A2%A8(120F%2F2%E7%A7%92%E6%83%B3%E5%AE%9A)
+- A66 | 水玉背景(黄色/水色/緑/ピンク) | 軽い相づち | https://www.aomoya.com/templates/#:~:text=%E6%B0%B4%E7%8E%89%E8%83%8C%E6%99%AF(%E9%BB%84%E8%89%B2%2F%E6%B0%B4%E8%89%B2%2F%E7%B7%91%2F%E3%83%94%E3%83%B3%E3%82%AF)
+- A67 | 字幕装飾_金デコ | 優勝発表 | https://www.aomoya.com/templates/#:~:text=%E5%AD%97%E5%B9%95%E8%A3%85%E9%A3%BE_%E9%87%91%E3%83%87%E3%82%B3
+- A68 | 字幕装飾_ゆめかわ緑 | 空想 | https://www.aomoya.com/templates/#:~:text=%E5%AD%97%E5%B9%95%E8%A3%85%E9%A3%BE_%E3%82%86%E3%82%81%E3%81%8B%E3%82%8F%E7%B7%91
+- A69 | アニメ_びっくり跳ねる登場 | 驚いて入る | https://www.aomoya.com/templates/#:~:text=%E3%82%A2%E3%83%8B%E3%83%A1_%E3%81%B3%E3%81%A3%E3%81%8F%E3%82%8A%E8%B7%B3%E3%81%AD%E3%82%8B%E7%99%BB%E5%A0%B4
+- A71 | アニメ_震える(大) | 大慌て | https://www.aomoya.com/templates/#:~:text=%E3%82%A2%E3%83%8B%E3%83%A1_%E9%9C%87%E3%81%88%E3%82%8B(%E5%A4%A7)
+- A72 | アニメ_反復ゆらゆら | 考え中 | https://www.aomoya.com/templates/#:~:text=%E3%82%A2%E3%83%8B%E3%83%A1_%E5%8F%8D%E5%BE%A9%E3%82%86%E3%82%89%E3%82%86%E3%82%89
