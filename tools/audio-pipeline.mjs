@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chooseSound, chooseMusic } from "./sound-bank.mjs";
+import { renderIrodori } from "./irodori-cpu.mjs";
 
 function run(command, args, options = {}) {
   return new Promise((resolvePromise, reject) => {
@@ -155,7 +156,7 @@ async function renderTtsTracks({
   const config = production.audio?.tts;
   if (!config || config.provider === "none") return;
 
-  if (!["espeak-ng", "piper-plus", "voicevox", "voicevox-nemo"].includes(config.provider)) {
+  if (!["espeak-ng", "piper-plus", "voicevox", "voicevox-nemo", "irodori-cpu"].includes(config.provider)) {
     throw new Error(`Unsupported TTS provider: ${config.provider}`);
   }
 
@@ -163,7 +164,7 @@ async function renderTtsTracks({
     await ensureCommand(espeakCommand, "espeak-ng");
   } else if (config.provider === "piper-plus") {
     await ensureCommand(piperPythonCommand, "Python for Piper Plus");
-  } else {
+  } else if (config.provider !== "irodori-cpu") {
     const baseUrl = process.env.VOICEVOX_URL ?? "http://127.0.0.1:50021";
     const response = await fetch(`${baseUrl}/version`);
     if (!response.ok) throw new Error("VOICEVOX Engine is not reachable.");
@@ -183,7 +184,10 @@ async function renderTtsTracks({
         ? event.spokenText
         : event.text;
 
-    if (config.provider === "voicevox" || config.provider === "voicevox-nemo") {
+    if (config.provider === "irodori-cpu") {
+      const result = await renderIrodori({ text: spokenText, profile, output });
+      if (result.duration > production.meta.duration - event.at + 0.05) throw new Error("Irodori dialogue exceeds video duration");
+    } else if (config.provider === "voicevox" || config.provider === "voicevox-nemo") {
       await renderVoicevox({ text: spokenText, profile, output });
     } else if (config.provider === "piper-plus") {
       const speakingRate = profile.rate ?? 175;
