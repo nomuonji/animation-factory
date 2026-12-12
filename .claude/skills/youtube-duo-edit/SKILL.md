@@ -1,9 +1,13 @@
 ---
 name: youtube-duo-edit
-description: 全動画の制作・再編集・試写・視聴維持率改善に使う。MY-51 The Annotated Worldを含む。人が編集ソフトで使う演出を収集・選定する。MY-58の本人好評版に沿い、YouTuber風の掛け合い、Irodori二役、YMM4向け台本、音量連動口パク、ツッコミ、音楽と間を組み合わせる。長編横動画の章、MY-50のバズ動画、ゆっくり風解説や会話コントで、台本・演出・収録・編集・再現が必要なときに使う。
+description: Chatからの動画制作はGitHub Actionsで外部素材取得と書き出しを完結。全動画の制作・再編集・試写・視聴維持率改善に使う。MY-51 The Annotated Worldを含む。人が編集ソフトで使う演出を収集・選定する。MY-58の本人好評版に沿い、YouTuber風の掛け合い、Irodori二役、YMM4向け台本、音量連動口パク、ツッコミ、音楽と間を組み合わせる。長編横動画の章、MY-50のバズ動画、ゆっくり風解説や会話コントで、台本・演出・収録・編集・再現が必要なときに使う。
 ---
 
 # 動画編集と視聴維持
+
+## Chat での動画制作は GitHub Actions が既定
+
+動画制作の依頼を受けたら nomuonji/animation-factory の main の editor/README.md と editor/job.json を GitHub で読み、案件専用の editor-jobs/ ブランチで job.json を更新しドラフトPRを開く。Editor render の成功まで追い、artifact から final.mp4 と検査記録を回収する。作業手順は references/actions.md にもある。通常の Chat で外部ダウンロード、ソフト導入、シェル実行ができなくても、先にこの経路を使う。Chat に素材導入を依頼しない。素材帳を紹介するだけで終了しない。ローカルの制限と GitHub の権限不足を区別する。公開は別工程。
 
 ## 動画制作の最優先方針（2026-12-13 本人指定）
 
