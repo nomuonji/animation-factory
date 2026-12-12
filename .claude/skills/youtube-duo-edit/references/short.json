@@ -1,0 +1,5 @@
+[
+ {"role":"A","take":2,"text":"じゃあ、これ撮ってる人、帰れなくない？","caption":"これ撮ってる人、\n帰れなくない？","headline":"月面に１人？","close":true,"gap":0.48,"quiet":true,"hit":"drop"},
+ {"role":"B","take":3,"text":"おいてきたのは、カメラです。","before":"置いてきたのは…","reveal":0.54,"caption":"カメラです。","headline":"月面車のカメラ","hit":"up"},
+ {"role":"A","take":4,"text":"あ、人には優しい。","headline":"片道切符","gap":0.55,"quiet":true}
+]

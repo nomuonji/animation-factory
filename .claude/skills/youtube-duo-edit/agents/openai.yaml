@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube 掛け合い編集"
+  short_description: "Irodoriの二役音声と立ち絵、間、テロップ、効果音を同期して横動画と縦動画を作る"
+  default_prompt: "$youtube-duo-edit で台本から二役の音声付き動画を編集し、映像と音の両方を検証してください。"

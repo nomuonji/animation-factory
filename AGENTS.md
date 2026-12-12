@@ -66,3 +66,8 @@ To turn a topic into a narrated vertical short in a chosen look (stick figures, 
 ## Reference replication
 
 To match a reference short's look and pacing, read `docs/reference-replication.md` and use `.claude/skills/reference-replication/SKILL.md` with `tools/reference/reference.py` (`measure` / `track` / `compare`). The reference is only a ruler: never copy its frames or audio into outputs or commits, and keep measured numbers in `productions/<id>/` data, not in runtime code. A close technical match is not editorial approval.
+
+
+## YouTube dialogue edits (MY-58 / MY-50)
+
+For two-host, Irodori or YMM-style edits, read `.claude/skills/youtube-duo-edit/SKILL.md`. Run its `scripts/duo.py` with a fresh script and output directory. Use landscape for chapters or recompose vertically with `--vertical` for short-form. The lunar snapshot is a reference, not a publishing entry point. Keep audience tests separate across formats.
