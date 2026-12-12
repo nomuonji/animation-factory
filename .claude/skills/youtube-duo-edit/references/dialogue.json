@@ -1,0 +1,6 @@
+[
+ {"role":"A","text":"うちの会社、ついに会議が半分になった。","caption":"会議が半分になった！","headline":"働き方改革","hit":"up"},
+ {"role":"B","text":"おお。どうやったの？","gap":0.32},
+ {"role":"A","text":"前半と後半に分けた。","gap":0.48,"quiet":true,"before":"前半と…","reveal":0.5,"headline":"第一部・第二部"},
+ {"role":"B","text":"増えてるじゃん。","close":true,"headline":"２本立て","hit":"drop","gap":0.6}
+]
