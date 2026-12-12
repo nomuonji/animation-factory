@@ -1,5 +1,7 @@
 # Animation Factory — Agent Instructions
 
+For all video work start with .claude/skills/youtube-duo-edit/references/retention.md and docs/agent-video-craft.md. Use the BaconSound example, cut plan and post-render review.
+
 This repository is a reusable animation factory, not a collection of one-off video scripts.
 
 **Any agent (Claude, Codex, ChatGPT, a person) making or judging a video reads `docs/agent-video-craft.md` first.** It writes down the judgement an experienced maker applies without saying it: the work loop (small → look → fix), the order in which to look at a frame, phone-UI safe zones, script and number craft, real pacing numbers, audio rules, and the failures already met. The playbooks (`docs/style-shorts-playbook.md`, `docs/three-shorts-playbook.md`) are the step-by-step gates. Files under `.claude/skills/` are plain Markdown runbooks; agents other than Claude read them like any other doc.

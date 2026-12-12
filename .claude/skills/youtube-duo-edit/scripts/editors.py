@@ -22,12 +22,18 @@ def main():
     query=' '.join(a for a in args if not a.startswith('--')).lower()
     if '--sound' in args:
         bank=json.loads(source.with_name('SoundStock.json').read_text(encoding='utf8'))
-        bank['assets']=[r for r in bank['assets'] if query in json.dumps(r,ensure_ascii=False).lower()]
+        merged=[]
+        for file in sorted(source.parent.glob('SoundStock*.json')):
+            group=json.loads(file.read_text(encoding='utf8'))
+            for item in group['assets']:
+                row={**item,**{k:group[k] for k in ('author','terms','usage','checked')},'bank':file.stem}
+                if query in json.dumps(row,ensure_ascii=False).lower():merged.append(row)
+        bank={**bank,'assets':merged} if len({r['bank'] for r in merged} | {'SoundStock'})==1 else {'assets':merged}
         if '--json' in args:print(json.dumps(bank,ensure_ascii=False))
         else:
-            print(bank['author'],bank['terms'],bank['usage'])
+
             for r in bank['assets']:
-                print(r['id'],r['name'],r['page'],r.get('alternative',''))
+                print(r['bank'],r['author'],r['terms'],r['usage'],r['id'],r['name'],r['page'],r.get('alternative',''))
                 for hit in r['uses']:print(hit['start'],hit['scene'],hit['action'])
         return
     rows=[r for r in (free() if '--free' in args else items()) if query in ' '.join(r.values()).lower()]

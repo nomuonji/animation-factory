@@ -1,0 +1,424 @@
+{
+  "expected_sha256": "b37bbbcd46bc5cf20899957497ba63f7a39aff52caf0428c89ba6954c8a17e8b",
+  "promise": "学問を磨くのは誰かを英文の形から当てる",
+  "owner_review": "2026-12-13 映像と音の実素材を高密度に使う方向を本人が支持",
+  "retention": null,
+  "beats": [
+    {
+      "start": 0,
+      "end": 5.08,
+      "question": "誰が学問を磨く？",
+      "change": "全文と問いを同時に出す",
+      "picture": "読書顔と英文",
+      "sound": "和太鼓から朗読へ",
+      "payoff": "原文から答えを探せる"
+    },
+    {
+      "start": 5.08,
+      "end": 11.48,
+      "question": "by の後ろは？",
+      "change": "問いを絞り考える時間を作る",
+      "picture": "疑問顔から左の時計へ",
+      "sound": "出題、ロール、三打、間",
+      "payoff": "自分で予想が立つ"
+    },
+    {
+      "start": 11.48,
+      "end": 15.7,
+      "question": "経験が主語なのか？",
+      "change": "正解を出し次の疑問を作る",
+      "picture": "青カットインと集中線から指差しへ",
+      "sound": "締めに判定音を重ねる",
+      "payoff": "主語は学問のまま"
+    },
+    {
+      "start": 15.7,
+      "end": 29.84,
+      "question": "どうして立場が逆になる？",
+      "change": "後半に主語を補って比較",
+      "picture": "能動と受動を並べる",
+      "sound": "逆転でスクラッチ、補語句に打鍵音",
+      "payoff": "磨く側から磨かれる側へ"
+    },
+    {
+      "start": 29.84,
+      "end": 36.6,
+      "question": "本だけで電話応対できる？",
+      "change": "学んだ本人が名乗りを間違える",
+      "picture": "失言に揺れ、黒線、赤字幕",
+      "sound": "ベル先行、曲切り、衝撃、ツッコミ、受話器",
+      "payoff": "経験の必要を笑いで示す"
+    },
+    {
+      "start": 36.6,
+      "end": 40.04,
+      "question": "原文を今どう読める？",
+      "change": "冒頭の文を再掲",
+      "picture": "笑顔と全文",
+      "sound": "曲を戻し語尾に光",
+      "payoff": "学問を磨くのは経験"
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 0.74,
+      "track": "sound",
+      "method": "direct",
+      "name": "和太鼓でドン",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "6601cdb0ba3c933ae0fa359d4a8884f86c3a2652a3d1d037651cb15336dfd9a9"
+    },
+    {
+      "start": 1.94,
+      "end": 2.29,
+      "track": "sound",
+      "method": "direct",
+      "name": "タイプライターで文字を打つ1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "cdc52fca25d3775c357ab5686ff21d20baffdf735b1dbc72c794f50050054b05"
+    },
+    {
+      "start": 4.79,
+      "end": 5.57,
+      "track": "sound",
+      "method": "direct",
+      "name": "クイズ出題1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "34443762a237aa514f7ba864c2a130ee7021156b59540029fdd295a942c8fb60"
+    },
+    {
+      "start": 5.08,
+      "end": 5.4,
+      "track": "sound",
+      "method": "direct",
+      "name": "ピコッ",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "e9267ca304ce9d67f9d1a491a9899beb7bd9adbc53e3ee3b31dca113efa60a74"
+    },
+    {
+      "start": 7.17,
+      "end": 7.64,
+      "track": "sound",
+      "method": "direct",
+      "name": "和太鼓でカカッ",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "fbd3603d41ed9c06e235a29e65bf0087ae6b5ccd7122620d7521f96f4d1d268e"
+    },
+    {
+      "start": 9.44,
+      "end": 11.48,
+      "track": "picture",
+      "method": "partial",
+      "name": "演出素材_レトロなカウントダウン3秒.ymmt",
+      "source": "https://www.aomoya.com/templates/",
+      "terms": "https://www.aomoya.com/terms/",
+      "sha256": "3d372a2f3b0b315aad0a1734de1ff16cce4e4730c7e81b9917c3633635f13c4f"
+    },
+    {
+      "start": 9.44,
+      "end": 11.29,
+      "track": "sound",
+      "method": "direct",
+      "name": "ドラムロール",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "0fc22adf3e32c5738abdaed8937b5b5f01353c058f7e5bae22cdcc6bd234f677"
+    },
+    {
+      "start": 9.44,
+      "end": 9.62,
+      "track": "sound",
+      "method": "direct",
+      "name": "決定ボタンを押す1",
+      "source": "https://soundeffect-lab.info/sound/button/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "ecb9538abda21ec06a2d69506b86b46e88627094d46fc63b9ddb00db6258e9fc"
+    },
+    {
+      "start": 10.12,
+      "end": 10.3,
+      "track": "sound",
+      "method": "direct",
+      "name": "決定ボタンを押す1",
+      "source": "https://soundeffect-lab.info/sound/button/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "ecb9538abda21ec06a2d69506b86b46e88627094d46fc63b9ddb00db6258e9fc"
+    },
+    {
+      "start": 10.8,
+      "end": 10.98,
+      "track": "sound",
+      "method": "direct",
+      "name": "決定ボタンを押す1",
+      "source": "https://soundeffect-lab.info/sound/button/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "ecb9538abda21ec06a2d69506b86b46e88627094d46fc63b9ddb00db6258e9fc"
+    },
+    {
+      "start": 11.48,
+      "end": 13.12,
+      "track": "picture",
+      "method": "direct",
+      "name": "YMM用上下左右(時計回り)カットイン素材.png",
+      "source": "https://www.aomoya.com/templates/",
+      "terms": "https://www.aomoya.com/terms/",
+      "sha256": "5b4780a2be269191fa76d764c156c537a0afcb6d602ec4f9baa99363bae81606"
+    },
+    {
+      "start": 11.48,
+      "end": 13.12,
+      "track": "picture",
+      "method": "direct",
+      "name": "concentration-line05-w.mp4",
+      "source": "https://miirriin.com/concentration-line05/",
+      "terms": "https://miirriin.com/tos/",
+      "sha256": "0364d1f6dbdf539b8e18edbd678316028da3e468e2da0348aa98944a20284af0"
+    },
+    {
+      "start": 11.48,
+      "end": 12.41,
+      "track": "sound",
+      "method": "direct",
+      "name": "ロールの閉め",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "e85fbc28a05ac56002dae02a3e504f6ec4e8e225033d68dccbf67a042b4f3758"
+    },
+    {
+      "start": 11.52,
+      "end": 12.57,
+      "track": "sound",
+      "method": "direct",
+      "name": "クイズ正解1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "ff3f5255687dfc29484cd3b5b87ab7952649182871155355d52b79c44ef8fc9f"
+    },
+    {
+      "start": 12.43,
+      "end": 12.98,
+      "track": "sound",
+      "method": "direct",
+      "name": "キラッ1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "a3683b1268e2081e3837311194b1eefbe533a12a204aef9c47df90ed1575211c"
+    },
+    {
+      "start": 13.12,
+      "end": 13.41,
+      "track": "sound",
+      "method": "direct",
+      "name": "パッ",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "939188bd1a01bd5b89842efeb60cd18933658ebdbd56496762044f95bdf30299"
+    },
+    {
+      "start": 15.68,
+      "end": 16.28,
+      "track": "sound",
+      "method": "direct",
+      "name": "文字アニメーション1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "5eceb6bcd9cdf88016c57fa14b2ef9bc130c1eab555a69d42e278b88793d75e7"
+    },
+    {
+      "start": 17.4,
+      "end": 17.72,
+      "track": "sound",
+      "method": "direct",
+      "name": "ペタッ",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "b6f472ef018f5f7a18be966e79275271780749c1a5b18742ff4dbf7c2fea6406"
+    },
+    {
+      "start": 19.2,
+      "end": 19.72,
+      "track": "sound",
+      "method": "direct",
+      "name": "DJのスクラッチ1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "349d26b1f058c9fa369848930962557e3ae77bf69acddceb4c2a3e6dfbd0acf0"
+    },
+    {
+      "start": 20.68,
+      "end": 21.0,
+      "track": "sound",
+      "method": "direct",
+      "name": "ピコッ",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "e9267ca304ce9d67f9d1a491a9899beb7bd9adbc53e3ee3b31dca113efa60a74"
+    },
+    {
+      "start": 22.8,
+      "end": 23.46,
+      "track": "sound",
+      "method": "direct",
+      "name": "タイプライターで文字を打つ1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "cdc52fca25d3775c357ab5686ff21d20baffdf735b1dbc72c794f50050054b05"
+    },
+    {
+      "start": 24.48,
+      "end": 24.76,
+      "track": "sound",
+      "method": "direct",
+      "name": "ペタッ",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "b6f472ef018f5f7a18be966e79275271780749c1a5b18742ff4dbf7c2fea6406"
+    },
+    {
+      "start": 25.92,
+      "end": 26.68,
+      "track": "sound",
+      "method": "direct",
+      "name": "シャキーン1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "b55b05535796658ca1221a94dfed5509ce7303f860bc59e69db60d01ba757f0a"
+    },
+    {
+      "start": 27.78,
+      "end": 28.24,
+      "track": "sound",
+      "method": "direct",
+      "name": "和太鼓でカカッ",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "fbd3603d41ed9c06e235a29e65bf0087ae6b5ccd7122620d7521f96f4d1d268e"
+    },
+    {
+      "start": 29.68,
+      "end": 30.32,
+      "track": "sound",
+      "method": "direct",
+      "name": "シーン切り替え1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "bccd846d58d03c110c8f9042d259d441bbc74e219dd77ecace6fb3b0e1598727"
+    },
+    {
+      "start": 31.64,
+      "end": 32.46,
+      "track": "sound",
+      "method": "direct",
+      "name": "黒電話のベルが鳴る",
+      "source": "https://soundeffect-lab.info/sound/machine/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "a292bc20696e9cfea79da0d2fee6afe1d39d7ef8b751a9cf2fa279188bbad97f"
+    },
+    {
+      "start": 32.6,
+      "end": 32.733,
+      "track": "sound",
+      "method": "direct",
+      "name": "受話器を取る",
+      "source": "https://soundeffect-lab.info/sound/machine/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "d88bba909413a02c6441f2e300ac308f02e438ea8d600d21325d25bb46241d34"
+    },
+    {
+      "start": 34.44,
+      "end": 34.76,
+      "track": "picture",
+      "method": "partial",
+      "name": "画面効果_画面揺れ.ymmt",
+      "source": "https://www.aomoya.com/templates/",
+      "terms": "https://www.aomoya.com/terms/",
+      "sha256": "4a0c325449424cb0246204dd047a36b874cb4730ff92f0be230af7764890536a"
+    },
+    {
+      "start": 34.44,
+      "end": 36.6,
+      "track": "picture",
+      "method": "direct",
+      "name": "concentration-line05-bk.mp4",
+      "source": "https://miirriin.com/concentration-line05/",
+      "terms": "https://miirriin.com/tos/",
+      "sha256": "8bdac1451c1022a7b4a54e226ca1b6f46b6a921424c8a1eb08a7ac754cd792bc"
+    },
+    {
+      "start": 34.44,
+      "end": 34.88,
+      "track": "sound",
+      "method": "direct",
+      "name": "文字表示の衝撃音1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "21a08f85a96d3dc5b750739c57859b81d9a2b972a05392b7f00be40c5dc1ebb9"
+    },
+    {
+      "start": 35.04,
+      "end": 36.6,
+      "track": "picture",
+      "method": "partial",
+      "name": "字幕エフェクト_ツッコミ字幕.ymmt",
+      "source": "https://www.aomoya.com/templates/",
+      "terms": "https://www.aomoya.com/terms/",
+      "sha256": "1741c0497f18586db278f4464a8f4bea3221470839af8fc0897a11609d8072b8"
+    },
+    {
+      "start": 35.04,
+      "end": 35.41,
+      "track": "sound",
+      "method": "direct",
+      "name": "ビシッとツッコミ1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "ab7385551a4460fec74be822c86a7e66abf34fd3b25615af373bad88aa06cc9c"
+    },
+    {
+      "start": 35.55,
+      "end": 36.33,
+      "track": "sound",
+      "method": "direct",
+      "name": "チーン1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "0896e131e29b06e577905c7794d4f9d2d5cff0c735f024fb7cb9a767fd055872"
+    },
+    {
+      "start": 36.4,
+      "end": 36.64,
+      "track": "sound",
+      "method": "direct",
+      "name": "受話器を置く",
+      "source": "https://soundeffect-lab.info/sound/machine/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "31d1638b60f3b85d820ab9f3c4edda655b48accd36bb10fb8b638eebaadd6c4c"
+    },
+    {
+      "start": 36.6,
+      "end": 36.9,
+      "track": "sound",
+      "method": "direct",
+      "name": "パッ",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "939188bd1a01bd5b89842efeb60cd18933658ebdbd56496762044f95bdf30299"
+    },
+    {
+      "start": 38.99,
+      "end": 39.86,
+      "track": "sound",
+      "method": "direct",
+      "name": "キラッ1",
+      "source": "https://soundeffect-lab.info/sound/anime/",
+      "terms": "https://soundeffect-lab.info/agreement/",
+      "sha256": "a3683b1268e2081e3837311194b1eefbe533a12a204aef9c47df90ed1575211c"
+    }
+  ]
+}
