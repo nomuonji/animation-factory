@@ -1107,6 +1107,209 @@
     },
     {
       "role": "B",
+      "text": "勉強以外でも同じことができるの？",
+      "caption": "勉強以外でも同じことができるの？",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "例えば転職したいのに求人を見るだけの人。",
+      "caption": "例えば転職したいのに\n求人を見るだけの人。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "その人、毎週末に求人アプリを開いてる。",
+      "caption": "その人、毎週末に求人\nアプリを開いてる。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "どんな行動なら、求人を見るだけと区別できる？",
+      "caption": "どんな行動なら、求人を\n見るだけと区別できる？",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "応募すること。でも応募には履歴書が要る。",
+      "caption": "応募すること。でも応\n募には履歴書が要る。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "今日、履歴書の経歴を一行だけ書ける？",
+      "caption": "今日、履歴書の経歴\nを一行だけ書ける？",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "一行なら。最後に働いた会社の名前。",
+      "caption": "一行なら。最後に働\nいた会社の名前。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "それを書けば明日、次の行から始められる。",
+      "caption": "それを書けば明日、次\nの行から始められる。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "でも条件のいい求人は見つかってない。",
+      "caption": "でも条件のいい求人\nは見つかってない。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "それは探す仕事。履歴書を書く仕事と別だよ。",
+      "caption": "それは探す仕事。履歴書\nを書く仕事と別だよ。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "俺、求人を探してる間に応募した気になってた。",
+      "caption": "俺、求人を探してる間に\n応募した気になってた。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "じゃあ、見た数と応募した数を分けて記録。",
+      "caption": "じゃあ、見た数と応募\nした数を分けて記録。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "見るのは無料だし、いくらでも増やせる。",
+      "caption": "見るのは無料だし、い\nくらでも増やせる。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "数字が増えること自体を仕事にしない。",
+      "caption": "数字が増えること自\n体を仕事にしない。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "明日の俺に履歴書を完成させるよう指示する。",
+      "caption": "明日の俺に履歴書を完成\nさせるよう指示する。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "今日一行書く話はどこへ行った？",
+      "caption": "今日一行書く話はどこへ行った？",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "また丸投げ",
+      "gap": 0.19,
+      "headline": "また丸投げ",
+      "close": true
+    },
+    {
+      "role": "B",
+      "text": "危なかった。会社名を書きました。",
+      "caption": "危なかった。会社名を書きました。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "いいね。次の一行が決まるところで止めてもいい。",
+      "caption": "いいね。次の一行が決まる\nところで止めてもいい。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "退勤していいですか。",
+      "caption": "退勤していいですか。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "社長、自分で決めてください。",
+      "caption": "社長、自分で決めてください。",
+      "chapter": 5,
+      "chapterTitle": "５分の実験",
+      "card": "実験\n５分だけ",
+      "purpose": "社員：自分",
+      "gap": 0.19,
+      "headline": "社員：自分"
+    },
+    {
+      "role": "B",
       "text": "翌日。昨日はできた。今日は疲れた。",
       "caption": "翌日。昨日はできた\n。今日は疲れた。",
       "chapter": 6,
@@ -1309,6 +1512,208 @@
       "gap": 0.17,
       "headline": "再開も前進",
       "close": true
+    },
+    {
+      "role": "B",
+      "text": "じゃあ運動も、一回だけでいいの？",
+      "caption": "じゃあ運動も、一回だけでいいの？",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "目的によるね。一回で運動不足は解消しない。",
+      "caption": "目的によるね。一回で運\n動不足は解消しない。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "あれ、さっきは一個でいいって言ったよ。",
+      "caption": "あれ、さっきは一個で\nいいって言ったよ。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "一回は入口。体力をつけるには別の計画が要る。",
+      "caption": "一回は入口。体力をつけ\nるには別の計画が要る。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "入り口だけ毎日掃除しても、中には入れない。",
+      "caption": "入り口だけ毎日掃除して\nも、中には入れない。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "そう。でも入れないなら、まず入口を直す。",
+      "caption": "そう。でも入れないな\nら、まず入口を直す。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "毎日五分で満足して、一年経っても五分だったら？",
+      "caption": "毎日五分で満足して、一年\n経っても五分だったら？",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "体調と目標を確認して、増やせる日は少し増やす。",
+      "caption": "体調と目標を確認して、増\nやせる日は少し増やす。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "何分から何分にするか、自分で決めるんだね。",
+      "caption": "何分から何分にするか、\n自分で決めるんだね。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "きつい日は戻せる幅を持たせておく。",
+      "caption": "きつい日は戻せる幅\nを持たせておく。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "目標は高く、今日のノルマは低く？",
+      "caption": "目標は高く、今日のノルマは低く？",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "目標と最低限を混ぜない。頑張れる日は頑張っていい。",
+      "caption": "目標と最低限を混ぜない。頑\n張れる日は頑張っていい。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "俺の計画はいつも、理想の一日を七日並べてた。",
+      "caption": "俺の計画はいつも、理想\nの一日を七日並べてた。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "仕事が長引いた日とか、風邪の日は入ってない？",
+      "caption": "仕事が長引いた日とか、\n風邪の日は入ってない？",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "入れてない。俺の世界には雨の日もない。",
+      "caption": "入れてない。俺の世界\nには雨の日もない。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "天気予報のない人生計画だね。",
+      "caption": "天気予報のない人生計画だね。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "毎日晴天",
+      "gap": 0.19,
+      "headline": "毎日晴天"
+    },
+    {
+      "role": "B",
+      "text": "現実に戻す。週に何回できるか考える。",
+      "caption": "現実に戻す。週に何\n回できるか考える。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "一週間やって、無理だったところを見直す。",
+      "caption": "一週間やって、無理だ\nったところを見直す。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "B",
+      "text": "できない日に、俺を責める代わりにルールを直す。",
+      "caption": "できない日に、俺を責める\n代わりにルールを直す。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "別の生活場面に転用して具体的な選択を示す",
+      "gap": 0.19
+    },
+    {
+      "role": "A",
+      "text": "それが今日の実験から得る次の仕事。",
+      "caption": "それが今日の実験か\nら得る次の仕事。",
+      "chapter": 6,
+      "chapterTitle": "毎日やる人の落とし穴",
+      "card": "１日抜けた\n＝全滅？",
+      "purpose": "失敗→修正",
+      "gap": 0.19,
+      "headline": "失敗→修正"
     },
     {
       "role": "B",
@@ -2042,14 +2447,8 @@
       "db": -13
     },
     {
-      "id": "blue",
-      "line": 106,
-      "fraction": 0,
-      "length": 0.6
-    },
-    {
-      "id": "a120",
-      "line": 108,
+      "id": "a118",
+      "line": 107,
       "fraction": 0,
       "offset": 0,
       "length": 0.48,
@@ -2057,15 +2456,23 @@
     },
     {
       "id": "a118",
-      "line": 112,
+      "line": 111,
       "fraction": 0,
       "offset": 0,
       "length": 0.48,
       "db": -13
     },
     {
-      "id": "a22",
-      "line": 116,
+      "id": "a118",
+      "line": 115,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a118",
+      "line": 119,
       "fraction": 0,
       "offset": 0,
       "length": 0.48,
@@ -2073,46 +2480,30 @@
     },
     {
       "id": "black",
-      "line": 118,
+      "line": 121,
       "fraction": 0.64,
       "offset": 0,
       "length": 0.75,
       "db": -13
     },
     {
-      "id": "a122",
-      "line": 118,
+      "id": "a134",
+      "line": 121,
       "fraction": 0.64,
       "offset": 0,
       "length": 0.48,
       "db": -13
     },
     {
-      "id": "a59",
-      "line": 120,
+      "id": "a118",
+      "line": 123,
       "fraction": 0,
       "offset": 0,
       "length": 0.48,
       "db": -13
     },
     {
-      "id": "a31",
-      "line": 124,
-      "fraction": 0,
-      "offset": 0,
-      "length": 0.48,
-      "db": -13
-    },
-    {
-      "id": "white",
-      "line": 125,
-      "fraction": 0.64,
-      "offset": 0,
-      "length": 0.75,
-      "db": -13
-    },
-    {
-      "id": "a96",
+      "id": "a137",
       "line": 125,
       "fraction": 0.64,
       "offset": 0,
@@ -2126,7 +2517,7 @@
       "length": 0.6
     },
     {
-      "id": "a31",
+      "id": "a120",
       "line": 128,
       "fraction": 0,
       "offset": 0,
@@ -2134,7 +2525,7 @@
       "db": -13
     },
     {
-      "id": "a120",
+      "id": "a118",
       "line": 132,
       "fraction": 0,
       "offset": 0,
@@ -2142,7 +2533,7 @@
       "db": -13
     },
     {
-      "id": "a118",
+      "id": "a22",
       "line": 136,
       "fraction": 0,
       "offset": 0,
@@ -2150,24 +2541,16 @@
       "db": -13
     },
     {
-      "id": "a22",
-      "line": 140,
-      "fraction": 0,
-      "offset": 0,
-      "length": 0.48,
-      "db": -13
-    },
-    {
-      "id": "blue",
-      "line": 143,
+      "id": "black",
+      "line": 138,
       "fraction": 0.64,
       "offset": 0,
       "length": 0.75,
       "db": -13
     },
     {
-      "id": "a130",
-      "line": 143,
+      "id": "a122",
+      "line": 138,
       "fraction": 0.64,
       "offset": 0,
       "length": 0.48,
@@ -2175,6 +2558,14 @@
     },
     {
       "id": "a59",
+      "line": 140,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a31",
       "line": 144,
       "fraction": 0,
       "offset": 0,
@@ -2182,7 +2573,15 @@
       "db": -13
     },
     {
-      "id": "a134",
+      "id": "white",
+      "line": 145,
+      "fraction": 0.64,
+      "offset": 0,
+      "length": 0.75,
+      "db": -13
+    },
+    {
+      "id": "a96",
       "line": 145,
       "fraction": 0.64,
       "offset": 0,
@@ -2190,16 +2589,40 @@
       "db": -13
     },
     {
-      "id": "white",
+      "id": "a31",
       "line": 147,
-      "fraction": 0.64,
+      "fraction": 0,
       "offset": 0,
-      "length": 0.75,
+      "length": 0.48,
       "db": -13
     },
     {
-      "id": "a134",
-      "line": 147,
+      "id": "a31",
+      "line": 151,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a31",
+      "line": 155,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a31",
+      "line": 159,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a137",
+      "line": 161,
       "fraction": 0.64,
       "offset": 0,
       "length": 0.48,
@@ -2207,15 +2630,23 @@
     },
     {
       "id": "a31",
-      "line": 148,
+      "line": 163,
       "fraction": 0,
       "offset": 0,
       "length": 0.48,
       "db": -13
     },
     {
+      "id": "blue",
+      "line": 165,
+      "fraction": 0.64,
+      "offset": 0,
+      "length": 0.75,
+      "db": -13
+    },
+    {
       "id": "a96",
-      "line": 149,
+      "line": 165,
       "fraction": 0.64,
       "offset": 0,
       "length": 0.48,
@@ -2223,7 +2654,45 @@
     },
     {
       "id": "blue",
-      "line": 150,
+      "line": 166,
+      "fraction": 0,
+      "length": 0.6
+    },
+    {
+      "id": "a31",
+      "line": 168,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a120",
+      "line": 172,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a118",
+      "line": 176,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a22",
+      "line": 180,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "blue",
+      "line": 183,
       "fraction": 0.64,
       "offset": 0,
       "length": 0.75,
@@ -2231,7 +2700,71 @@
     },
     {
       "id": "a130",
-      "line": 150,
+      "line": 183,
+      "fraction": 0.64,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a59",
+      "line": 184,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a134",
+      "line": 185,
+      "fraction": 0.64,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "white",
+      "line": 187,
+      "fraction": 0.64,
+      "offset": 0,
+      "length": 0.75,
+      "db": -13
+    },
+    {
+      "id": "a134",
+      "line": 187,
+      "fraction": 0.64,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a31",
+      "line": 188,
+      "fraction": 0,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "a96",
+      "line": 189,
+      "fraction": 0.64,
+      "offset": 0,
+      "length": 0.48,
+      "db": -13
+    },
+    {
+      "id": "blue",
+      "line": 190,
+      "fraction": 0.64,
+      "offset": 0,
+      "length": 0.75,
+      "db": -13
+    },
+    {
+      "id": "a130",
+      "line": 190,
       "fraction": 0.64,
       "offset": 0,
       "length": 0.48,
@@ -2266,12 +2799,12 @@
     },
     {
       "id": "sad-piano-progression",
-      "line": 106,
+      "line": 126,
       "db": -24
     },
     {
       "id": "flowerbed-fields",
-      "line": 126,
+      "line": 166,
       "db": -24
     }
   ],
