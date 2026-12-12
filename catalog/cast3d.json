@@ -44,6 +44,33 @@
       },
       "status": "approved 2026-11-07 (main cast)",
       "reference": "assets/3d/cast/akuma-akabeko-sheet.jpg"
+    },
+    "modori": {
+      "name": "モドリ",
+      "role": "解説・日常コント用の小柄な確認役。答えをすぐ信じず、納得すると素直に手を差し出す。淡い青磁色の肌、片側へ跳ねる墨紺の髪、山吹色のフード、深い藍のズボン、橙の靴。尖った耳と錆色の頬。悪魔や赤べことは独立した候補。",
+      "figure": "chibi",
+      "height": 1,
+      "style": {
+        "skin": "#b9d5ce",
+        "hair": "#293b4a",
+        "top": "#d6a134",
+        "bottom": "#263b4a",
+        "shoes": "#a95231",
+        "ears": "pointed",
+        "hood": true,
+        "cheeks": "#c87a60",
+        "iris": "#80613b",
+        "fang": false
+      },
+      "expr": "neutral",
+      "captionColor": "#ffce72",
+      "voice": {
+        "speaker": "玄野武宏",
+        "style": "ノーマル",
+        "speed": 1.1
+      },
+      "status": "candidate — visual/user review pending",
+      "reference": "productions/cast-modori/scene3d.json"
     }
   }
 }
