@@ -48,3 +48,15 @@ ffmpeg -hide_banner -i out/duo.mp4 -vf blackdetect=d=0.05 -af ebur128=peak=true 
 ## 汎用エフェクト
 
 2026-12-13 本人から予定表版は悪化との評価。題材固有の場面追加を共通能力の向上と扱わない。月面版の好評と区別する。既存動画を含む編集では references/fx.md の40映像効果・16音・12組から目的に合うものだけを選ぶ。任意MP4向け scripts/fx.py と掛け合いの effects で同じ定義を使える。素材を増やしただけで採用判定しない。
+
+## 演出ストックの検索・補充
+
+1. まず python -B scripts/stock.py 視線 など目的で検索。--research で外部根拠あり、--json で設定・出典・注意点・比較条件も取得。fx. / se. / mix. / edit. で同名を区別。自作での効果を主張する前に trials を読む。
+2. 不足があれば作品の制作中に人間の既存作例と制作証言を探し、効果については実験・観察研究も探す。普及率、職人の推奨、因果効果、当方の成果を分け、視聴者層・目的とリスクを記録。出典未確認の流行説や他人の映像・音声をそのまま入れない。
+3. 新しい編集方法は自作素材で再実装する。references/evidence.json の sources と studies、references/cuts.json の同じIDに編集例を追加。素材の表示順とプレビュー時刻が一致するよう Edit08 の末尾に追録し再検査。効果音や単体効果は fx.py と fx.md に追加し、既存番号を変えない。付属の見本は2026年12月13日のスナップショット。台帳を更新したら検索結果と該当見本を照合する。
+4. 検証結果は evidence.json の trials へ id（接頭辞込み）、date、work、variant、metric、result、decision を1観測ずつ追記。無観測は0点にしない。本人評価・初見理解・視聴維持・共有は別指標。公開、外部配布、追加費用の権限は従来通り。
+
+### 編集の使い方
+
+cuts.json の各値は MY58-duo.mp4 専用の秒数を使った例。必要な配列を抜き出し、新しい素材のカット点に書き換え python -B scripts/edit.py source.mp4 plan.json result.mp4 を実行。音声付き・正立・偶数サイズの素材、30fps出力。各ショットは v が映像開始、a が音声開始（省略で v、nullで無音）、dur が出力秒数。speed は映像倍率で変更時は label に倍率と再生である旨を明記。crop と box は左上x,y,幅,高さの比率。path は順に描く座標列。pip は別映像 src（既定は本体）、v、crop、位置 x,y、size を受ける。別撮りの反応を実際の反応と偽らない。素材不足で失敗したら同じ箇所を水増しせず区間を直す。
+EditLibrary.html の再生成は FX56.mp4、MIX12.mp4、Edit08.mp4 がある場所で python -B /path/to/scripts/gallery.py を実行する。3本の動画を埋め込む。
