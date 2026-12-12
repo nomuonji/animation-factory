@@ -18,6 +18,10 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tools/irodori-cpu.test.mjs
+      - name: Install FFmpeg for audio mixing
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
       - name: Install pinned runtime
         run: |
           mkdir -p "$RUNNER_TEMP/irodori"
@@ -36,6 +40,7 @@ jobs:
           IRODORI_CPU_THREADS: '2'
           IRODORI_CPU_PRECISION: f32
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: irodori-smoke
           path: outputs/irodori-smoke/
