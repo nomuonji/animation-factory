@@ -1,0 +1,460 @@
+{
+  "author": "効果音ラボ",
+  "checked": "2026-12-13",
+  "terms": "https://soundeffect-lab.info/agreement/",
+  "usage": "無料・商用可・表記任意。再配布、音源直リンク、AI学習、Content ID登録不可。個別用途は規約を再確認。",
+  "sources": [
+    "https://douga-henshu-navi.com/video-editing-bgm-sound-effects/",
+    "https://fluno.arclair.com/ja/guides/video-editing-basics/"
+  ],
+  "note": "適用秒・音量はBaconSoundの編集例。音量はダッキングと全体調整前の目標RMS。使用例なしは取得・デコードのみ。",
+  "assets": [
+    {
+      "id": "a0",
+      "name": "和太鼓でドン",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "6601cdb0ba3c933ae0fa359d4a8884f86c3a2652a3d1d037651cb15336dfd9a9",
+      "duration": 3.349,
+      "uses": [
+        {
+          "start": 0.0,
+          "end": 0.74,
+          "id": "a0",
+          "scene": "冒頭",
+          "action": "題字と同時に低い一打。朗読の最初の子音を空ける",
+          "target_dbfs": -22
+        }
+      ]
+    },
+    {
+      "id": "a107",
+      "name": "シャキーン1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "b55b05535796658ca1221a94dfed5509ce7303f860bc59e69db60d01ba757f0a",
+      "duration": 1.731,
+      "uses": [
+        {
+          "start": 25.92,
+          "end": 26.68,
+          "id": "a107",
+          "scene": "対比",
+          "action": "二行を並べた瞬間にアクセント",
+          "target_dbfs": -23
+        }
+      ]
+    },
+    {
+      "id": "a118",
+      "name": "パッ",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "939188bd1a01bd5b89842efeb60cd18933658ebdbd56496762044f95bdf30299",
+      "duration": 0.989,
+      "uses": [
+        {
+          "start": 13.12,
+          "end": 13.41,
+          "id": "a118",
+          "scene": "指示",
+          "action": "指差しで論点を戻す",
+          "target_dbfs": -23
+        },
+        {
+          "start": 36.6,
+          "end": 36.9,
+          "id": "a118",
+          "scene": "復帰",
+          "action": "英文再掲で伴奏を戻す",
+          "target_dbfs": -24
+        }
+      ]
+    },
+    {
+      "id": "a120",
+      "name": "ペタッ",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "b6f472ef018f5f7a18be966e79275271780749c1a5b18742ff4dbf7c2fea6406",
+      "duration": 0.994,
+      "uses": [
+        {
+          "start": 17.4,
+          "end": 17.72,
+          "id": "a120",
+          "scene": "注釈",
+          "action": "目的語に小さく貼り音",
+          "target_dbfs": -26
+        },
+        {
+          "start": 24.48,
+          "end": 24.76,
+          "id": "a120",
+          "scene": "注釈",
+          "action": "書き込みの確定で止める",
+          "target_dbfs": -25
+        }
+      ]
+    },
+    {
+      "id": "a122",
+      "name": "チーン1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "0896e131e29b06e577905c7794d4f9d2d5cff0c735f024fb7cb9a767fd055872",
+      "duration": 3.529,
+      "uses": [
+        {
+          "start": 35.55,
+          "end": 36.33,
+          "id": "a122",
+          "scene": "落胆",
+          "action": "一呼吸後に鳴らし次の台詞までに引く",
+          "target_dbfs": -24
+        }
+      ]
+    },
+    {
+      "id": "a130",
+      "name": "キラッ1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "a3683b1268e2081e3837311194b1eefbe533a12a204aef9c47df90ed1575211c",
+      "duration": 0.98,
+      "uses": [
+        {
+          "start": 12.43,
+          "end": 12.98,
+          "id": "a130",
+          "scene": "正解",
+          "action": "答えの余韻に光を足す",
+          "target_dbfs": -25
+        },
+        {
+          "start": 38.99,
+          "end": 39.86,
+          "id": "a130",
+          "scene": "結び",
+          "action": "語尾から画の終端へ響かせる",
+          "target_dbfs": -22
+        }
+      ]
+    },
+    {
+      "id": "a134",
+      "name": "ビシッとツッコミ1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "ab7385551a4460fec74be822c86a7e66abf34fd3b25615af373bad88aa06cc9c",
+      "duration": 0.449,
+      "uses": [
+        {
+          "start": 35.04,
+          "end": 35.41,
+          "id": "a134",
+          "scene": "ツッコミ",
+          "action": "赤字幕の出現に一発",
+          "target_dbfs": -19
+        }
+      ]
+    },
+    {
+      "id": "a137",
+      "name": "間抜け1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "bbc0262700915476f78dbec9be3b09feb5e167c3ead0049b2c2c72ef104afa30",
+      "duration": 1.085,
+      "uses": [],
+      "alternative": "間抜けな反応。ツッコミ前に短く単独で試す"
+    },
+    {
+      "id": "a2",
+      "name": "和太鼓でカカッ",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "fbd3603d41ed9c06e235a29e65bf0087ae6b5ccd7122620d7521f96f4d1d268e",
+      "duration": 0.709,
+      "uses": [
+        {
+          "start": 7.17,
+          "end": 7.64,
+          "id": "a2",
+          "scene": "切り返し",
+          "action": "じゃあ、の前後を二打で区切る",
+          "target_dbfs": -24
+        },
+        {
+          "start": 27.78,
+          "end": 28.24,
+          "id": "a2",
+          "scene": "対比",
+          "action": "逆の意味へ移るところで二打",
+          "target_dbfs": -26
+        }
+      ]
+    },
+    {
+      "id": "a22",
+      "name": "ピコッ",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "e9267ca304ce9d67f9d1a491a9899beb7bd9adbc53e3ee3b31dca113efa60a74",
+      "duration": 1.001,
+      "uses": [
+        {
+          "start": 5.08,
+          "end": 5.4,
+          "id": "a22",
+          "scene": "疑問",
+          "action": "首をかしげた頭に短く",
+          "target_dbfs": -25
+        },
+        {
+          "start": 20.68,
+          "end": 21.0,
+          "id": "a22",
+          "scene": "反応",
+          "action": "表情の変化を短く拾う",
+          "target_dbfs": -26
+        }
+      ]
+    },
+    {
+      "id": "a24",
+      "name": "DJのスクラッチ1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "349d26b1f058c9fa369848930962557e3ae77bf69acddceb4c2a3e6dfbd0acf0",
+      "duration": 1.165,
+      "uses": [
+        {
+          "start": 19.2,
+          "end": 19.72,
+          "id": "a24",
+          "scene": "反転",
+          "action": "スクラッチで能動から受動へ切る",
+          "target_dbfs": -22
+        }
+      ]
+    },
+    {
+      "id": "a26",
+      "name": "シーン切り替え1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "bccd846d58d03c110c8f9042d259d441bbc74e219dd77ecace6fb3b0e1598727",
+      "duration": 1.008,
+      "uses": [
+        {
+          "start": 29.68,
+          "end": 30.32,
+          "id": "a26",
+          "scene": "転換",
+          "action": "次の例を少し先に予告",
+          "target_dbfs": -22
+        }
+      ]
+    },
+    {
+      "id": "a31",
+      "name": "タイプライターで文字を打つ1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "cdc52fca25d3775c357ab5686ff21d20baffdf735b1dbc72c794f50050054b05",
+      "duration": 1.151,
+      "uses": [
+        {
+          "start": 1.94,
+          "end": 2.29,
+          "id": "a31",
+          "scene": "原文",
+          "action": "読点の息継ぎに活字を置く",
+          "target_dbfs": -27
+        },
+        {
+          "start": 22.8,
+          "end": 23.46,
+          "id": "a31",
+          "scene": "注釈",
+          "action": "補った単語を打ち込む",
+          "target_dbfs": -23
+        }
+      ]
+    },
+    {
+      "id": "a53",
+      "name": "文字表示の衝撃音1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "21a08f85a96d3dc5b750739c57859b81d9a2b972a05392b7f00be40c5dc1ebb9",
+      "duration": 1.738,
+      "uses": [
+        {
+          "start": 34.44,
+          "end": 34.88,
+          "id": "a53",
+          "scene": "ボケ",
+          "action": "失言と画面揺れの頭を合わせる",
+          "target_dbfs": -20
+        }
+      ]
+    },
+    {
+      "id": "a59",
+      "name": "文字アニメーション1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "5eceb6bcd9cdf88016c57fa14b2ef9bc130c1eab555a69d42e278b88793d75e7",
+      "duration": 2.455,
+      "uses": [
+        {
+          "start": 15.68,
+          "end": 16.28,
+          "id": "a59",
+          "scene": "解説",
+          "action": "前半の文字の入りをなぞる",
+          "target_dbfs": -24
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "name": "ドラムロール",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "0fc22adf3e32c5738abdaed8937b5b5f01353c058f7e5bae22cdcc6bd234f677",
+      "duration": 4.459,
+      "uses": [
+        {
+          "start": 9.44,
+          "end": 11.29,
+          "id": "a6",
+          "scene": "カウント",
+          "action": "伴奏を引き、ロールを答えより手前で止める",
+          "target_dbfs": -23
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "name": "ロールの閉め",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "e85fbc28a05ac56002dae02a3e504f6ec4e8e225033d68dccbf67a042b4f3758",
+      "duration": 4.456,
+      "uses": [
+        {
+          "start": 11.48,
+          "end": 12.41,
+          "id": "a8",
+          "scene": "発表",
+          "action": "集中線と同フレームにロールの締め",
+          "target_dbfs": -22
+        }
+      ]
+    },
+    {
+      "id": "a94",
+      "name": "クイズ出題1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "34443762a237aa514f7ba864c2a130ee7021156b59540029fdd295a942c8fb60",
+      "duration": 1.649,
+      "uses": [
+        {
+          "start": 4.79,
+          "end": 5.57,
+          "id": "a94",
+          "scene": "出題",
+          "action": "問いを画より先に聞かせる",
+          "target_dbfs": -22
+        }
+      ]
+    },
+    {
+      "id": "a96",
+      "name": "クイズ正解1",
+      "page": "https://soundeffect-lab.info/sound/anime/",
+      "sha256": "ff3f5255687dfc29484cd3b5b87ab7952649182871155355d52b79c44ef8fc9f",
+      "duration": 1.698,
+      "uses": [
+        {
+          "start": 11.52,
+          "end": 12.57,
+          "id": "a96",
+          "scene": "正解",
+          "action": "判定を一拍目の打音から１フレームずらす",
+          "target_dbfs": -21
+        }
+      ]
+    },
+    {
+      "id": "b0",
+      "name": "決定ボタンを押す1",
+      "page": "https://soundeffect-lab.info/sound/button/",
+      "sha256": "ecb9538abda21ec06a2d69506b86b46e88627094d46fc63b9ddb00db6258e9fc",
+      "duration": 0.816,
+      "uses": [
+        {
+          "start": 9.44,
+          "end": 9.62,
+          "id": "b0",
+          "scene": "カウント",
+          "action": "３に短いクリック",
+          "target_dbfs": -23
+        },
+        {
+          "start": 10.12,
+          "end": 10.3,
+          "id": "b0",
+          "scene": "カウント",
+          "action": "２で少し上げる",
+          "target_dbfs": -22
+        },
+        {
+          "start": 10.8,
+          "end": 10.98,
+          "id": "b0",
+          "scene": "カウント",
+          "action": "１を強く、直後に間を残す",
+          "target_dbfs": -21
+        }
+      ]
+    },
+    {
+      "id": "m78",
+      "name": "黒電話のベルが鳴る",
+      "page": "https://soundeffect-lab.info/sound/machine/",
+      "sha256": "a292bc20696e9cfea79da0d2fee6afe1d39d7ef8b751a9cf2fa279188bbad97f",
+      "duration": 10.426,
+      "uses": [
+        {
+          "start": 31.64,
+          "end": 32.46,
+          "id": "m78",
+          "scene": "電話",
+          "action": "着信を画より先に鳴らす",
+          "target_dbfs": -22
+        }
+      ]
+    },
+    {
+      "id": "m79",
+      "name": "受話器を取る",
+      "page": "https://soundeffect-lab.info/sound/machine/",
+      "sha256": "d88bba909413a02c6441f2e300ac308f02e438ea8d600d21325d25bb46241d34",
+      "duration": 0.133,
+      "uses": [
+        {
+          "start": 32.6,
+          "end": 32.733,
+          "id": "m79",
+          "scene": "電話",
+          "action": "応答で着信を切り伴奏も抜く",
+          "target_dbfs": -20
+        }
+      ]
+    },
+    {
+      "id": "m82",
+      "name": "受話器を置く",
+      "page": "https://soundeffect-lab.info/sound/machine/",
+      "sha256": "31d1638b60f3b85d820ab9f3c4edda655b48accd36bb10fb8b638eebaadd6c4c",
+      "duration": 0.263,
+      "uses": [
+        {
+          "start": 36.4,
+          "end": 36.64,
+          "id": "m82",
+          "scene": "電話",
+          "action": "受話器を置く音で小話を閉じる",
+          "target_dbfs": -22
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,16 @@ def main():
     args=sys.argv[1:]
     if '--research' in args:raise SystemExit('Use references/evidence.json for previous studies.')
     query=' '.join(a for a in args if not a.startswith('--')).lower()
+    if '--sound' in args:
+        bank=json.loads(source.with_name('SoundStock.json').read_text(encoding='utf8'))
+        bank['assets']=[r for r in bank['assets'] if query in json.dumps(r,ensure_ascii=False).lower()]
+        if '--json' in args:print(json.dumps(bank,ensure_ascii=False))
+        else:
+            print(bank['author'],bank['terms'],bank['usage'])
+            for r in bank['assets']:
+                print(r['id'],r['name'],r['page'],r.get('alternative',''))
+                for hit in r['uses']:print(hit['start'],hit['scene'],hit['action'])
+        return
     rows=[r for r in (free() if '--free' in args else items()) if query in ' '.join(r.values()).lower()]
     if '--json' in args:print(json.dumps(dict(items=rows),ensure_ascii=False))
     else:
