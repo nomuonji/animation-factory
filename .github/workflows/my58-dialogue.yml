@@ -1,0 +1,59 @@
+name: MY58 dialogue preview
+on:
+  pull_request:
+    paths: ['.github/workflows/my58-dialogue.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tools/irodori-cpu.test.mjs
+      - name: Install FFmpeg for audio mixing
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install pinned runtime
+        run: |
+          mkdir -p "$RUNNER_TEMP/irodori"
+          cd "$RUNNER_TEMP/irodori"
+          curl --fail --location --retry 2 --max-time 120 -o release.tar.gz https://github.com/nyosegawa/irodori-cpu/releases/download/v0.1.1/irodori-cpu-0.1.1-linux-x64.tar.gz
+          echo '377581697237f0f77edda516b5fba6587613813e34fae9b9560eff474e348d03  release.tar.gz' | sha256sum -c -
+          tar -xzf release.tar.gz
+          echo "$RUNNER_TEMP/irodori/irodori-cpu-0.1.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Synthesize and measure real Japanese audio
+        run: |
+          irodori-cpu --version
+          irodori-cpu pull irodori-tts-v5-mf
+          mkdir -p takes
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'ちょっと待って。ふたりとも、月から帰ったんだよね？' -o takes/0.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text 'うん。これが、帰るところ。' -o takes/1.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'じゃあ、これ撮ってる人、帰れなくない？' -o takes/2.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text 'おいてきたのは、カメラです。' -o takes/3.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'あ、人には優しい。' -o takes/4.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text 'で、ここ見て。船が飛ぶと、カメラも上を向く。' -o takes/5.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'え、誰が動かしたの？' -o takes/6.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text '地球にいる、フェンデルさん。' -o takes/7.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'じゃあ私もやる。飛んだら、上を押せばいいんでしょ？' -o takes/8.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text 'はい、どうぞ。' -o takes/9.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '今！' -o takes/10.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text 'はい、見失いました。' -o takes/11.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '今のは早かったよ！' -o takes/12.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text '君はね。映像が地球に来るのに、およそ、いってんさん秒。' -o takes/13.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text '命令が月に戻るのに、もう、いってんさん秒。' -o takes/14.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'じゃあ、いつ押したの？' -o takes/15.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text '本人によると、最初の命令は、離陸の三秒前。' -o takes/16.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'まだ飛んでないじゃん！' -o takes/17.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text 'そう。だから彼が見てたのは、時計。' -o takes/18.wav
+          irodori-cpu say irodori-tts-v5-mf --threads 3 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '私、画面、めっちゃ見てた。' -o takes/19.wav
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: my58-takes
+          path: takes
+          retention-days: 3
