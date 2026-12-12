@@ -1,0 +1,65 @@
+{
+  "note": "配布元のファイルを使用。ymmt はパラメータの部分移植。YMM4本体未使用。",
+  "assets": [
+    {
+      "name": "演出素材_レトロなカウントダウン3秒.ymmt",
+      "author": "あおもや式YMM4テンプレート集",
+      "time": "09.44–11.48",
+      "usage": "円周の目盛り数・半径・幅・高さ・タイマーを抽出。元の3秒を2.04秒に短縮。",
+      "source": "https://www.aomoya.com/templates/",
+      "terms": "https://www.aomoya.com/terms/",
+      "download": "https://www.aomoya.com/n/c24dfd40-5fb6-4a7a-a54e-74bdd07f60b0/%E6%BC%94%E5%87%BA%E7%B4%A0%E6%9D%90_%E3%83%AC%E3%83%88%E3%83%AD%E3%81%AA%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%83%80%E3%82%A6%E3%83%B33%E7%A7%92.ymmt",
+      "sha256": "3d372a2f3b0b315aad0a1734de1ff16cce4e4730c7e81b9917c3633635f13c4f"
+    },
+    {
+      "name": "YMM用上下左右(時計回り)カットイン素材.png",
+      "author": "あおもや式YMM4テンプレート集",
+      "time": "11.48–13.12",
+      "usage": "PNGを縦動画に合わせて着色し背景に合成",
+      "source": "https://www.aomoya.com/templates/",
+      "terms": "https://www.aomoya.com/terms/",
+      "download": "https://www.aomoya.com/n/adbd5a72-b05c-4135-8bbf-1691bd88615c/YMM%E7%94%A8%E4%B8%8A%E4%B8%8B%E5%B7%A6%E5%8F%B3(%E6%99%82%E8%A8%88%E5%9B%9E%E3%82%8A)%E3%82%AB%E3%83%83%E3%83%88%E3%82%A4%E3%83%B3%E7%B4%A0%E6%9D%90.png",
+      "sha256": "5b4780a2be269191fa76d764c156c537a0afcb6d602ec4f9baa99363bae81606"
+    },
+    {
+      "name": "concentration-line05-w.mp4",
+      "author": "みりんの動画素材",
+      "time": "11.48–13.12",
+      "usage": "白集中線の黒背景を抜いて合成",
+      "source": "https://miirriin.com/concentration-line05/",
+      "terms": "https://miirriin.com/tos/",
+      "download": "https://miirriin.com/?sdm_process_download=1&download_id=5977",
+      "sha256": "0364d1f6dbdf539b8e18edbd678316028da3e468e2da0348aa98944a20284af0"
+    },
+    {
+      "name": "画面効果_画面揺れ.ymmt",
+      "author": "あおもや式YMM4テンプレート集",
+      "time": "34.44–34.76",
+      "usage": "横・縦・角度の振幅を抽出。揺れの軌道は独自",
+      "source": "https://www.aomoya.com/templates/",
+      "terms": "https://www.aomoya.com/terms/",
+      "download": "https://www.aomoya.com/n/42008d5c-016f-4d34-9894-d165b6891add/%E7%94%BB%E9%9D%A2%E5%8A%B9%E6%9E%9C_%E7%94%BB%E9%9D%A2%E6%8F%BA%E3%82%8C.ymmt",
+      "sha256": "4a0c325449424cb0246204dd047a36b874cb4730ff92f0be230af7764890536a"
+    },
+    {
+      "name": "concentration-line05-bk.mp4",
+      "author": "みりんの動画素材",
+      "time": "34.44–36.60",
+      "usage": "黒集中線の緑背景を抜いて合成",
+      "source": "https://miirriin.com/concentration-line05/",
+      "terms": "https://miirriin.com/tos/",
+      "download": "https://miirriin.com/?sdm_process_download=1&download_id=5976",
+      "sha256": "8bdac1451c1022a7b4a54e226ca1b6f46b6a921424c8a1eb08a7ac754cd792bc"
+    },
+    {
+      "name": "字幕エフェクト_ツッコミ字幕.ymmt",
+      "author": "あおもや式YMM4テンプレート集",
+      "time": "35.04–36.60",
+      "usage": "拡大率、揺れ幅、回転角、尺を抽出。日本語文字組みと補間は独自",
+      "source": "https://www.aomoya.com/templates/",
+      "terms": "https://www.aomoya.com/terms/",
+      "download": "https://www.aomoya.com/n/0ccedba3-4eec-4ee2-9183-ac85f790eb51/%E5%AD%97%E5%B9%95%E3%82%A8%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88_%E3%83%84%E3%83%83%E3%82%B3%E3%83%9F%E5%AD%97%E5%B9%95.ymmt",
+      "sha256": "1741c0497f18586db278f4464a8f4bea3221470839af8fc0897a11609d8072b8"
+    }
+  ]
+}
