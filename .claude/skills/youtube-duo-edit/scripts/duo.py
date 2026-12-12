@@ -21,6 +21,8 @@ rows = json.loads(args.script.read_text(encoding='utf-8'))
 if not rows:
     raise ValueError('empty dialogue')
 for row in rows:
+    if row.get('stage') not in (None,'desk','book','vacant','write','erase','invade','empty','weeks','invite','ping','message','credits'):
+        raise ValueError('unknown stage')
     if 'take' in row and (type(row['take']) is not int or row['take'] < 0):
         raise ValueError('take must be a nonnegative integer')
     if row['role'] not in ('A', 'B') or not row['text'].strip():
@@ -34,6 +36,11 @@ for row in rows:
     if ("before" in row or "reveal" in row) and (not row.get("before") or not 0 < row.get("reveal",0) < 1):
         raise ValueError('invalid reveal')
 takes = args.takes.resolve() if args.takes else None
+if takes:
+    missing = [row.get('take', i) for i,row in enumerate(rows)
+               if not (takes / f"{row.get('take', i)}.wav").is_file()]
+    if missing:
+        raise SystemExit(f'Missing take numbers: {missing}. Restore these files before rendering.')
 args.out.mkdir(parents=True, exist_ok=False)
 os.chdir(args.out)
 lines = [r['text'] for r in rows]
@@ -81,11 +88,17 @@ for k, t in enumerate(np.arange(0, n / sr, 0.125)):
     if k % 8 in (1, 4, 7):
         note(t, root * [2, 3, 2.5, 4][k // 3 % 4], 0.026, 13)
 for j, row in enumerate(rows):
+    at = times[j] + row.get('reveal',0) * dur[j]
+    if row.get('stage') == 'weeks':
+        for beat, pitch in enumerate((440,554,659,830)):
+            strike = times[j] + beat * dur[j]/4
+            note(strike, pitch, .065, 3)
+            note(strike, pitch/2, .04, 4)
     if row.get('hit'):
         down = row['hit'] == 'drop'
-        note(times[j], 170 if down else 590, 0.13, 8, -260 if down else 620, 0.12)
+        note(at, 170 if down else 590, 0.13, 8, -260 if down else 620, 0.12)
         if not down:
-            note(times[j] + 0.1, 880, 0.09)
+            note(at + 0.1, 880, 0.09)
 for name, stem in [('dialogue', dialogue), ('music-fx', z - dialogue)]:
     with wave.open(name + '.wav', 'wb') as w:
         w.setparams((1, 2, sr, 0, 'NONE', ''))
@@ -187,7 +200,10 @@ for frame in range(math.ceil(n / sr * 30)):
     row = rows[j]
     focus = row.get('close', False)
     x = 330 if V else 640
-    if focus:
+    if row.get('stage') and not focus:
+        import office
+        office.draw(im, row, u, q, t, font, host, g, V)
+    elif focus:
         im.paste('#ed3952' if g else '#087e87', (0, 0, W, H))
         cx, cy = (330, 609) if V else (330, 319)
         for k in range(48):
@@ -203,7 +219,7 @@ for frame in range(math.ceil(n / sr * 30)):
         words(row.get('headline', ''), x if V or not focus else 895, 274 if V else 296 if focus else 87, 580 if V or focus else 1090, 76 if focus else 55, Y)
     d.rectangle((0, 820 if V else 535, W, H), K)
     d.rectangle((0, 820 if V else 535, W, 827 if V else 542), Y if g else B)
-    words(row.get('before', '') if early else row.get('caption', lines[j]), x, 931 if V else 622, 596 if V else 1190, 56 if V else 62, Y if g else B)
+    words(('' if t < times[j] or q >= 1 else row.get('before', '') if early else row.get('caption', lines[j])), x, 931 if V else 622, 596 if V else 1190, 56 if V else 62, Y if g else B)
     encoder.stdin.write(im.tobytes())
 encoder.stdin.close()
 if encoder.wait():

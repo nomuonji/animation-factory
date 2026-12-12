@@ -1,0 +1,172 @@
+[
+  {
+    "role": "A",
+    "text": "仕事する時間って、どうやって取ってる？",
+    "caption": "仕事する時間って\nどうやって取ってる？",
+    "gap": 0.06,
+    "stage": "desk",
+    "sign": "働く時間がない。"
+  },
+  {
+    "role": "B",
+    "text": "予定表に、仕事って入れてる。",
+    "caption": "「仕事」って入れてる。",
+    "gap": 0.23,
+    "stage": "book",
+    "before": "予定表に…",
+    "reveal": 0.45,
+    "hit": "up"
+  },
+  {
+    "role": "A",
+    "text": "入れないと？",
+    "caption": "入れないと？",
+    "gap": 0.05,
+    "stage": "vacant"
+  },
+  {
+    "role": "B",
+    "text": "空いてると思われて、会議が入る。",
+    "caption": "会議が入る。",
+    "gap": 0.32,
+    "stage": "invade",
+    "before": "空いてると思われて…",
+    "reveal": 0.61,
+    "hit": "drop"
+  },
+  {
+    "role": "A",
+    "text": "あ、ほんとだ。じゃあ、ここに、資料作成。",
+    "caption": "資料作成。",
+    "gap": 0.1,
+    "stage": "write",
+    "before": "あ、ほんとだ。じゃあ、ここに",
+    "reveal": 0.705,
+    "hit": "up"
+  },
+  {
+    "role": "B",
+    "text": "それ、消されるよ。",
+    "caption": "それ、消されるよ。",
+    "gap": 0.24,
+    "stage": "erase",
+    "hit": "drop"
+  },
+  {
+    "role": "A",
+    "text": "なんで？",
+    "caption": "なんで？",
+    "gap": 0.07,
+    "stage": "desk",
+    "close": true,
+    "headline": "消される？"
+  },
+  {
+    "role": "B",
+    "text": "一人でやる予定は、動かせると思われるから。",
+    "caption": "動かせると思われるから。",
+    "gap": 0.34,
+    "stage": "invade",
+    "before": "１人でやる予定は、",
+    "reveal": 0.57
+  },
+  {
+    "role": "A",
+    "text": "じゃあ、二人なら？",
+    "caption": "じゃあ、２人なら？",
+    "gap": 0.08,
+    "stage": "desk",
+    "sign": "１人 → ２人"
+  },
+  {
+    "role": "B",
+    "text": "誰、呼ぶの？",
+    "caption": "誰、呼ぶの？",
+    "gap": 0.28,
+    "stage": "desk",
+    "quiet": true,
+    "sign": "招待する相手は？"
+  },
+  {
+    "role": "A",
+    "text": "君。",
+    "caption": "君。",
+    "gap": 0.38,
+    "stage": "invite",
+    "hit": "up",
+    "quiet": true
+  },
+  {
+    "role": "B",
+    "text": "僕、何すればいいの？",
+    "caption": "僕、何すればいいの？",
+    "gap": 0.3,
+    "stage": "desk",
+    "quiet": true,
+    "sign": "初めての共同作業"
+  },
+  {
+    "role": "A",
+    "text": "来ないで。",
+    "caption": "来ないで。",
+    "gap": 0.75,
+    "stage": "empty",
+    "quiet": true
+  },
+  {
+    "role": "B",
+    "text": "え？",
+    "caption": "え？",
+    "gap": 0.22,
+    "stage": "desk",
+    "quiet": true,
+    "close": true,
+    "headline": "欠席!?"
+  },
+  {
+    "role": "A",
+    "text": "私も、君の会議に、行かないから。",
+    "caption": "行かないから。",
+    "gap": 0.48,
+    "stage": "invite",
+    "before": "私も、君の会議に、",
+    "reveal": 0.72,
+    "quiet": true
+  },
+  {
+    "role": "B",
+    "text": "こうして僕らは、毎週水曜、二人きりで、会わなくなった。",
+    "caption": "会わなくなった。",
+    "gap": 0.48,
+    "stage": "weeks",
+    "before": "こうして僕らは、毎週水曜、\n２人きりで…",
+    "reveal": 0.74,
+    "quiet": true
+  },
+  {
+    "role": "A",
+    "text": "あ、部長から、メッセージ。",
+    "caption": "あ、部長からメッセージ。",
+    "gap": 0.28,
+    "stage": "ping",
+    "hit": "up",
+    "quiet": true
+  },
+  {
+    "role": "B",
+    "text": "最近、二人で何やってるの？",
+    "caption": "最近、２人で何やってるの？",
+    "gap": 0.61,
+    "stage": "message",
+    "quiet": true
+  },
+  {
+    "role": "A",
+    "text": "仕事です。",
+    "caption": "仕事です。",
+    "gap": 1.25,
+    "stage": "credits",
+    "hit": "up",
+    "quiet": true
+  }
+]
