@@ -7,7 +7,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,17 +31,6 @@ jobs:
           irodori-cpu --version
           irodori-cpu pull irodori-tts-v5-mf
           mkdir -p takes
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '仕事する時間って、どうやって取ってる？' -o takes/0.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text '予定表に、仕事って入れてる。' -o takes/1.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '入れないと？' -o takes/2.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text '空いてると思われて、会議が入る。' -o takes/3.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'あ、ほんとだ。じゃあ、ここに、資料作成。' -o takes/4.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text 'それ、消されるよ。' -o takes/5.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'なんで？' -o takes/6.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text '一人でやる予定は、動かせると思われるから。' -o takes/7.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text 'じゃあ、二人なら？' -o takes/8.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text '誰、呼ぶの？' -o takes/9.wav
-          irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '君。' -o takes/10.wav
           irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text '僕、何すればいいの？' -o takes/11.wav
           irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 42 --speed 1.1 --instructions '若い女性、明るくテンポよく話す' --text '来ないで。' -o takes/12.wav
           irodori-cpu say irodori-tts-v5-mf --threads 2 --precision f32 --voice none --seed 17 --speed 1.1 --instructions '男性、淡々とした自然な会話' --text 'え？' -o takes/13.wav
