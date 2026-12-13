@@ -52,6 +52,7 @@ jobs:
         run: irodori-cpu pull irodori-tts-v5
       - if: env.NARRATE == 'yes'
         run: irodori-cpu pull irodori-tts-v5-mf
+      - run: /usr/bin/python3 .claude/skills/youtube-duo-edit/scripts/speaker_motion.py
       - run: /usr/bin/python3 editor/runner.py render "$JOB"
       - uses: actions/upload-artifact@v4
         if: always()

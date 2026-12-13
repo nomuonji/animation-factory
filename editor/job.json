@@ -22,7 +22,7 @@
       ]
     }
   },
-  "title": "本を飲み込め？ 400年前の英語が教える読書術",
+  "title": "ドパ英語 B/C 声・動き V2短尺試作",
   "promise": "原典の食事の比喩を見抜き、読書の三つの深さを理解する。",
   "channel": "The Annotated World（旧ドパ英語）",
   "dialogue": [
@@ -32,13 +32,13 @@
       "caption": "本を飲み込め？\nこの英文、どういう意味？",
       "visual": "quote",
       "layout": "board",
-      "gap": 4.5,
+      "gap": 0.55,
       "focusItem": -1,
       "beatLabel": "問い・初読",
       "chapter": 1,
       "chapterTitle": "本を食べる？ 読書の３段階",
       "purpose": "原典と意味の対応",
-      "delivery": "気だるく好奇心のあるアニメ会話。自然な抑揚。",
+      "delivery": "気だるく柔らかい声、軽い皮肉と好奇心。語尾を落とす。",
       "holdCaption": true,
       "revealCount": 99,
       "close": false
@@ -55,7 +55,7 @@
       "chapter": 1,
       "chapterTitle": "本を食べる？ 読書の３段階",
       "purpose": "原典と意味の対応",
-      "delivery": "知的で自然なアニメ会話、明瞭に説明。",
+      "delivery": "涼しく淡々と、細く明るい声で短く言い切る。",
       "holdCaption": false,
       "revealCount": 99,
       "close": false
@@ -72,7 +72,7 @@
       "chapter": 1,
       "chapterTitle": "本を食べる？ 読書の３段階",
       "purpose": "原典と意味の対応",
-      "delivery": "気だるく好奇心のあるアニメ会話。自然な抑揚。",
+      "delivery": "気だるく柔らかい声、軽い皮肉と好奇心。語尾を落とす。",
       "holdCaption": false,
       "revealCount": 99,
       "close": false
@@ -89,78 +89,10 @@
       "chapter": 1,
       "chapterTitle": "本を食べる？ 読書の３段階",
       "purpose": "原典と意味の対応",
-      "delivery": "知的で自然なアニメ会話、明瞭に説明。",
+      "delivery": "涼しく淡々と、細く明るい声で短く言い切る。",
       "holdCaption": false,
       "revealCount": 99,
       "close": true
-    },
-    {
-      "role": "B",
-      "text": "丸飲みは、細かく考えずに通読すること？",
-      "caption": "丸飲みは、細かく\n考えずに通読すること？",
-      "visual": "swallow",
-      "layout": "speaker",
-      "gap": 0.45,
-      "focusItem": -1,
-      "beatLabel": "答え②",
-      "chapter": 1,
-      "chapterTitle": "本を食べる？ 読書の３段階",
-      "purpose": "原典と意味の対応",
-      "delivery": "気だるく好奇心のあるアニメ会話。自然な抑揚。",
-      "holdCaption": false,
-      "revealCount": 99,
-      "close": false
-    },
-    {
-      "role": "A",
-      "text": "そう。噛んで消化するのは、全体を注意深く精読すること。",
-      "caption": "そう。噛んで消化するのは、\n全体を注意深く精読すること。",
-      "visual": "chew",
-      "layout": "speaker",
-      "gap": 0.35,
-      "focusItem": -1,
-      "beatLabel": "答え③",
-      "chapter": 1,
-      "chapterTitle": "本を食べる？ 読書の３段階",
-      "purpose": "原典と意味の対応",
-      "delivery": "知的で自然なアニメ会話、明瞭に説明。",
-      "holdCaption": false,
-      "revealCount": 99,
-      "close": true
-    },
-    {
-      "role": "B",
-      "text": "全部の本を同じ深さで読む必要はないんだ。",
-      "caption": "全部の本を同じ深さで\n読む必要はないんだ。",
-      "visual": "recall",
-      "layout": "duo",
-      "gap": 0.25,
-      "focusItem": 1,
-      "beatLabel": "意味の回収",
-      "chapter": 1,
-      "chapterTitle": "本を食べる？ 読書の３段階",
-      "purpose": "原典と意味の対応",
-      "delivery": "気だるく好奇心のあるアニメ会話。自然な抑揚。",
-      "holdCaption": false,
-      "revealCount": 99,
-      "close": false
-    },
-    {
-      "role": "A",
-      "text": "味見、通読、精読。あなたは今、どの読み方をしてる？",
-      "caption": "味見、通読、精読。\n今、どの読み方をしてる？",
-      "visual": "recall",
-      "layout": "board",
-      "gap": 1.2,
-      "focusItem": 2,
-      "beatLabel": "想起・問い",
-      "chapter": 1,
-      "chapterTitle": "本を食べる？ 読書の３段階",
-      "purpose": "原典と意味の対応",
-      "delivery": "知的で自然なアニメ会話、明瞭に説明。",
-      "holdCaption": true,
-      "revealCount": 99,
-      "close": false
     }
   ],
   "cues": [
@@ -205,34 +137,6 @@
       "fraction": 0.3,
       "length": 0.4,
       "db": -18
-    },
-    {
-      "id": "a118",
-      "line": 4,
-      "fraction": 0,
-      "length": 0.4,
-      "db": -18
-    },
-    {
-      "id": "white",
-      "line": 5,
-      "fraction": 0.4,
-      "length": 0.65,
-      "db": -15
-    },
-    {
-      "id": "a96",
-      "line": 5,
-      "fraction": 0.4,
-      "length": 0.4,
-      "db": -18
-    },
-    {
-      "id": "a107",
-      "line": 7,
-      "fraction": 0,
-      "length": 0.45,
-      "db": -17
     }
   ],
   "music": [
@@ -255,18 +159,18 @@
   },
   "voice": {
     "engine": "irodori",
-    "bankId": "dopa-heroine-bc-v1",
+    "bankId": "dopa-heroine-bc-v2-cast-match",
     "designSteps": 12,
     "roles": {
       "A": {
-        "caption": "オリジナルの日本語女性アニメキャラクター。知的で冷静な眼鏡の少女。落ち着いた中音、やや低めで透明感、短い皮肉と明瞭な説明。既存声優の模倣ではない。",
-        "seed": 53,
-        "referenceText": "ふふ、そう見えるよね。よく読んでみて。"
+        "caption": "日本語の女性アニメキャラ。小柄で金髪ツインテールの眼鏡っ子。やや高めの細く澄んだ声、少し鼻にかかる可愛さ、涼しい無表情、淡々と短く言い切る。落ち着いていても低い大人の声や教師風の朗読にはしない。",
+        "seed": 137,
+        "referenceText": "ふふ。違うよ、そこをよく見て。"
       },
       "B": {
-        "caption": "オリジナルの日本語女性アニメキャラクター。ピンク髪のサブカル少女。明るい中高音、気だるく小悪魔的、驚くと生き生き。既存声優の模倣ではない。",
-        "seed": 71,
-        "referenceText": "えっ、どういうこと？ それは面白いね。"
+        "caption": "日本語の女性アニメキャラ。ピンク髪の気だるいサブカル少女。中音の柔らかく少しかすれた声、気の抜けた甘さ、語尾を軽く落とす。意外なことにだけ生き生き反応する。金切り声や幼児声にしない。",
+        "seed": 293,
+        "referenceText": "え、なにそれ。ちょっと面白いじゃん。"
       }
     }
   },
@@ -343,14 +247,15 @@
   },
   "prototype": {
     "mode": "representative_scene",
-    "source": "Original public-domain excerpt; AW channel trial",
+    "source": "PR #106 v1",
     "sourceLines": [
       0,
-      7
+      3
     ],
     "sourceLineCount": 8,
-    "maxSeconds": 60,
-    "reason": "V4の知見をヒロインB/Cと英語原典へ転用する短尺試作"
+    "maxSeconds": 30,
+    "reason": "キャラ適合の声・滑らかな動きのみ再評価。リップシンク不要。"
   },
-  "brandLabel": "DOPA ENGLISH"
+  "brandLabel": "DOPA ENGLISH",
+  "motionMode": "smooth-bob"
 }

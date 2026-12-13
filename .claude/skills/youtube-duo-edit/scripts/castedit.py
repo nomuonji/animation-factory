@@ -252,6 +252,20 @@ class CastEdit:
         def panel(box,color=paper,edge='#5c4b3e'):
             d.rounded_rectangle(box,18,fill=color,outline=edge,width=2)
         def portrait(who,x,y,h,large=False):
+            if self.job.get('motionMode')=='smooth-bob':
+                from speaker_motion import speaker_offset
+                dx,dy=speaker_offset(u,q,who==role)
+                # Render a fixed, undeformed sprite. Fractional translation prevents pixel snapping.
+                p=self.sprite(who,h,large,0)
+                if dx or dy:
+                    pad=8
+                    layer=Image.new('RGBA',(p.width+2*pad,p.height+2*pad))
+                    layer.paste(p,(pad,pad))
+                    shifted=layer.transform(layer.size,Image.Transform.AFFINE,(1,0,-dx,0,1,-dy),resample=Image.Resampling.BICUBIC)
+                    im.paste(shifted,(x-p.width//2-pad,y-p.height-pad),shifted)
+                else:
+                    im.paste(p,(x-p.width//2,y-p.height),p)
+                return
             active=who==role and 0<q<1
             energy=min(1,max(0,(voice_amp-.015)*9)) if active else 0
             # Active speaker has a short anticipatory lift and phrase-level nod;
