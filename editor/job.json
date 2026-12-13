@@ -1,98 +1,459 @@
 {
-  "vertical": true,
+  "vertical": false,
+  "cast": {
+    "A": "editor/cast/dopa-heroine-b.webp.b64",
+    "B": "editor/cast/dopa-heroine-c.webp.b64",
+    "source": {
+      "A": "142eaa9dafa1a3fba2816034a43ef339dba9b66d",
+      "B": "22d7caad0d7c7981113dce126fb08a42bd63d3bb"
+    },
+    "labels": {
+      "A": "ヒロインB",
+      "B": "ヒロインC"
+    },
+    "mouthCenters": {
+      "A": [
+        0.484,
+        0.258
+      ],
+      "B": [
+        0.714,
+        0.252
+      ]
+    }
+  },
+  "title": "知ってる単語なのに会話が読めない英語3選",
+  "promise": "買う・話す・休憩という直訳で会話を誤解する3フレーズを、文脈から見抜く。",
+  "channel": "ドパ英語 / 実用娯楽シリーズ",
   "dialogue": [
     {
+      "role": "B",
+      "text": "買う、話す、休憩。実は会話だと別の意味になるよ。",
+      "caption": "買う・話す・休憩。\n会話だと別の意味に。",
+      "visual": "buyQ",
+      "layout": "board",
+      "gap": 0.1,
+      "focusItem": 0,
+      "beatLabel": "冒頭",
+      "chapter": 1,
+      "chapterTitle": "知ってる英語の直訳トラップ",
+      "purpose": "文脈による意味の違いを理解し即時想起",
+      "delivery": "採用済みの甘く気だるいアニメ少女の声。好奇心で弾む、自然なツッコミ。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false
+    },
+    {
       "role": "A",
-      "text": "会議が半分になったよ。",
-      "headline": "働き方改革",
-      "hit": "up",
-      "purpose": "改善を予告"
+      "text": "遅刻の言い訳を聞いて、この一言。どういう意味？",
+      "caption": "遅刻の言い訳にこの一言。\nどういう意味？",
+      "visual": "buyQ",
+      "layout": "board",
+      "gap": 1.7,
+      "focusItem": 1,
+      "beatLabel": "クイズ①",
+      "chapter": 1,
+      "chapterTitle": "知ってる英語の直訳トラップ",
+      "purpose": "文脈による意味の違いを理解し即時想起",
+      "delivery": "採用済みのクールなアニメ少女の声。短く明瞭に、得意げな笑み。",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false
     },
     {
       "role": "B",
-      "text": "どうやったの？",
+      "text": "買わない、って何を？",
+      "caption": "買わないって、何を？",
+      "visual": "buyQ",
+      "layout": "duo",
+      "gap": 0.15,
+      "focusItem": 1,
+      "beatLabel": "直訳の罠",
+      "chapter": 1,
+      "chapterTitle": "知ってる英語の直訳トラップ",
+      "purpose": "文脈による意味の違いを理解し即時想起",
+      "delivery": "採用済みの甘く気だるいアニメ少女の声。好奇心で弾む、自然なツッコミ。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false
+    },
+    {
+      "role": "A",
+      "text": "その言い訳、信じない。買う以外に信じる意味もあるの。",
+      "caption": "その言い訳、信じない。\nbuyには信じる意味も。",
+      "visual": "buyA",
+      "layout": "speaker",
       "gap": 0.3,
-      "purpose": "方法を尋ねる"
-    },
-    {
-      "role": "A",
-      "text": "前半と後半に分けた。",
-      "before": "前半と…",
-      "reveal": 0.5,
-      "quiet": true,
-      "gap": 0.35,
-      "purpose": "半分の意味を反転"
+      "focusItem": 1,
+      "beatLabel": "正解①",
+      "chapter": 1,
+      "chapterTitle": "知ってる英語の直訳トラップ",
+      "purpose": "文脈による意味の違いを理解し即時想起",
+      "delivery": "採用済みのクールなアニメ少女の声。短く明瞭に、得意げな笑み。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "priorCount": 0,
+      "revealAt": 0.16
     },
     {
       "role": "B",
-      "text": "増えてるじゃん！",
-      "headline": "２本立て",
-      "close": true,
-      "gap": 0.65,
-      "purpose": "回数が増えたと指摘"
+      "text": "次。残業の愚痴に、もっと話してって返したら？",
+      "caption": "残業の愚痴に、\nもっと話して？",
+      "visual": "tellQ",
+      "layout": "board",
+      "gap": 1.5,
+      "focusItem": 1,
+      "beatLabel": "クイズ②",
+      "chapter": 1,
+      "chapterTitle": "知ってる英語の直訳トラップ",
+      "purpose": "文脈による意味の違いを理解し即時想起",
+      "delivery": "採用済みの甘く気だるいアニメ少女の声。好奇心で弾む、自然なツッコミ。",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false
+    },
+    {
+      "role": "A",
+      "text": "これは、わかる、私も同じ。相手に共感してるの。",
+      "caption": "わかる、私も同じ！\n相手に共感してるの。",
+      "visual": "tellA",
+      "layout": "speaker",
+      "gap": 0.25,
+      "focusItem": 1,
+      "beatLabel": "正解②",
+      "chapter": 1,
+      "chapterTitle": "知ってる英語の直訳トラップ",
+      "purpose": "文脈による意味の違いを理解し即時想起",
+      "delivery": "採用済みのクールなアニメ少女の声。短く明瞭に、得意げな笑み。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "priorCount": 0,
+      "revealAt": 0.16
+    },
+    {
+      "role": "B",
+      "text": "じゃあミスばかり責められた時は？休憩ちょうだい？",
+      "caption": "ミスばかり責められた時。\n休憩ちょうだい？",
+      "visual": "breakQ",
+      "layout": "board",
+      "gap": 1.6,
+      "focusItem": 1,
+      "beatLabel": "クイズ③",
+      "chapter": 1,
+      "chapterTitle": "知ってる英語の直訳トラップ",
+      "purpose": "文脈による意味の違いを理解し即時想起",
+      "delivery": "採用済みの甘く気だるいアニメ少女の声。好奇心で弾む、自然なツッコミ。",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false
+    },
+    {
+      "role": "A",
+      "text": "もう勘弁してよ。休みたいんじゃなくて、責めるのをやめてほしい。",
+      "caption": "もう勘弁してよ！\n責めるのをやめてほしい。",
+      "visual": "breakA",
+      "layout": "speaker",
+      "gap": 0.2,
+      "focusItem": 1,
+      "beatLabel": "正解③",
+      "chapter": 1,
+      "chapterTitle": "知ってる英語の直訳トラップ",
+      "purpose": "文脈による意味の違いを理解し即時想起",
+      "delivery": "採用済みのクールなアニメ少女の声。短く明瞭に、得意げな笑み。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "priorCount": 0,
+      "revealAt": 0.16
+    },
+    {
+      "role": "B",
+      "text": "単語は簡単なのに、全部違う意味だった。",
+      "caption": "単語は簡単なのに、\n全部違う意味だった。",
+      "visual": "recall",
+      "layout": "duo",
+      "gap": 0.15,
+      "focusItem": 1,
+      "beatLabel": "回収",
+      "chapter": 1,
+      "chapterTitle": "知ってる英語の直訳トラップ",
+      "purpose": "文脈による意味の違いを理解し即時想起",
+      "delivery": "採用済みの甘く気だるいアニメ少女の声。好奇心で弾む、自然なツッコミ。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false
+    },
+    {
+      "role": "A",
+      "text": "直訳よりも場面を見よう。三つとも、覚えられた？",
+      "caption": "直訳より場面を見よう。\n３つとも覚えられた？",
+      "visual": "recall",
+      "layout": "board",
+      "gap": 1,
+      "focusItem": 2,
+      "beatLabel": "想起",
+      "chapter": 1,
+      "chapterTitle": "知ってる英語の直訳トラップ",
+      "purpose": "文脈による意味の違いを理解し即時想起",
+      "delivery": "採用済みのクールなアニメ少女の声。短く明瞭に、得意げな笑み。",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false
     }
   ],
   "cues": [
     {
+      "id": "white",
+      "line": 0,
+      "length": 0.52
+    },
+    {
       "id": "a0",
       "line": 0,
-      "offset": -0.22,
-      "length": 0.6
+      "length": 0.4,
+      "db": -17
     },
     {
-      "id": "blue",
-      "line": 0,
-      "length": 0.54
-    },
-    {
-      "id": "a130",
-      "line": 0,
-      "offset": 0.58,
-      "length": 0.43
+      "id": "a94",
+      "line": 1,
+      "length": 0.4,
+      "db": -17
     },
     {
       "id": "a22",
-      "line": 1,
-      "length": 0.4
+      "line": 2,
+      "length": 0.35,
+      "db": -18
     },
     {
-      "id": "a24",
-      "line": 2,
-      "length": 0.48
+      "id": "blue",
+      "line": 3,
+      "fraction": 0.16,
+      "length": 0.55
     },
     {
-      "id": "black",
-      "line": 2,
-      "fraction": 0.5,
-      "length": 0.72
+      "id": "a96",
+      "line": 3,
+      "fraction": 0.16,
+      "length": 0.45,
+      "db": -16
     },
     {
-      "id": "a53",
-      "line": 2,
-      "fraction": 0.5,
-      "length": 0.4
+      "id": "a94",
+      "line": 4,
+      "length": 0.4,
+      "db": -17
     },
     {
       "id": "white",
-      "line": 3,
-      "length": 0.86
+      "line": 5,
+      "fraction": 0.16,
+      "length": 0.6
     },
     {
-      "id": "shake",
-      "line": 3,
-      "length": 0.3
+      "id": "a96",
+      "line": 5,
+      "fraction": 0.16,
+      "length": 0.45,
+      "db": -16
     },
     {
-      "id": "a134",
-      "line": 3,
-      "length": 0.34
+      "id": "a94",
+      "line": 6,
+      "length": 0.4,
+      "db": -17
     },
     {
-      "id": "a122",
-      "line": 3,
-      "offset": 0.53,
-      "length": 0.75
+      "id": "blue",
+      "line": 7,
+      "fraction": 0.16,
+      "length": 0.6
+    },
+    {
+      "id": "a96",
+      "line": 7,
+      "fraction": 0.16,
+      "length": 0.45,
+      "db": -16
+    },
+    {
+      "id": "a107",
+      "line": 8,
+      "length": 0.4,
+      "db": -17
+    },
+    {
+      "id": "a22",
+      "line": 9,
+      "length": 0.35,
+      "db": -18
     }
   ],
-  "promise": "会議をどうやって半分にした？"
+  "music": [
+    {
+      "id": "amacha-famipop3",
+      "line": 0,
+      "db": -19
+    },
+    {
+      "id": "amacha-nichinichi",
+      "line": 8,
+      "db": -21
+    }
+  ],
+  "fiction": "Examples are original invented dialogue for language teaching; not recordings or real anecdotes.",
+  "audienceModel": {
+    "refs": [
+      {
+        "id": "daishu-consumer",
+        "version": "1.7",
+        "revision": 8
+      }
+    ],
+    "hypothesis": "知っている単語が文脈で裏切られる認知的報酬を、短い状況→予想→即答→次の問いで繰り返す。"
+  },
+  "voice": {
+    "engine": "irodori",
+    "bankId": "dopa-heroine-bc-approved-v1",
+    "designSteps": 12,
+    "roles": {
+      "A": {
+        "caption": "若い女性。高音域の鈴のような声、繊細で明瞭な発音、声量は軽く、艶のあるアニメ少女の響き。",
+        "referenceStyle": "深夜アニメの知的なツインテール少女。冷静に見えて得意げ、早口で小気味よく、一瞬くすっと笑う。",
+        "referenceText": "ふふっ、そこが違うんだよ？",
+        "seed": 821,
+        "voiceGuidance": 6,
+        "styleGuidance": 6
+      },
+      "B": {
+        "caption": "若い女性のアニメ声。中高音の甘く丸い響き、少し鼻にかかった柔らかい声、軽い息っぽさ、可愛い独特の声色。",
+        "referenceStyle": "アニメの掛け合い。けだるい少女が意外な事実に目を丸くして、急に声が弾む。語尾は甘く抜く。",
+        "referenceText": "えっ？ なにそれ、面白っ！",
+        "seed": 17,
+        "voiceGuidance": 5,
+        "styleGuidance": 6
+      }
+    }
+  },
+  "voiceProbe": true,
+  "sources": [
+    {
+      "id": "buy",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/buy",
+      "claim": "informal sense believe",
+      "limits": "context-specific, ordinary purchase sense remains valid"
+    },
+    {
+      "id": "tell-me-about-it",
+      "url": "https://dictionary.cambridge.org/dictionary/english/tell-me-about-it",
+      "claim": "informal agreement/shared experience",
+      "limits": "literal request possible in other contexts"
+    },
+    {
+      "id": "give-a-break",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/give-a-break",
+      "claim": "request for reprieve from criticism/annoyance",
+      "limits": "other literal and pragmatic senses exist"
+    }
+  ],
+  "visuals": {
+    "buyQ": {
+      "kind": "quote",
+      "title": "① 遅刻の言い訳を聞いて",
+      "lines": [
+        "Sorry, I overslept.",
+        "I don't buy it."
+      ],
+      "translation": "",
+      "note": "意味を予想してみよう"
+    },
+    "buyA": {
+      "kind": "quote",
+      "title": "① 遅刻の言い訳を聞いて",
+      "lines": [
+        "Sorry, I overslept.",
+        "I don't buy it."
+      ],
+      "translation": "その言い訳、信じない。",
+      "note": "buy: 口語で「信じる」"
+    },
+    "tellQ": {
+      "kind": "quote",
+      "title": "② また残業を頼まれた",
+      "lines": [
+        "My boss makes me work late.",
+        "Tell me about it!"
+      ],
+      "translation": "",
+      "note": "意味を予想してみよう"
+    },
+    "tellA": {
+      "kind": "quote",
+      "title": "② また残業を頼まれた",
+      "lines": [
+        "My boss makes me work late.",
+        "Tell me about it!"
+      ],
+      "translation": "わかる、私も同じ！",
+      "note": "Tell me about it!: 共感・同意の口語表現"
+    },
+    "breakQ": {
+      "kind": "quote",
+      "title": "③ 何度も責められて",
+      "lines": [
+        "You always make mistakes.",
+        "Give me a break!"
+      ],
+      "translation": "",
+      "note": "意味を予想してみよう"
+    },
+    "breakA": {
+      "kind": "quote",
+      "title": "③ 何度も責められて",
+      "lines": [
+        "You always make mistakes.",
+        "Give me a break!"
+      ],
+      "translation": "もう勘弁してよ！",
+      "note": "Give me a break!: 苛立ち・批判への反応"
+    },
+    "recall": {
+      "kind": "text",
+      "title": "直訳では会話が読めない",
+      "lines": [
+        "buy → 信じる",
+        "Tell me about it! → わかる！",
+        "Give me a break! → 勘弁して！"
+      ],
+      "note": "文脈で判断。直訳になる用法もある。"
+    }
+  },
+  "credits": [
+    "音声：Irodori-TTS（本人採用固定B/C）",
+    "BGM：甘茶の音楽工房『ファミポップⅢ』『日々是好日』",
+    "語義参考：Cambridge Dictionary"
+  ],
+  "publicationGate": "Unpublished trial; no automatic posting or Content ID registration. Use original example dialogue and licensed music only.",
+  "cognitiveLayout": true,
+  "editorialRules": {
+    "format": "one question > concrete conditions > choice/prediction > observed result > meaning & limits > next question",
+    "captions": "word-boundary weighted wrapping; intentional thinking pauses; same color for main subtitle; fixed role color strip",
+    "visual": "question comparison full frame, numeric result hero, data bars, host explanation, duo connective shots; result reveal linked to spoken beat; actual sources remain legible",
+    "verification": "render and inspect screen/layout, listen against references, viewer retention is unmeasured"
+  },
+  "prototype": {
+    "mode": "representative_scene",
+    "source": "DOPA practical entertainment / first episode trial",
+    "sourceLines": [
+      0,
+      9
+    ],
+    "sourceLineCount": 10,
+    "maxSeconds": 60,
+    "reason": "承認済み話者と人間編集者の定番BGMの組合せを60秒以内で試作。"
+  },
+  "brandLabel": "DOPA ENGLISH",
+  "motionMode": "smooth-bob"
 }

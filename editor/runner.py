@@ -14,7 +14,7 @@ def sha(p):
 def run(*args):
     sp.run(args,check=True)
 def download(url,p,page):
-    if not url.startswith(('https://www.aomoya.com/','https://miirriin.com/','https://soundeffect-lab.info/')):
+    if not url.startswith(('https://www.aomoya.com/','https://miirriin.com/','https://soundeffect-lab.info/','https://amachamusic.chagasi.com/')):
         raise ValueError('unapproved source')
     run('curl','-fsSL','--proto','=https','--max-filesize','50000000','--retry','3','--max-time','90','-e',page,url,'-o',p)
 def fetch(job):
@@ -54,6 +54,33 @@ def fetch(job):
         if sha(dest)!=x['sha256']:raise ValueError('source changed: '+key)
         report[key]=x
         save(out/'sources.json',report)
+    # Licensed music is fetched from its official download page, not streamed or redistributed.
+    music_catalog={x['id']:x for x in load(home/'references/HumanBGM.json')['tracks']}
+    external={}
+    for m in job.get('music',[]):
+        key=m['id']
+        if key not in music_catalog or key in external:continue
+        x=music_catalog[key].copy()
+        if not job.get('cast'):raise ValueError('external music requires cast mix')
+        if not re.fullmatch(r'[\w-]+',key):raise ValueError('invalid music ID')
+        page=x['source']
+        listing=work/('music-page-'+key)
+        download(page,listing,page)
+        html=listing.read_text(encoding='utf8',errors='replace')
+        hrefs=re.findall(r'href\s*=\s*["\']([^"\']+)["\']',html,re.I)
+        url=x.pop('download')
+        if url not in [urljoin(page,h) for h in hrefs]:raise ValueError('music download link no longer on official page: '+key)
+        dest=work/('music-'+key)
+        download(url,dest,page)
+        meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',dest]))
+        if not any(a['codec_type']=='audio' and a['codec_name']=='mp3' for a in meta['streams']):raise ValueError('not official MP3')
+        seconds=float(meta['format']['duration'])
+        if abs(seconds-x['expectedSeconds'])>3:raise ValueError('unexpected BGM length')
+        actual=sha(dest)
+        if x.get('sha256') and actual!=x['sha256']:raise ValueError('music changed')
+        x.update(sha256=actual,track='sound',downloaded_seconds=seconds,license='Amacha terms',path=dest.name)
+        external[key]=x
+    save(work/'external-music.json',external)
     if not report:raise ValueError('no real assets')
     with open(os.environ['GITHUB_ENV'],'a') as f:
         print('NARRATE='+('no' if 'video' in job else 'yes'),file=f)

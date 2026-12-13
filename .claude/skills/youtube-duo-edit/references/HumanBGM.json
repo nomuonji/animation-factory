@@ -1,0 +1,46 @@
+{
+  "checked": "2026-12-13",
+  "tracks": [
+    {
+      "id": "amacha-famipop3",
+      "title": "ファミポップⅢ",
+      "creator": "甘茶",
+      "source": "https://amachamusic.chagasi.com/music_famipop3.html",
+      "download": "https://amachamusic.chagasi.com/mp3/famipop3.mp3",
+      "terms": "https://amachamusic.chagasi.com/terms.html",
+      "expectedSeconds": 134,
+      "credit": "BGM：甘茶の音楽工房『ファミポップⅢ』",
+      "use": "light comic quiz / contrast",
+      "usageEvidence": [
+        "https://www.youtube.com/watch?v=RXZlFh5A2a0",
+        "https://www.youtube.com/watch?v=l_g6OMfIpdg",
+        "https://yutura.net/news/archives/7483"
+      ],
+      "restrictions": [
+        "download then mux into video",
+        "no raw redistribution",
+        "no Content ID registration"
+      ]
+    },
+    {
+      "id": "amacha-nichinichi",
+      "title": "日々是好日",
+      "creator": "甘茶",
+      "source": "https://amachamusic.chagasi.com/music_nichinichikorekoujitsu.html",
+      "download": "https://amachamusic.chagasi.com/mp3/nichinichikorekoujitsu.mp3",
+      "terms": "https://amachamusic.chagasi.com/terms.html",
+      "expectedSeconds": 81,
+      "credit": "BGM：甘茶の音楽工房『日々是好日』",
+      "use": "warm conversational explanation",
+      "usageEvidence": [
+        "https://www.youtube.com/watch?v=edkc-f3bvJ4",
+        "https://yutura.net/news/archives/7483"
+      ],
+      "restrictions": [
+        "download then mux into video",
+        "no raw redistribution",
+        "no Content ID registration"
+      ]
+    }
+  ]
+}
