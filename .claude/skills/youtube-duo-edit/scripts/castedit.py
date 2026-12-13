@@ -104,7 +104,7 @@ class CastEdit:
         src=self.sprites[role].copy()
         # Use the existing mouth pixels, not a replacement character or generic mouth.
         w,sh=src.size
-        x,y=(.40,.239) if role=='A' else (.50,.231)
+        x,y=self.job['cast'].get('mouthCenters',{}).get(role,(.40,.239) if role=='A' else (.50,.231))
         rx,ry=round(w*.044),round(sh*.014)
         cx,cy=round(w*x),round(sh*y)
         if mouth:
@@ -132,7 +132,7 @@ class CastEdit:
         row=self.rows[j];role=row['role'];chapter=row.get('chapter',1)
         a,b,c=self.palette[(chapter-1)%len(self.palette)]
         im=self.background(chapter).copy();d=ImageDraw.Draw(im)
-        self.text(d,(30,31),'GANBARU  /  '+str(chapter).zfill(2),24,'#fff4d9','lm')
+        self.text(d,(30,31),self.job.get('brandLabel','GANBARU')+'  /  '+str(chapter).zfill(2),24,'#fff4d9','lm')
         self.text(d,(1250,31),row['chapterTitle'],25,'#fff4d9','rm')
         close=row.get('close',False)
         for who,x in [('B',225),('A',1055)]:
@@ -252,6 +252,20 @@ class CastEdit:
         def panel(box,color=paper,edge='#5c4b3e'):
             d.rounded_rectangle(box,18,fill=color,outline=edge,width=2)
         def portrait(who,x,y,h,large=False):
+            if self.job.get('motionMode')=='smooth-bob':
+                from speaker_motion import speaker_offset
+                dx,dy=speaker_offset(u,q,who==role)
+                # Render a fixed, undeformed sprite. Fractional translation prevents pixel snapping.
+                p=self.sprite(who,h,large,0)
+                if dx or dy:
+                    pad=8
+                    layer=Image.new('RGBA',(p.width+2*pad,p.height+2*pad))
+                    layer.paste(p,(pad,pad))
+                    shifted=layer.transform(layer.size,Image.Transform.AFFINE,(1,0,-dx,0,1,-dy),resample=Image.Resampling.BICUBIC)
+                    im.paste(shifted,(x-p.width//2-pad,y-p.height-pad),shifted)
+                else:
+                    im.paste(p,(x-p.width//2,y-p.height),p)
+                return
             active=who==role and 0<q<1
             energy=min(1,max(0,(voice_amp-.015)*9)) if active else 0
             # Active speaker has a short anticipatory lift and phrase-level nod;
@@ -290,7 +304,17 @@ class CastEdit:
         count=row.get('revealCount',99)
         if q<row.get('revealAt',0):
             count=row.get('priorCount',count)
-        if mode=='compare':
+        if mode=='quote':
+            # Full original passage first, with later focus added only when narrated.
+            lines=v['lines']
+            for k,txt in enumerate(lines):
+                yy=194+k*65
+                if k==row.get('focusItem',-1):
+                    d.rounded_rectangle((left+20,yy-27,right-20,yy+27),9,fill='#efcf90')
+                fit(cx,yy,txt,37,width-48,ink)
+            if count>=1 and v.get('translation'):
+                fit(cx,423,v['translation'],29,width-45,accent)
+        elif mode=='compare':
             items=row.get('itemsOverride',v['items'])
             side_by_side=layout!='speaker'
             for k,item in enumerate(items):
@@ -360,6 +384,6 @@ class CastEdit:
         # Compact on-screen role cue for fullscreen evidence shots.
         d.rectangle((0,493,1280,535),fill=header)
         d.ellipse((24,507,38,521),fill=teal if role=='A' else red)
-        fit(49,514,'女性ホスト' if role=='A' else '男性ホスト',21,260,'#fff3da','lm')
+        fit(49,514,self.job['cast'].get('labels',{}).get(role,'女性ホスト' if role=='A' else '男性ホスト'),21,260,'#fff3da','lm')
         fit(1254,514,row.get('beatLabel',''),21,630,'#fff3da','rm')
         return im

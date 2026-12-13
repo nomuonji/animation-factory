@@ -41,7 +41,13 @@ def ensure_bank(bank,spec):
         ref=bank/f'{role}.wav'
         voice=bank/f'{role}.voice.gguf'
         print(f'Creating synthetic reference {role}',flush=True)
-        subprocess.run(['irodori-cpu','say',DESIGN_MODEL,'--steps',str(config['design_steps']),'--threads','2','--precision','f32','--voice','none','--voice-caption',r['caption'],'--instructions','自然に、明瞭に話す','--seed',str(r['seed']),'--text',r['referenceText'],'-o',str(ref)],check=True,timeout=300)
+        design_args=[]
+        for key in ('voiceGuidance','styleGuidance'):
+            if key in r:
+                value=float(r[key])
+                if not 0<=value<=8:raise ValueError('invalid design guidance')
+                design_args.extend(['--cfg-scale-'+('voice-caption' if key=='voiceGuidance' else 'instructions'),str(value)])
+        subprocess.run(['irodori-cpu','say',DESIGN_MODEL,*design_args,'--steps',str(config['design_steps']),'--threads','2','--precision','f32','--voice','none','--voice-caption',r['caption'],'--instructions',r.get('referenceStyle','自然に、明瞭に話す'),'--seed',str(r['seed']),'--text',r['referenceText'],'-o',str(ref)],check=True,timeout=300)
         print(f'Encoding reference {role}',flush=True)
         subprocess.run(['irodori-cpu','voice','--model',MODEL,str(ref),str(voice)],check=True,timeout=180)
         doc['roles'][role]=dict(file=voice.name,sha256=sha(voice),reference=ref.name,reference_sha256=sha(ref),origin='synthetic Irodori voice design; no person imitated')

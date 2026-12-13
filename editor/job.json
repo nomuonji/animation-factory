@@ -1,98 +1,325 @@
 {
-  "vertical": true,
+  "vertical": false,
+  "cast": {
+    "A": "editor/cast/dopa-heroine-b.webp.b64",
+    "B": "editor/cast/dopa-heroine-c.webp.b64",
+    "source": {
+      "A": "142eaa9dafa1a3fba2816034a43ef339dba9b66d",
+      "B": "22d7caad0d7c7981113dce126fb08a42bd63d3bb"
+    },
+    "labels": {
+      "A": "ヒロインB",
+      "B": "ヒロインC"
+    },
+    "mouthCenters": {
+      "A": [
+        0.484,
+        0.258
+      ],
+      "B": [
+        0.714,
+        0.252
+      ]
+    }
+  },
+  "title": "ドパ英語 B/C 声・動き V2短尺試作",
+  "promise": "原典の食事の比喩を見抜き、読書の三つの深さを理解する。",
+  "channel": "The Annotated World（旧ドパ英語）",
   "dialogue": [
     {
+      "role": "B",
+      "text": "本を飲み込め？この英文、どういう意味？",
+      "caption": "本を飲み込め？\nこの英文、どういう意味？",
+      "visual": "quote",
+      "layout": "board",
+      "gap": 0.55,
+      "focusItem": -1,
+      "beatLabel": "問い・初読",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "気だるく柔らかい声、軽い皮肉と好奇心。語尾を落とす。",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false
+    },
+    {
       "role": "A",
-      "text": "会議が半分になったよ。",
-      "headline": "働き方改革",
-      "hit": "up",
-      "purpose": "改善を予告"
+      "text": "四百年前のベーコンの読書論だよ。",
+      "caption": "四百年前のベーコンの\n読書論だよ。",
+      "visual": "quote",
+      "layout": "board",
+      "gap": 0.15,
+      "focusItem": -1,
+      "beatLabel": "原典",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "涼しく淡々と、細く明るい声で短く言い切る。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false
     },
     {
       "role": "B",
-      "text": "どうやったの？",
+      "text": "味見、丸飲み、噛んで消化する。",
+      "caption": "味見、丸飲み、\n噛んで消化する。",
+      "visual": "quote",
+      "layout": "board",
       "gap": 0.3,
-      "purpose": "方法を尋ねる"
+      "focusItem": -1,
+      "beatLabel": "比喩の発見",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "気だるく柔らかい声、軽い皮肉と好奇心。語尾を落とす。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false
     },
     {
       "role": "A",
-      "text": "前半と後半に分けた。",
-      "before": "前半と…",
-      "reveal": 0.5,
-      "quiet": true,
-      "gap": 0.35,
-      "purpose": "半分の意味を反転"
-    },
-    {
-      "role": "B",
-      "text": "増えてるじゃん！",
-      "headline": "２本立て",
-      "close": true,
-      "gap": 0.65,
-      "purpose": "回数が増えたと指摘"
+      "text": "味見は、一部だけ読むこと。",
+      "caption": "味見は、\n一部だけ読むこと。",
+      "visual": "taste",
+      "layout": "speaker",
+      "gap": 0.25,
+      "focusItem": -1,
+      "beatLabel": "答え①",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "涼しく淡々と、細く明るい声で短く言い切る。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": true
     }
   ],
   "cues": [
     {
+      "id": "white",
+      "line": 0,
+      "fraction": 0,
+      "length": 0.6,
+      "db": -15
+    },
+    {
       "id": "a0",
       "line": 0,
-      "offset": -0.22,
-      "length": 0.6
+      "fraction": 0,
+      "length": 0.5,
+      "db": -15
     },
     {
-      "id": "blue",
+      "id": "a94",
       "line": 0,
-      "length": 0.54
-    },
-    {
-      "id": "a130",
-      "line": 0,
-      "offset": 0.58,
-      "length": 0.43
+      "fraction": 0.7,
+      "length": 0.45,
+      "db": -19
     },
     {
       "id": "a22",
-      "line": 1,
-      "length": 0.4
+      "line": 2,
+      "fraction": 0,
+      "length": 0.4,
+      "db": -17
     },
     {
-      "id": "a24",
-      "line": 2,
-      "length": 0.48
-    },
-    {
-      "id": "black",
-      "line": 2,
-      "fraction": 0.5,
-      "length": 0.72
+      "id": "blue",
+      "line": 3,
+      "fraction": 0.3,
+      "length": 0.65,
+      "db": -15
     },
     {
       "id": "a53",
-      "line": 2,
-      "fraction": 0.5,
-      "length": 0.4
-    },
-    {
-      "id": "white",
       "line": 3,
-      "length": 0.86
-    },
-    {
-      "id": "shake",
-      "line": 3,
-      "length": 0.3
-    },
-    {
-      "id": "a134",
-      "line": 3,
-      "length": 0.34
-    },
-    {
-      "id": "a122",
-      "line": 3,
-      "offset": 0.53,
-      "length": 0.75
+      "fraction": 0.3,
+      "length": 0.4,
+      "db": -18
     }
   ],
-  "promise": "会議をどうやって半分にした？"
+  "music": [
+    {
+      "id": "jazz-rusted-maid",
+      "line": 0,
+      "db": -27
+    }
+  ],
+  "fiction": false,
+  "audienceModel": {
+    "refs": [
+      {
+        "id": "daishu-consumer",
+        "version": "1.7",
+        "revision": 8
+      }
+    ],
+    "hypothesis": "既知語で未知の意味を予測し、正解の報酬を即時に得る。認知負荷を下げる。"
+  },
+  "voice": {
+    "engine": "irodori",
+    "bankId": "dopa-heroine-bc-v2-cast-match",
+    "designSteps": 12,
+    "roles": {
+      "A": {
+        "caption": "日本語の女性アニメキャラ。小柄で金髪ツインテールの眼鏡っ子。やや高めの細く澄んだ声、少し鼻にかかる可愛さ、涼しい無表情、淡々と短く言い切る。落ち着いていても低い大人の声や教師風の朗読にはしない。",
+        "seed": 137,
+        "referenceText": "ふふ。違うよ、そこをよく見て。"
+      },
+      "B": {
+        "caption": "日本語の女性アニメキャラ。ピンク髪の気だるいサブカル少女。中音の柔らかく少しかすれた声、気の抜けた甘さ、語尾を軽く落とす。意外なことにだけ生き生き反応する。金切り声や幼児声にしない。",
+        "seed": 293,
+        "referenceText": "え、なにそれ。ちょっと面白いじゃん。"
+      }
+    }
+  },
+  "voiceProbe": true,
+  "sources": [
+    {
+      "id": "bacon-of-studies",
+      "url": "https://www.gutenberg.org/cache/epub/56463/pg56463-images.html",
+      "quote": "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested;",
+      "limits": "1625 essay public-domain original; not modern empirical finding; Japanese explanations based on following clauses."
+    }
+  ],
+  "visuals": {
+    "quote": {
+      "kind": "quote",
+      "title": "この英文、どう読む？",
+      "lines": [
+        "Some books are to be tasted,",
+        "others to be swallowed,",
+        "and some few to be",
+        "chewed and digested;"
+      ],
+      "note": "Francis Bacon, Of Studies（1625）"
+    },
+    "taste": {
+      "kind": "text",
+      "title": "taste = 味見する",
+      "lines": [
+        "一部だけ読む",
+        "必要な箇所を拾う"
+      ],
+      "note": "原典の直後の説明に基づく"
+    },
+    "swallow": {
+      "kind": "text",
+      "title": "swallow = 飲み込む",
+      "lines": [
+        "通して読む",
+        "細部には深入りしない"
+      ],
+      "note": "原典：to be read, but not curiously"
+    },
+    "chew": {
+      "kind": "text",
+      "title": "chew and digest",
+      "lines": [
+        "噛んで消化する",
+        "全体を注意深く読み込む"
+      ],
+      "note": "原典：wholly, with diligence and attention"
+    },
+    "recall": {
+      "kind": "text",
+      "title": "３つの読み方",
+      "lines": [
+        "味見 → 部分読み",
+        "丸飲み → 通読",
+        "消化 → 精読"
+      ],
+      "note": "Francis Bacon, Of Studies（1625）"
+    }
+  },
+  "credits": [
+    "音声：Irodori-TTS",
+    "英語原典：Francis Bacon, Of Studies"
+  ],
+  "publicationGate": "Trial only. No publication, no old Dopa automatic restart. English original displayed; Japanese synthesized dialogue only, no English listening claim.",
+  "cognitiveLayout": true,
+  "editorialRules": {
+    "format": "one question > concrete conditions > choice/prediction > observed result > meaning & limits > next question",
+    "captions": "word-boundary weighted wrapping; intentional thinking pauses; same color for main subtitle; fixed role color strip",
+    "visual": "question comparison full frame, numeric result hero, data bars, host explanation, duo connective shots; result reveal linked to spoken beat; actual sources remain legible",
+    "verification": "render and inspect screen/layout, listen against references, viewer retention is unmeasured"
+  },
+  "prototype": {
+    "mode": "representative_scene",
+    "source": "PR #106 v1",
+    "sourceLines": [
+      0,
+      3
+    ],
+    "sourceLineCount": 8,
+    "maxSeconds": 30,
+    "reason": "キャラ適合の声・滑らかな動きのみ再評価。リップシンク不要。"
+  },
+  "brandLabel": "DOPA ENGLISH",
+  "motionMode": "smooth-bob",
+  "voiceAudition": {
+    "cases": [
+      {
+        "bankId": "dopa-bc-anime-audition-v3-01",
+        "roles": {
+          "A": {
+            "caption": "若い女性のアニメ声。非常に明るい高音、細く透明で軽い響き、鼻腔の明るい共鳴、シャープな子音、可憐な少女声。",
+            "referenceStyle": "アニメの台詞。クールな少女が得意げに、いたずらっぽい笑みを浮かべて言い切る。語尾に小さな弾み。朗読しない。",
+            "referenceText": "ふふっ、そこが違うんだよ？",
+            "seed": 42,
+            "voiceGuidance": 5,
+            "styleGuidance": 6
+          },
+          "B": {
+            "caption": "若い女性のアニメ声。中高音の甘く丸い響き、少し鼻にかかった柔らかい声、軽い息っぽさ、可愛い独特の声色。",
+            "referenceStyle": "アニメの掛け合い。けだるい少女が意外な事実に目を丸くして、急に声が弾む。語尾は甘く抜く。",
+            "referenceText": "えっ？ なにそれ、面白っ！",
+            "seed": 17,
+            "voiceGuidance": 5,
+            "styleGuidance": 6
+          }
+        },
+        "engine": "irodori",
+        "designSteps": 12
+      },
+      {
+        "bankId": "dopa-bc-anime-audition-v3-02",
+        "roles": {
+          "A": {
+            "caption": "若い女性。高音域の鈴のような声、繊細で明瞭な発音、声量は軽く、艶のあるアニメ少女の響き。",
+            "referenceStyle": "深夜アニメの知的なツインテール少女。冷静に見えて得意げ、早口で小気味よく、一瞬くすっと笑う。",
+            "referenceText": "ふふっ、そこが違うんだよ？",
+            "seed": 821,
+            "voiceGuidance": 6,
+            "styleGuidance": 6
+          },
+          "B": {
+            "caption": "若い女性。弾力のある中音から高音、少しハスキーで甘い鼻声、個性的で明るいアニメキャラクターボイス。",
+            "referenceStyle": "深夜アニメのピンク髪の少女。だるそうに話し始め、驚きで音程が跳ね、楽しげに語尾を伸ばす。",
+            "referenceText": "えっ？ なにそれ、面白っ！",
+            "seed": 629,
+            "voiceGuidance": 6,
+            "styleGuidance": 6
+          }
+        },
+        "engine": "irodori",
+        "designSteps": 12
+      }
+    ],
+    "lines": [
+      {
+        "role": "A",
+        "text": "ふふっ、そこが違うんだよ？ よく見て。",
+        "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。"
+      },
+      {
+        "role": "B",
+        "text": "えっ？ なにそれ、めっちゃ面白いじゃん！",
+        "delivery": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。"
+      }
+    ],
+    "mode": "audio_only",
+    "maxSecondsPerTake": 12
+  }
 }
