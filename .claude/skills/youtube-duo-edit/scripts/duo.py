@@ -10,6 +10,8 @@ G = '#a2b3bc'
 def font(s):
     return ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', s)
 import argparse, os, json, csv, subprocess
+from urllib.request import Request, urlopen
+from urllib.parse import urlencode
 import fx
 from pathlib import Path
 ap = argparse.ArgumentParser()
@@ -56,11 +58,33 @@ parts = []
 times = []
 dur = []
 n = 7200
+voice_manifest = None
+if not takes:
+    endpoint = 'http://127.0.0.1:50021'
+    role_speakers = {'A':8,'B':13}
+    if cast:
+        role_speakers = cast.job.get('voice',{}).get('speakers',role_speakers)
+    if set(role_speakers)!= {'A','B'} or len(set(role_speakers.values()))!=2 or any(type(x)!=int for x in role_speakers.values()):
+        raise ValueError('two distinct fixed speaker IDs required')
+    with urlopen(endpoint+'/speakers',timeout=60) as resp:
+        speakers=json.load(resp)
+    identities={style['id']:{'speaker_uuid':person['speaker_uuid'],'name':person['name'],'style':style['name']} for person in speakers for style in person['styles']}
+    selected={role:dict(identities[style],style_id=style) for role,style in role_speakers.items()}
+    if len({x['speaker_uuid'] for x in selected.values()})!=2:raise ValueError('roles must be different speakers')
+    with urlopen(endpoint+'/version',timeout=60) as resp:version=json.load(resp)
+    voice_manifest=dict(engine='VOICEVOX',version=version,roles=selected,utterances=[])
+    def post(path,params,data=b''):
+        req=Request(endpoint+path+'?'+urlencode(params),data=data,headers={'Content-Type':'application/json'},method='POST')
+        with urlopen(req,timeout=180) as resp:return resp.read()
 for j, l in enumerate(lines):
     src = takes / f"{rows[j].get('take', j)}.wav" if takes else Path(f'{j}.wav')
     if not takes:
-        voice = ['42', '若い女性、明るくテンポよく話す'] if j in girl else ['17', '男性、淡々とした自然な会話']
-        subprocess.run(['irodori-cpu', 'say', 'irodori-tts-v5-mf', '--threads', '2', '--precision', 'f32', '--voice', 'none', '--seed', voice[0], '--speed', '1.1', '--instructions', voice[1], '--text', l, '-o', str(src)], check=True, timeout=120)
+        role=rows[j]['role']
+        sid=role_speakers[role]
+        query=json.loads(post('/audio_query',{'speaker':sid,'text':l}))
+        query.update(speedScale=1.06,prePhonemeLength=0.08,postPhonemeLength=0.12)
+        src.write_bytes(post('/synthesis',{'speaker':sid},json.dumps(query).encode()))
+        voice_manifest['utterances'].append(dict(line=j,role=role,style_id=sid,sha256=__import__('hashlib').sha256(src.read_bytes()).hexdigest()))
     a = np.frombuffer(subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', str(src), '-ar', str(sr), '-ac', '1', '-f', 'f32le', '-']), np.float32)
     if not np.isfinite(a).all() or np.count_nonzero(abs(a) > 0.014) < 100:
         raise ValueError(f'silent/corrupt take {j}')
@@ -71,6 +95,8 @@ for j, l in enumerate(lines):
     dur.append(len(a) / sr)
     parts.append(a)
     n += len(a) + int(sr * rows[j].get('gap', 0.105))
+if voice_manifest:
+    Path('voices.json').write_text(json.dumps(voice_manifest,ensure_ascii=False,indent=2))
 z = np.zeros(n + sr * 2)
 for start, a in zip(times, parts):
     k = round(start * sr)
