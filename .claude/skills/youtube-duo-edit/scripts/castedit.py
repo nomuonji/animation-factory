@@ -59,9 +59,16 @@ class CastEdit:
         audio=np.zeros(n+sr*2,dtype=np.float32)
         catalog={x['id']:x for x in json.loads((self.root/'catalog/asset-library.json').read_text())['music']}
         cache={}
+        extfile=self.work/'external-music.json'
+        external=json.loads(extfile.read_text()) if extfile.is_file() else {}
         for i,m in enumerate(self.job.get('music',[])):
-            x=catalog[m['id']];p=self.root/x['path']
-            if x['license']!='CC0-1.0' or hashlib.sha256(p.read_bytes()).hexdigest()!=x['sha256']:raise ValueError('music identity')
+            if m['id'] in external:
+                x=external[m['id']];p=self.work/x['path']
+                if x['license']!='Amacha terms' or not p.resolve().is_relative_to(self.work.resolve()):raise ValueError('unapproved external music')
+            else:
+                x=catalog[m['id']];p=self.root/x['path']
+                if x['license']!='CC0-1.0':raise ValueError('unapproved library music')
+            if hashlib.sha256(p.read_bytes()).hexdigest()!=x['sha256']:raise ValueError('music identity')
             a=self.audio(p,sr)
             if not len(a):raise ValueError('empty music')
             start=0 if i==0 else round(times[m['line']]*sr)
@@ -75,7 +82,7 @@ class CastEdit:
                     a0=max(0,round(times[j]*sr)-start);a1=min(l,a0+round(dur[j]*sr))
                     segment[a0:a1]*=.27
             audio[start:end]+=segment
-            self.music_records.append(dict(id=x['id'],name=x.get('title',x['id']),source=x['source'],terms='CC0-1.0',sha256=x['sha256'],track='sound',method='direct',start=start/sr,end=end/sr))
+            self.music_records.append(dict(id=x['id'],name=x.get('title',x['id']),source=x['source'],terms=x.get('terms','CC0-1.0'),sha256=x['sha256'],track='sound',method='direct',start=start/sr,end=end/sr,credit=x.get('credit',''),creator=x.get('creator',''),downloaded_seconds=x.get('downloaded_seconds'),gain_db=m.get('db',-24)))
         for c in self.job['cues']:
             j=c['line'];start=times[j]+dur[j]*c.get('fraction',0)+c.get('offset',0)
             end=min(start+c['length'],n/sr)
@@ -277,7 +284,7 @@ class CastEdit:
             im.paste(p,(x-p.width//2,y-p.height-lift),p)
         # Constant orientation cue, not a second headline competing with the evidence.
         d.rectangle((0,0,1280,61),fill=header)
-        fit(27,30,'GANBARU  /  '+str(chapter).zfill(2),23,260,'#ffdc85','lm')
+        fit(27,30,self.job.get('brandLabel','GANBARU')+'  /  '+str(chapter).zfill(2),23,260,'#ffdc85','lm')
         fit(1250,30,row['chapterTitle'],26,700,'#fff4e4','rm')
         d.rectangle((0,62,1280,68),fill='#b8a48b')
         d.rectangle((0,62,round(1280*(j+min(q,1))/len(self.rows)),68),fill=teal if role=='A' else red)
