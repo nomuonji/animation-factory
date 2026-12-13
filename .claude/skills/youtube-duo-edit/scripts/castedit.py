@@ -109,8 +109,12 @@ class CastEdit:
         cx,cy=round(w*x),round(sh*y)
         if mouth:
             box=(cx-rx,cy-ry,cx+rx,cy+ry)
-            patch=src.crop(box).resize((2*rx,2*ry+mouth*2),Image.Resampling.BILINEAR)
-            src.paste(patch,(cx-rx,cy-ry-mouth),patch)
+            # Stretch only the existing lip/teeth pixels. Skin remains the original artwork.
+            rx=max(rx,round(w*.075));ry=max(ry,round(sh*.022))
+            box=(cx-rx,cy-ry,cx+rx,cy+ry)
+            stretch=mouth*3
+            patch=src.crop(box).resize((2*rx,2*ry+stretch*2),Image.Resampling.BILINEAR)
+            src.paste(patch,(cx-rx,cy-ry-stretch),patch)
         if close:src=src.crop((0,0,w,round(sh*.44)))
         return src.resize((round(src.width*h/src.height),h),Image.Resampling.LANCZOS)
     @lru_cache(maxsize=7)
@@ -248,8 +252,15 @@ class CastEdit:
         def panel(box,color=paper,edge='#5c4b3e'):
             d.rounded_rectangle(box,18,fill=color,outline=edge,width=2)
         def portrait(who,x,y,h,large=False):
-            p=self.sprite(who,h,large,0)
-            im.paste(p,(x-p.width//2,y-p.height),p)
+            active=who==role and 0<q<1
+            energy=min(1,max(0,(voice_amp-.015)*9)) if active else 0
+            # Active speaker has a short anticipatory lift and phrase-level nod;
+            # the listening character stays still instead of dancing with the speech.
+            lift=round(energy*9+3*math.sin(u*9)) if active else 0
+            scale=round(h*(1+.026*energy)) if active else h
+            mouth=min(4,round(energy*4)) if active else 0
+            p=self.sprite(who,scale,large,mouth)
+            im.paste(p,(x-p.width//2,y-p.height-lift),p)
         # Constant orientation cue, not a second headline competing with the evidence.
         d.rectangle((0,0,1280,61),fill=header)
         fit(27,30,'GANBARU  /  '+str(chapter).zfill(2),23,260,'#ffdc85','lm')
@@ -330,15 +341,21 @@ class CastEdit:
                 fit(cx,yy,txt,40 if layout!='speaker' else 34,width-70,ink)
         note=v.get('note','')
         if note:fit(cx,467,note,22,width-45,muted)
-        # Effects occupy the editorial field, not the numbers, source line or subtitles.
+        # Foreground effects must actually cross the scene, not just narrow hidden margins.
+        # Composite after all hosts/cards; keep captions and citation band untouched.
         for start,end,k in self.events:
             if start<=t<end:
                 frames=self.pictures[k]
                 effect=frames[min(len(frames)-1,int((t-start)*15))] if len(frames)>1 else frames[0]
-                # Actual distributed asset, with central information masked out.
-                for box in ((0,69,1280,83),(0,83,20,493),(1260,83,1280,493),(0,493,1280,535)):
-                    patch=effect.crop(box)
-                    im.paste(patch,(box[0],box[1]),patch)
+                field=effect.crop((0,69,1280,452))
+                alpha=np.array(field.getchannel('A'),dtype=np.float32)
+                # Attenuate only the data center, with soft shoulders, rather than masking it out.
+                xx=np.arange(1280,dtype=np.float32)
+                central=np.clip(np.minimum((xx-left+40)/85,(right+40-xx)/85),0,1)
+                gain=(.82-.52*central)[None,:]
+                alpha=np.clip(alpha*gain,0,255).astype(np.uint8)
+                field.putalpha(Image.fromarray(alpha))
+                im.paste(field,(0,69),field)
         d=ImageDraw.Draw(im)
         # Compact on-screen role cue for fullscreen evidence shots.
         d.rectangle((0,493,1280,535),fill=header)

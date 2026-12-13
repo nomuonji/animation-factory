@@ -15,6 +15,19 @@ def ensure_bank(bank,spec):
     bank.mkdir(parents=True,exist_ok=True)
     config=dict(runtime=VERSION,design_model=DESIGN_MODEL,model=MODEL,roles=spec['roles'],bank_id=spec['bankId'],design_steps=spec.get('designSteps',40))
     meta=bank/'bank.json'
+    # An approved bank is immutable and portable across PRs, runners and cache expiry.
+    archive=Path(__file__).resolve().parents[4]/'editor'/'voice-banks'/spec['bankId']
+    if (archive/'bank.json').is_file():
+        doc=json.loads((archive/'bank.json').read_text())
+        if doc['config']!=config:raise ValueError('approved voice bank spec changed')
+        for role,r in doc['roles'].items():
+            source=archive/r['file']
+            if sha(source)!=r['sha256']:raise ValueError('approved voice bank corrupted')
+            target=bank/r['file']
+            if target.exists() and sha(target)!=r['sha256']:raise ValueError('local approved voice bank differs')
+            target.write_bytes(source.read_bytes())
+        meta.write_text(json.dumps(doc,ensure_ascii=False,indent=2))
+        return doc
     if meta.exists():
         doc=json.loads(meta.read_text())
         if doc['config']!=config:raise ValueError('voice bank spec changed')
