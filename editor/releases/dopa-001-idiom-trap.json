@@ -2,7 +2,7 @@
   "id": "dopa-001-idiom-trap",
   "series": "dopa-english",
   "version": "V3",
-  "stage": "owner-approved-for-publication",
+  "stage": "published",
   "ownerAuthorization": {
     "publicReleaseAuthorized": true,
     "platforms": [
@@ -28,11 +28,18 @@
     "youtube": {
       "expectedChannelId": "UCBy9F1fD4SQTyjTK8yfZGhA",
       "historicVideoId": "7u0H0AkkLD4",
-      "status": "not_verified_published"
+      "status": "public_verified",
+      "videoId": "L3ifF2VManE",
+      "url": "https://youtube.com/shorts/L3ifF2VManE",
+      "receipt": "https://github.com/nomuonji/error-english/issues/31#issuecomment-7673254024"
     },
     "instagram": {
-      "status": "not_verified_published",
-      "accountIdentity": "existing error-english Instagram professional account, verify historic media ownership before publishing"
+      "status": "public_verified",
+      "accountIdentity": "existing error-english Instagram professional account, verify historic media ownership before publishing",
+      "username": "dopa_english_jp",
+      "mediaId": "17914026471670405",
+      "url": "https://www.instagram.com/reel/Dg4_46khX_o/",
+      "receipt": "https://github.com/nomuonji/error-english/issues/31#issuecomment-7673266331"
     }
   },
   "metadata": {
@@ -56,5 +63,11 @@
     "audioVideoDurationEqual": true,
     "retention": "unknown"
   },
-  "futureDirection": "次回から学習外の雑談、生活の出来事、趣味、ささやかな失敗などを入れ、キャラの日常の延長から英語に接続。二人の関係・小さな過去エピソードを維持。内容の理解と学習報酬を犠牲にする尺稼ぎはしない。割合や世界設定は仮説として試作。"
+  "futureDirection": "次回から学習外の雑談、生活の出来事、趣味、ささやかな失敗などを入れ、キャラの日常の延長から英語に接続。二人の関係・小さな過去エピソードを維持。内容の理解と学習報酬を犠牲にする尺稼ぎはしない。割合や世界設定は仮説として試作。",
+  "publication": {
+    "runId": 49116031967,
+    "workflow": "https://github.com/nomuonji/error-english/actions/runs/49116031967",
+    "verifiedAt": "2026-12-13",
+    "duplicatePolicy": "Never republish this exact episode."
+  }
 }
