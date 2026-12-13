@@ -73,6 +73,15 @@ def render(job):
         src=work/'base/duo.mp4'
         for filename in ('dialogue.srt','YMM4.csv'):
             shutil.copyfile(work/'base'/filename,out/filename)
+        manifest=load(work/'base/voices.json')
+        expected=job.get('voice',{}).get('speakers',{'A':8,'B':13})
+        if len(manifest['utterances'])!=len(job['dialogue']):raise ValueError('missing voice manifest rows')
+        for i,(u,row) in enumerate(zip(manifest['utterances'],job['dialogue'],strict=True)):
+            if (u['line'],u['role'],u['style_id'])!=(i,row['role'],expected[row['role']]):raise ValueError('speaker drift at '+str(i))
+            if sha(work/'base'/f'{i}.wav')!=u['sha256']:raise ValueError('voice take mismatch')
+        save(out/'voices.json',manifest)
+        if job.get('voiceProbe'):
+            shutil.copyfile(work/'base/dialogue.wav',out/'voice-probe.wav')
         lines,times,dur=load(work/'base/timeline.json')
         save(out/'timeline.json',dict(lines=lines,start=times,duration=dur))
     meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',src]))
