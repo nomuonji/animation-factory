@@ -74,11 +74,15 @@ def render(job):
         for filename in ('dialogue.srt','YMM4.csv'):
             shutil.copyfile(work/'base'/filename,out/filename)
         manifest=load(work/'base/voices.json')
-        expected=job.get('voice',{}).get('speakers',{'A':8,'B':13})
+        if manifest.get('engine')!='Irodori-TTS':raise ValueError('unexpected TTS engine')
+        bank=manifest['bank']
+        if bank['config']['bank_id']!=job['voice']['bankId']:raise ValueError('wrong bank')
         if len(manifest['utterances'])!=len(job['dialogue']):raise ValueError('missing voice manifest rows')
         for i,(u,row) in enumerate(zip(manifest['utterances'],job['dialogue'],strict=True)):
-            if (u['line'],u['role'],u['style_id'])!=(i,row['role'],expected[row['role']]):raise ValueError('speaker drift at '+str(i))
+            role=row['role']
+            if (u['line'],u['role'],u['voice'],u['reference_sha256'])!=(i,role,role,bank['roles'][role]['sha256']):raise ValueError('speaker drift at '+str(i))
             if sha(work/'base'/f'{i}.wav')!=u['sha256']:raise ValueError('voice take mismatch')
+        shutil.copytree(Path('editor-voice-bank')/job['voice']['bankId'],out/'voice-bank')
         save(out/'voices.json',manifest)
         if job.get('voiceProbe'):
             shutil.copyfile(work/'base/dialogue.wav',out/'voice-probe.wav')
