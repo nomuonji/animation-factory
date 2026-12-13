@@ -81,6 +81,15 @@ class CastEdit:
                 if row.get('close') and start<=times[j]*sr<end:
                     a0=max(0,round(times[j]*sr)-start);a1=min(l,a0+round(dur[j]*sr))
                     segment[a0:a1]*=.27
+            # Keep the actual English examples intelligible; smoothly lower only the music.
+            for j,row in enumerate(self.rows):
+                if row.get('readout'):
+                    lo=max(0,round(times[j]*sr)-start);hi=min(l,round((times[j]+dur[j])*sr)-start)
+                    if hi<=lo:continue
+                    ramp=min(round(.09*sr),(hi-lo)//2)
+                    gain=np.full(hi-lo,.33,dtype=np.float32)
+                    if ramp:gain[:ramp]=np.linspace(1,.33,ramp);gain[-ramp:]=np.linspace(.33,1,ramp)
+                    segment[lo:hi]*=gain
             audio[start:end]+=segment
             self.music_records.append(dict(id=x['id'],name=x.get('title',x['id']),source=x['source'],terms=x.get('terms','CC0-1.0'),sha256=x['sha256'],track='sound',method='direct',start=start/sr,end=end/sr,credit=x.get('credit',''),creator=x.get('creator',''),downloaded_seconds=x.get('downloaded_seconds'),gain_db=m.get('db',-24)))
         for c in self.job['cues']:
@@ -134,6 +143,9 @@ class CastEdit:
         d.rectangle((0,477,1280,483),fill='#221d1c')
         return im
     def draw(self,j,t,u,q,voice_amp):
+        if self.job.get('shortLayout'):
+            from castshort import draw_short
+            return draw_short(self,j,t,u,q)
         if self.job.get('cognitiveLayout'):
             return self.draw_cognitive(j,t,u,q,voice_amp)
         row=self.rows[j];role=row['role'];chapter=row.get('chapter',1)

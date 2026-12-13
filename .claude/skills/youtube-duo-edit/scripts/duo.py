@@ -69,7 +69,15 @@ if not takes and cast:
     voice_manifest=dict(engine='Irodori-TTS',version='0.1.1',model=voice_worker.meta['config']['model'],bank=voice_worker.meta,utterances=[])
 for j, l in enumerate(lines):
     src = takes / f"{rows[j].get('take', j)}.wav" if takes else Path(f'{j}.wav')
-    if voice_worker:
+    if voice_worker and rows[j].get('readout'):
+        import shutil, hashlib
+        eng=cast.work/'english'
+        record=json.loads((eng/'manifest.json').read_text())['utterances'][str(j)]
+        if record['text']!=l or record['role']!=rows[j]['role'] or record['engine']!='Kokoro-82M':raise ValueError('English readout identity')
+        shutil.copyfile(eng/f'{j}.wav',src)
+        if hashlib.sha256(src.read_bytes()).hexdigest()!=record['sha256']:raise ValueError('English audio integrity')
+        voice_manifest['utterances'].append(record)
+    elif voice_worker:
         voice_manifest['utterances'].append(voice_worker.say(j,rows[j],src))
     elif not takes:
         # Compatibility only for existing non-cast editor jobs. New named cast jobs must use fixed references.
@@ -244,6 +252,7 @@ for frame in range(math.ceil(n / sr * 30)):
     x = 330 if V else 640
     if cast:
         im=cast.draw(j,t,u,q,float(np.std(dialogue[frame*800:frame*800+800])))
+        if im.size!=(W,H):raise ValueError('cast frame shape mismatch')
         d=ImageDraw.Draw(im)
     elif row.get('stage') and not focus:
         import office
@@ -268,15 +277,16 @@ for frame in range(math.ceil(n / sr * 30)):
         im.paste(fx.apply(scene,events,t,previous,cache),(0,0))
         previous = scene
         d = ImageDraw.Draw(im)
-    d.rectangle((0, 820 if V else 535, W, H), K)
+    if not (cast and V):d.rectangle((0, 820 if V else 535, W, H), K)
     if events:
         height = 820 if V else 535
         scene = im.crop((0,0,W,height))
         im.paste(fx.apply(scene,events,t,previous,cache),(0,0))
         previous = scene
         d = ImageDraw.Draw(im)
-    d.rectangle((0, 820 if V else 535, W, 827 if V else 542), Y if g else B)
-    words(('' if t < times[j] or (q >= 1 and not row.get('holdCaption')) else row.get('before', '') if early else row.get('caption', lines[j])), x, 931 if V else 622, 596 if V else 1190, 56 if V else 62, Y if g else B)
+    if not (cast and V):
+        d.rectangle((0, 820 if V else 535, W, 827 if V else 542), Y if g else B)
+        words(('' if t < times[j] or (q >= 1 and not row.get('holdCaption')) else row.get('before', '') if early else row.get('caption', lines[j])), x, 931 if V else 622, 596 if V else 1190, 56 if V else 62, Y if g else B)
     encoder.stdin.write(im.tobytes())
 encoder.stdin.close()
 if encoder.wait():

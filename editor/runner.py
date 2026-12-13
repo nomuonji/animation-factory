@@ -85,6 +85,7 @@ def fetch(job):
     with open(os.environ['GITHUB_ENV'],'a') as f:
         print('NARRATE='+('no' if 'video' in job else 'yes'),file=f)
         print('FIXED_CAST='+('yes' if job.get('cast') else 'no'),file=f)
+        print('ENGLISH_READOUT='+('yes' if job.get('englishReadout') else 'no'),file=f)
         if job.get('cast'):
             bank=job['voice']['bankId']
             print('BANK_ARCHIVED='+('yes' if (Path('editor/voice-banks')/bank/'bank.json').is_file() else 'no'),file=f)
@@ -98,7 +99,7 @@ def render(job):
         save(work/'dialogue.json',job['dialogue'])
         extra=[]
         if job.get('cast'):
-            if job.get('vertical'):raise ValueError('custom cast currently landscape only')
+            if job.get('vertical') and not job.get('shortLayout'):raise ValueError('vertical custom cast requires shortLayout')
             save(work/'cast-job.json',job)
             extra=['--cast-job',str((work/'cast-job.json').resolve())]
         run(sys.executable,home/'scripts/duo.py',work/'dialogue.json',work/'base',*(['--vertical'] if job.get('vertical') else []),*extra)
@@ -113,10 +114,14 @@ def render(job):
             if len(manifest['utterances'])!=len(job['dialogue']):raise ValueError('missing voice manifest rows')
             for i,(u,row) in enumerate(zip(manifest['utterances'],job['dialogue'],strict=True)):
                 role=row['role']
-                if (u['line'],u['role'],u['voice'],u['reference_sha256'])!=(i,role,role,bank['roles'][role]['sha256']):raise ValueError('speaker drift at '+str(i))
+                if row.get('readout'):
+                    e=load(work/'english/manifest.json')['utterances'][str(i)]
+                    if u!=e or e['text']!=row['text'] or e['engine']!='Kokoro-82M':raise ValueError('English take mismatch')
+                elif (u['line'],u['role'],u['voice'],u['reference_sha256'])!=(i,role,role,bank['roles'][role]['sha256']):raise ValueError('speaker drift at '+str(i))
                 if sha(work/'base'/f'{i}.wav')!=u['sha256']:raise ValueError('voice take mismatch')
             shutil.copytree(Path('editor-voice-bank')/job['voice']['bankId'],out/'voice-bank')
             save(out/'voices.json',manifest)
+            if job.get('englishReadout'):shutil.copyfile(work/'english/manifest.json',out/'english-voices.json')
             if job.get('voiceProbe'):
                 shutil.copyfile(work/'base/dialogue.wav',out/'voice-probe.wav')
         lines,times,dur=load(work/'base/timeline.json')

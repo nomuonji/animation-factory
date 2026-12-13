@@ -27,7 +27,7 @@ jobs:
       - name: Install media tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk python3-pil python3-numpy
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk python3-pil python3-numpy python3-venv espeak-ng
           /usr/bin/python3 editor/runner.py fetch "$JOB"
       - name: Install verified Irodori speech runtime
         if: env.NARRATE == 'yes'
@@ -52,6 +52,13 @@ jobs:
         run: irodori-cpu pull irodori-tts-v5
       - if: env.NARRATE == 'yes'
         run: irodori-cpu pull irodori-tts-v5-mf
+      - name: English example readout
+        if: env.ENGLISH_READOUT == 'yes'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/english"
+          "$RUNNER_TEMP/english/bin/pip" install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$RUNNER_TEMP/english/bin/pip" install kokoro==0.9.4 'misaki[en]' numpy
+          "$RUNNER_TEMP/english/bin/python" editor/english_takes.py "editor/$JOB"
       - run: /usr/bin/python3 editor/runner.py render "$JOB"
       - uses: actions/upload-artifact@v4
         if: always()
