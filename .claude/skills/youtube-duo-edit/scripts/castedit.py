@@ -55,6 +55,10 @@ class CastEdit:
     def audio(p,sr):
         return np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(p),'-ar',str(sr),'-ac','1','-f','f32le','-']),np.float32)
     def prepare(self,times,dur,n,sr):
+        self.essay_art={}
+        if job.get('essayNav'):
+            from essay_svg import load_art
+            self.essay_art=load_art(job,root)
         self.events=[]; self.music_records=[]; self.cue_records=[]
         audio=np.zeros(n+sr*2,dtype=np.float32)
         catalog={x['id']:x for x in json.loads((self.root/'catalog/asset-library.json').read_text())['music']}
@@ -251,6 +255,10 @@ class CastEdit:
                 im.paste(effect,(0,0),effect)
         return im
 
+    @lru_cache(maxsize=96)
+    def essay_picture(self,key,w,h):
+        return self.essay_art[key].resize((w,h),Image.Resampling.LANCZOS)
+
     def draw_cognitive(self,j,t,u,q,voice_amp):
         """16:9 editorial composition with a single visual task per beat.
         The study source and caption bands are never covered by effects.
@@ -296,8 +304,19 @@ class CastEdit:
             im.paste(p,(x-p.width//2,y-p.height-lift),p)
         # Constant orientation cue, not a second headline competing with the evidence.
         d.rectangle((0,0,1280,61),fill=header)
-        fit(27,30,self.job.get('brandLabel','GANBARU')+'  /  '+str(chapter).zfill(2),23,260,'#ffdc85','lm')
-        fit(1250,30,row['chapterTitle'],26,700,'#fff4e4','rm')
+        if self.job.get('essayNav'):
+            steps=self.job['essayNav']['steps']
+            w=1280/len(steps)
+            for k,step in enumerate(steps):
+                x=round(k*w);right_edge=round((k+1)*w)
+                active=k+1==chapter
+                done=k+1<chapter
+                d.rounded_rectangle((x+3,5,right_edge-3,56),8,fill='#ead19a' if active else '#53645d' if done else '#433c39')
+                fit((x+right_edge)//2,19,('✓ ' if done else '')+str(k+1).zfill(2),17,w-15,'#302a26' if active else '#f6e7ca',minimum=15)
+                fit((x+right_edge)//2,41,step,20,w-15,'#302a26' if active else '#f6e7ca',minimum=15)
+        else:
+            fit(27,30,self.job.get('brandLabel','GANBARU')+'  /  '+str(chapter).zfill(2),23,260,'#ffdc85','lm')
+            fit(1250,30,row['chapterTitle'],26,700,'#fff4e4','rm')
         d.rectangle((0,62,1280,68),fill='#b8a48b')
         d.rectangle((0,62,round(1280*(j+min(q,1))/len(self.rows)),68),fill=teal if role=='A' else red)
         # Change shot scale only on a meaningful shift: question, evidence, result, interpretation.
@@ -323,7 +342,31 @@ class CastEdit:
         count=row.get('revealCount',99)
         if q<row.get('revealAt',0):
             count=row.get('priorCount',count)
-        if mode=='quote':
+        if row.get('illustration') and self.essay_art:
+            from essay_svg import LABELS
+            key=row['illustration']
+            # A dedicated illustration shot rather than shrinking a diagram behind text.
+            pic=self.essay_art[key]
+            maxw=round(width*.65)-30
+            maxh=276
+            factor=min(maxw/pic.width,maxh/pic.height)
+            pw,ph=round(pic.width*factor),round(pic.height*factor)
+            art=self.essay_picture(key,pw,ph)
+            x=left+18+(maxw-pw)//2
+            y=151+(276-ph)//2
+            im.paste(art,(x,y),art)
+            text_left=left+maxw+37
+            text_width=right-text_left-20
+            tx=(text_left+right-20)//2
+            labels=LABELS[key].split('｜')
+            notes=row.get('illustrationText',[])
+            d.line((text_left-12,174,text_left-12,421),fill='#cdbb99',width=2)
+            for i,label in enumerate(labels):
+                fit(tx,199+i*38,label,30 if i==0 else 23,text_width,accent if i==0 else muted,minimum=16)
+            for i,line in enumerate(notes):
+                fit(tx,300+i*36,line,27,text_width,ink,minimum=16)
+            fit(cx,444,'自作SVG・模式イラスト',18,width-35,muted,minimum=16)
+        elif mode=='quote':
             # Full original passage first, with later focus added only when narrated.
             lines=v['lines']
             for k,txt in enumerate(lines):
@@ -404,5 +447,9 @@ class CastEdit:
         d.rectangle((0,493,1280,535),fill=header)
         d.ellipse((24,507,38,521),fill=teal if role=='A' else red)
         fit(49,514,self.job['cast'].get('labels',{}).get(role,'女性ホスト' if role=='A' else '男性ホスト'),21,260,'#fff3da','lm')
-        fit(1254,514,row.get('beatLabel',''),21,630,'#fff3da','rm')
+        if self.job.get('essayNav'):
+            takeaway=row.get('takeaway','')
+            fit(1250,514,('ここまで：'+takeaway) if takeaway else '今の問い：'+row['chapterTitle'],21,915,'#fff3da','rm')
+        else:
+            fit(1254,514,row.get('beatLabel',''),21,630,'#fff3da','rm')
         return im
