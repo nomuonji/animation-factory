@@ -257,5 +257,69 @@
     "reason": "キャラ適合の声・滑らかな動きのみ再評価。リップシンク不要。"
   },
   "brandLabel": "DOPA ENGLISH",
-  "motionMode": "smooth-bob"
+  "motionMode": "smooth-bob",
+  "voiceAudition": {
+    "cases": [
+      {
+        "bankId": "dopa-bc-anime-audition-v3-01",
+        "roles": {
+          "A": {
+            "caption": "若い女性のアニメ声。非常に明るい高音、細く透明で軽い響き、鼻腔の明るい共鳴、シャープな子音、可憐な少女声。",
+            "referenceStyle": "アニメの台詞。クールな少女が得意げに、いたずらっぽい笑みを浮かべて言い切る。語尾に小さな弾み。朗読しない。",
+            "referenceText": "ふふっ、そこが違うんだよ？",
+            "seed": 42,
+            "voiceGuidance": 5,
+            "styleGuidance": 6
+          },
+          "B": {
+            "caption": "若い女性のアニメ声。中高音の甘く丸い響き、少し鼻にかかった柔らかい声、軽い息っぽさ、可愛い独特の声色。",
+            "referenceStyle": "アニメの掛け合い。けだるい少女が意外な事実に目を丸くして、急に声が弾む。語尾は甘く抜く。",
+            "referenceText": "えっ？ なにそれ、面白っ！",
+            "seed": 17,
+            "voiceGuidance": 5,
+            "styleGuidance": 6
+          }
+        },
+        "engine": "irodori",
+        "designSteps": 12
+      },
+      {
+        "bankId": "dopa-bc-anime-audition-v3-02",
+        "roles": {
+          "A": {
+            "caption": "若い女性。高音域の鈴のような声、繊細で明瞭な発音、声量は軽く、艶のあるアニメ少女の響き。",
+            "referenceStyle": "深夜アニメの知的なツインテール少女。冷静に見えて得意げ、早口で小気味よく、一瞬くすっと笑う。",
+            "referenceText": "ふふっ、そこが違うんだよ？",
+            "seed": 821,
+            "voiceGuidance": 6,
+            "styleGuidance": 6
+          },
+          "B": {
+            "caption": "若い女性。弾力のある中音から高音、少しハスキーで甘い鼻声、個性的で明るいアニメキャラクターボイス。",
+            "referenceStyle": "深夜アニメのピンク髪の少女。だるそうに話し始め、驚きで音程が跳ね、楽しげに語尾を伸ばす。",
+            "referenceText": "えっ？ なにそれ、面白っ！",
+            "seed": 629,
+            "voiceGuidance": 6,
+            "styleGuidance": 6
+          }
+        },
+        "engine": "irodori",
+        "designSteps": 12
+      }
+    ],
+    "lines": [
+      {
+        "role": "A",
+        "text": "ふふっ、そこが違うんだよ？ よく見て。",
+        "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。"
+      },
+      {
+        "role": "B",
+        "text": "えっ？ なにそれ、めっちゃ面白いじゃん！",
+        "delivery": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。"
+      }
+    ],
+    "mode": "audio_only",
+    "maxSecondsPerTake": 12
+  }
 }
