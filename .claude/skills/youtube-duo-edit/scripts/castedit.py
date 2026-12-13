@@ -236,38 +236,42 @@ class CastEdit:
         row=self.rows[j];role=row['role'];chapter=row['chapter']
         v=self.job['visuals'][row['visual']]
         mode=v.get('kind','text');layout=row.get('layout','board')
-        bg='#151925';ink='#f8f3e4';muted='#b7c1cb';accent='#e9bf59'
-        red='#f27768';teal='#65d9ca'
+        bg,_,_=self.palette[(chapter-1)%len(self.palette)]
+        ink='#241d23';muted='#51453c';accent='#9b302b'
+        red='#a43830';teal='#15635e';header='#352e2d';paper='#fff3d8'
         im=Image.new('RGB',(1280,720),bg);d=ImageDraw.Draw(im)
         def fit(x,y,txt,size,width,col=ink,anchor='mm',minimum=20):
             txt=str(txt)
             while size>minimum and self.font(size).getlength(txt)>width:size-=1
             if self.font(size).getlength(txt)>width:raise ValueError('text overflow '+txt)
             self.text(d,(x,y),txt,size,col,anchor)
-        def panel(box,color='#252c39',edge='#3e4b5a'):
+        def panel(box,color=paper,edge='#5c4b3e'):
             d.rounded_rectangle(box,18,fill=color,outline=edge,width=2)
         def portrait(who,x,y,h,large=False):
             p=self.sprite(who,h,large,0)
             im.paste(p,(x-p.width//2,y-p.height),p)
         # Constant orientation cue, not a second headline competing with the evidence.
-        d.rectangle((0,0,1280,61),fill='#10131c')
-        fit(27,30,'GANBARU  /  '+str(chapter).zfill(2),23,260,accent,'lm')
-        fit(1250,30,row['chapterTitle'],26,700,ink,'rm')
-        d.rectangle((0,62,1280,68),fill='#303b49')
+        d.rectangle((0,0,1280,61),fill=header)
+        fit(27,30,'GANBARU  /  '+str(chapter).zfill(2),23,260,'#ffdc85','lm')
+        fit(1250,30,row['chapterTitle'],26,700,'#fff4e4','rm')
+        d.rectangle((0,62,1280,68),fill='#b8a48b')
         d.rectangle((0,62,round(1280*(j+min(q,1))/len(self.rows)),68),fill=teal if role=='A' else red)
         # Change shot scale only on a meaningful shift: question, evidence, result, interpretation.
         if layout=='speaker':
-            panel((26,83,420,492),'#303741')
+            panel((26,83,420,492),'#e3d1b1')
             portrait(role,223,494,400,True)
             left,right=452,1250
             panel((left,83,right,492))
         elif layout=='duo':
-            panel((20,85,248,493),'#303741');panel((1032,85,1260,493),'#303741')
+            panel((20,85,248,493),'#e3d1b1');panel((1032,85,1260,493),'#e3d1b1')
             portrait('B',134,493,375)
             portrait('A',1146,493,375)
             left,right=269,1011;panel((left,83,right,492))
         else:
-            left,right=30,1250
+            # Keep both cast members visible on evidence shots, without reducing the chart to a tiny card.
+            panel((16,85,202,492),'#e3d1b1');panel((1078,85,1264,492),'#e3d1b1')
+            portrait('B',109,488,345);portrait('A',1171,488,345)
+            left,right=220,1060
             panel((left,83,right,492))
         cx=(left+right)//2;width=right-left
         fit(cx,124,row.get('visualTitle',v['title']),40,width-45)
@@ -286,14 +290,14 @@ class CastEdit:
                     l,r=left+22,right-22;top=166+k*134;bottom=top+117
                 revealed=k<count
                 chosen=row.get('focusItem')==k
-                fill=('#55343b' if k==0 else '#164c4b') if revealed else '#202632'
-                d.rounded_rectangle((l,top,r,bottom),16,fill=fill,outline=accent if chosen else '#465467',width=4 if chosen else 2)
-                fit((l+r)//2,top+36,item[0],31,r-l-25,ink if revealed else muted)
+                fill=('#a43830' if k==0 else '#15635e') if revealed else '#e6dac3'
+                d.rounded_rectangle((l,top,r,bottom),16,fill=fill,outline='#c17c16' if chosen else '#846c52',width=4 if chosen else 2)
+                fit((l+r)//2,top+36,item[0],31,r-l-25,'#fff8e6' if revealed else muted)
                 value=item[1] if revealed else '？'
                 parts=value.split('／') if side_by_side else [value]
                 for ix,part in enumerate(parts):
                     yy=top+(111+ix*75 if side_by_side else 83)
-                    fit((l+r)//2,yy,part,48 if side_by_side else 34,r-l-28,red if k==0 and chosen else accent if chosen else ink)
+                    fit((l+r)//2,yy,part,48 if side_by_side else 34,r-l-28,'#ffe082' if chosen and revealed else '#fff8e6' if revealed else ink)
         elif mode=='number':
             # No numerical answer before it is spoken.
             val=v['number'] if count>=1 else '？'
@@ -308,7 +312,7 @@ class CastEdit:
                 fit(l,yy,label,31,width*.62,ink,'lm')
                 if k<count:
                     fit(r,yy,num,35,width*.25,accent,'rm')
-                d.rounded_rectangle((l,yy+24,r,yy+50),9,fill='#46515b')
+                d.rounded_rectangle((l,yy+24,r,yy+50),9,fill='#dbc8a8')
                 if k<count:
                     # Animate the actual bar once when a value is first introduced.
                     introduced=(j==0 or self.rows[j-1].get('visual')!=row['visual'] or self.rows[j-1].get('revealCount',99)<=k)
@@ -322,7 +326,7 @@ class CastEdit:
                 if k>=count:
                     continue
                 if k==row.get('focusItem',min(count-1,len(lines)-1)):
-                    d.rounded_rectangle((left+26,yy-31,right-26,yy+31),12,fill='#36404e')
+                    d.rounded_rectangle((left+26,yy-31,right-26,yy+31),12,fill='#ead3a8')
                 fit(cx,yy,txt,40 if layout!='speaker' else 34,width-70,ink)
         note=v.get('note','')
         if note:fit(cx,467,note,22,width-45,muted)
@@ -337,8 +341,8 @@ class CastEdit:
                     im.paste(patch,(box[0],box[1]),patch)
         d=ImageDraw.Draw(im)
         # Compact on-screen role cue for fullscreen evidence shots.
-        d.rectangle((0,493,1280,535),fill='#10131c')
+        d.rectangle((0,493,1280,535),fill=header)
         d.ellipse((24,507,38,521),fill=teal if role=='A' else red)
-        fit(49,514,'女性ホスト' if role=='A' else '男性ホスト',21,260,muted,'lm')
-        fit(1254,514,row.get('beatLabel',''),21,630,muted,'rm')
+        fit(49,514,'女性ホスト' if role=='A' else '男性ホスト',21,260,'#fff3da','lm')
+        fit(1254,514,row.get('beatLabel',''),21,630,'#fff3da','rm')
         return im
