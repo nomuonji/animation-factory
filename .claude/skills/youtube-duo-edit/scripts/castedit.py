@@ -51,14 +51,20 @@ class CastEdit:
                     imgs.append(Image.fromarray(np.dstack([rgb,alpha]),'RGBA').resize((1280,720),Image.Resampling.BILINEAR))
                 if not imgs: raise ValueError('empty visual '+k)
                 self.pictures[k]=imgs
+        self.essay_art={}
+        self.events=[]; self.music_records=[]; self.cue_records=[]
+        if job.get('essayNav'):
+            from essay_svg import load_art
+            self.essay_art=load_art(job,root)
+            for i,row in enumerate(self.rows):
+                for q in (0.0,0.8):
+                    frame=self.draw(i,0,0,q,0.03)
+                    if frame.size!=(1280,720):raise ValueError('essay frame size')
+            print('Essay visual preflight passed:',len(self.rows),'rows,',len(self.essay_art),'SVG assets',flush=True)
     @staticmethod
     def audio(p,sr):
         return np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(p),'-ar',str(sr),'-ac','1','-f','f32le','-']),np.float32)
     def prepare(self,times,dur,n,sr):
-        self.essay_art={}
-        if job.get('essayNav'):
-            from essay_svg import load_art
-            self.essay_art=load_art(job,root)
         self.events=[]; self.music_records=[]; self.cue_records=[]
         audio=np.zeros(n+sr*2,dtype=np.float32)
         catalog={x['id']:x for x in json.loads((self.root/'catalog/asset-library.json').read_text())['music']}
@@ -449,7 +455,9 @@ class CastEdit:
         fit(49,514,self.job['cast'].get('labels',{}).get(role,'女性ホスト' if role=='A' else '男性ホスト'),21,260,'#fff3da','lm')
         if self.job.get('essayNav'):
             takeaway=row.get('takeaway','')
-            fit(1250,514,('ここまで：'+takeaway) if takeaway else '今の問い：'+row['chapterTitle'],21,915,'#fff3da','rm')
+            fit(240,514,'問い：'+row.get('questionShort',row['chapterTitle']),20,515,'#fff3da','lm',minimum=16)
+            if takeaway:
+                fit(1250,514,'ここまで：'+takeaway,20,470,'#ffdc85','rm',minimum=16)
         else:
             fit(1254,514,row.get('beatLabel',''),21,630,'#fff3da','rm')
         return im
