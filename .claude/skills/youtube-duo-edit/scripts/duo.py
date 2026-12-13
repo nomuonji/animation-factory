@@ -84,6 +84,8 @@ for j, l in enumerate(lines):
 if voice_manifest:
     voice_worker.close()
     Path('voices.json').write_text(json.dumps(voice_manifest,ensure_ascii=False,indent=2))
+if cast and cast.job.get('prototype') and n/sr>cast.job['prototype']['maxSeconds']:
+    raise ValueError(f'prototype duration {n/sr:.2f}s exceeds cap; shorten the excerpt before encoding')
 z = np.zeros(n + sr * 2)
 for start, a in zip(times, parts):
     k = round(start * sr)
