@@ -22,7 +22,7 @@ class CastEdit:
             im=Image.open(io.BytesIO(data)).convert('RGBA')
             # Remove only the isolated chroma artifact outside the male shoulder.
             ar=np.array(im); h,w=ar.shape[:2]
-            if role=='B':
+            if role=='B' and expected=='ddd332cd80cc2fb688771bcb86bfdedab4175eb6':
                 yy,xx=np.indices((h,w))
                 bad=(xx>w*.59)&(yy>h*.25)&(yy<h*.33)&(ar[:,:,0]>220)&(ar[:,:,1]<45)&(ar[:,:,2]<45)
                 ar[bad,3]=0
@@ -144,38 +144,75 @@ class CastEdit:
         left,right=center-width//2,center+width//2
         d.rounded_rectangle((left,108,right,446),18,fill='#27272b',outline='#151518',width=5)
         d.rounded_rectangle((left+11,119,right-11,435),10,fill='#fff2d4')
-        # Each chapter has a physical object, not an identical title card.
-        cx=center; y=223
-        if chapter in (1,6):
-            d.rounded_rectangle((cx-89,y-55,cx+89,y+64),8,fill='#f4e4c4',outline=b,width=4)
-            d.rectangle((cx-89,y-55,cx+89,y-22),fill='#a4423e')
-            for k in range(4):
-                for l in range(2):
-                    d.rectangle((cx-64+k*43,y-6+l*31,cx-43+k*43,y+14+l*31),fill=b if (k+l+j)%5==0 else '#c4b39b')
-        elif chapter in (2,7):
-            d.rounded_rectangle((cx-85,y-61,cx+85,y+61),6,fill='#e4c99a',outline=b,width=4)
-            for k in range(4):
-                d.line((cx-63,y-34+k*24,cx+63,y-34+k*24),fill=b,width=3)
-            d.line((cx-65,y+45,cx+35,y-48),fill='#a4423e',width=9)
-        elif chapter==3:
-            d.rectangle((cx-91,y-45,cx+91,y+53),fill='#dac7a4',outline=b,width=4)
-            d.rectangle((cx-105,y-66,cx+105,y-37),fill='#a4423e')
-            self.text(d,(cx,y+4),'準備中',30,b)
-        elif chapter==4:
-            d.rounded_rectangle((cx-47,y-72,cx+47,y+77),13,fill='#292731',outline=b,width=4)
-            d.rectangle((cx-37,y-55,cx+37,y+55),fill='#8f9ca2')
-            for k in range(4):
-                d.rectangle((cx-30,y-47+k*24,cx+30,y-29+k*24),fill=['#b76e4c','#ece5c7','#3f6268','#8c5263'][(k+j)%4])
+        visual=self.job.get('visuals',{}).get(row.get('visual'))
+        if visual:
+            # Data-backed research cards: figures are exact or explicitly marked illustrations.
+            v=visual
+            mode=v.get('kind','text')
+            ink='#26232c';red='#ad382e';green='#186c68';muted='#655a51'
+            self.text(d,(center,153),v['title'],min(33,int((width-30)/max(1,len(v['title'])))),ink)
+            if mode=='bars':
+                vals=v['values']; labels=v['labels']; displays=v.get('display',[str(x) for x in vals])
+                scale=v.get('scale',max(vals)); span=width-55
+                for i,(label,value,num) in enumerate(zip(labels,vals,displays,strict=True)):
+                    yy=193+i*(60 if len(vals)>2 else 91)
+                    self.text(d,(left+25,yy),label,23,ink,'lm')
+                    self.text(d,(right-25,yy),num,25,ink,'rm')
+                    d.rounded_rectangle((left+25,yy+18,right-25,yy+36),6,fill='#ddcbb0')
+                    progress=min(1,max(.06,u/.38)) if j==0 or self.rows[j-1].get('visual')!=row.get('visual') else 1
+                    ww=max(1,round(span*value/scale*progress))
+                    d.rounded_rectangle((left+25,yy+18,left+25+ww,yy+36),6,fill=red if i%2==0 else green)
+            elif mode=='compare':
+                for i,item in enumerate(v['items']):
+                    yy=225+i*91
+                    d.rounded_rectangle((left+22,yy-40,right-22,yy+39),8,fill=red if i==0 else green)
+                    self.text(d,(center,yy-16),item[0],24,'#fff4da')
+                    self.text(d,(center,yy+12),item[1],min(34,int((width-60)/max(1,len(item[1])))),'#fff4da')
+            elif mode=='number':
+                val=v['number'];self.text(d,(center,250),val,min(100,int((width-30)/max(1,len(val))*.95)),red)
+                for i,txt in enumerate(v.get('lines',[])):
+                    self.text(d,(center,321+i*34),txt,min(27,int((width-30)/max(1,len(txt)))),ink)
+            else:
+                for i,txt in enumerate(v['lines']):
+                    yy=211+i*56
+                    if i==0:d.rounded_rectangle((left+22,yy-23,right-22,yy+23),8,fill='#e9d3b1')
+                    self.text(d,(center,yy),txt,min(32,int((width-52)/max(1,len(txt)))),ink if i==0 else muted)
+            note=v.get('note','')
+            if note:self.text(d,(center,415),note,min(18,int((width-30)/max(1,len(note)))),muted)
         else:
-            d.ellipse((cx-67,y-67,cx+67,y+67),fill='#e7d0a5',outline=b,width=6)
-            for k in range(12):
-                ang=k*math.tau/12
-                d.line((cx+51*math.sin(ang),y-51*math.cos(ang),cx+60*math.sin(ang),y-60*math.cos(ang)),fill=b,width=4)
-            ang=(j*.46+min(u,5)*.1)
-            d.line((cx,y,cx+47*math.sin(ang),y-47*math.cos(ang)),fill='#a4423e',width=7)
-        lines=row['card'].splitlines()
-        for k,s in enumerate(lines):
-            self.text(d,(cx,343+k*36),s,min(30,int((width-28)/max(1,len(s)))),b)
+            # Each chapter has a physical object, not an identical title card.
+            cx=center; y=223
+            if chapter in (1,6):
+                d.rounded_rectangle((cx-89,y-55,cx+89,y+64),8,fill='#f4e4c4',outline=b,width=4)
+                d.rectangle((cx-89,y-55,cx+89,y-22),fill='#a4423e')
+                for k in range(4):
+                    for l in range(2):
+                        d.rectangle((cx-64+k*43,y-6+l*31,cx-43+k*43,y+14+l*31),fill=b if (k+l+j)%5==0 else '#c4b39b')
+            elif chapter in (2,7):
+                d.rounded_rectangle((cx-85,y-61,cx+85,y+61),6,fill='#e4c99a',outline=b,width=4)
+                for k in range(4):
+                    d.line((cx-63,y-34+k*24,cx+63,y-34+k*24),fill=b,width=3)
+                d.line((cx-65,y+45,cx+35,y-48),fill='#a4423e',width=9)
+            elif chapter==3:
+                d.rectangle((cx-91,y-45,cx+91,y+53),fill='#dac7a4',outline=b,width=4)
+                d.rectangle((cx-105,y-66,cx+105,y-37),fill='#a4423e')
+                self.text(d,(cx,y+4),'準備中',30,b)
+            elif chapter==4:
+                d.rounded_rectangle((cx-47,y-72,cx+47,y+77),13,fill='#292731',outline=b,width=4)
+                d.rectangle((cx-37,y-55,cx+37,y+55),fill='#8f9ca2')
+                for k in range(4):
+                    d.rectangle((cx-30,y-47+k*24,cx+30,y-29+k*24),fill=['#b76e4c','#ece5c7','#3f6268','#8c5263'][(k+j)%4])
+            else:
+                d.ellipse((cx-67,y-67,cx+67,y+67),fill='#e7d0a5',outline=b,width=6)
+                for k in range(12):
+                    ang=k*math.tau/12
+                    d.line((cx+51*math.sin(ang),y-51*math.cos(ang),cx+60*math.sin(ang),y-60*math.cos(ang)),fill=b,width=4)
+                ang=(j*.46+min(u,5)*.1)
+                d.line((cx,y,cx+47*math.sin(ang),y-47*math.cos(ang)),fill='#a4423e',width=7)
+            lines=row['card'].splitlines()
+            for k,s in enumerate(lines):
+                self.text(d,(cx,343+k*36),s,min(30,int((width-28)/max(1,len(s)))),b)
+
         if row.get('headline'):
             d.rounded_rectangle((left-10,79,right+10,134),9,fill='#a4423e')
             self.text(d,(center,106),row['headline'].replace('\n',' '),min(34,int((width-10)/max(1,len(row['headline'])))),'#fff4d9',stroke=1)
