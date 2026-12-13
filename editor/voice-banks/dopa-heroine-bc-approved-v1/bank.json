@@ -1,0 +1,64 @@
+{
+  "config": {
+    "runtime": "0.1.1",
+    "design_model": "irodori-tts-v5",
+    "model": "irodori-tts-v5-mf",
+    "roles": {
+      "A": {
+        "caption": "若い女性。高音域の鈴のような声、繊細で明瞭な発音、声量は軽く、艶のあるアニメ少女の響き。",
+        "referenceStyle": "深夜アニメの知的なツインテール少女。冷静に見えて得意げ、早口で小気味よく、一瞬くすっと笑う。",
+        "referenceText": "ふふっ、そこが違うんだよ？",
+        "seed": 821,
+        "voiceGuidance": 6,
+        "styleGuidance": 6
+      },
+      "B": {
+        "caption": "若い女性のアニメ声。中高音の甘く丸い響き、少し鼻にかかった柔らかい声、軽い息っぽさ、可愛い独特の声色。",
+        "referenceStyle": "アニメの掛け合い。けだるい少女が意外な事実に目を丸くして、急に声が弾む。語尾は甘く抜く。",
+        "referenceText": "えっ？ なにそれ、面白っ！",
+        "seed": 17,
+        "voiceGuidance": 5,
+        "styleGuidance": 6
+      }
+    },
+    "bank_id": "dopa-heroine-bc-approved-v1",
+    "design_steps": 12
+  },
+  "roles": {
+    "A": {
+      "file": "A.voice.gguf",
+      "sha256": "4988ab2b1e83740c1f56467083a6e82d0230998d1122c3047b18bc7d0a1e3344",
+      "reference": "A.wav",
+      "reference_sha256": "e166aeed2959033cf573ccdf86020e921c5c59a97396ec457c98a24f3307c66b",
+      "origin": "synthetic Irodori voice design; no person imitated"
+    },
+    "B": {
+      "file": "B.voice.gguf",
+      "sha256": "dc584454f5f1481fa4a7adb5254b95e190777c4d1373a457657826d749fb3da1",
+      "reference": "B.wav",
+      "reference_sha256": "c5a47bada8eb380502f320e5ee8446b8a34bb3f0c86e9968663900c0ea15cf28",
+      "origin": "synthetic Irodori voice design; no person imitated"
+    }
+  },
+  "approval": {
+    "source": "owner explicit selection",
+    "message": "第1組の後半と、第2組の前半を採用",
+    "run": 49093491384,
+    "artifact": 16667947534,
+    "selected": {
+      "A": {
+        "character": "lead-duo-heroine-b",
+        "pair": 2,
+        "position": "first",
+        "blob": "8b0ae01b027543179feb32e643de2b641ee0fb12"
+      },
+      "B": {
+        "character": "lead-duo-heroine-c",
+        "pair": 1,
+        "position": "second",
+        "blob": "8d609cc71dd152234c663ff92beec09039311db0"
+      }
+    },
+    "scope": "Voice identity approved, not a new rendered performance or publication"
+  }
+}

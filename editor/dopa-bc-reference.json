@@ -1,0 +1,363 @@
+{
+  "vertical": false,
+  "cast": {
+    "A": "editor/cast/dopa-heroine-b.webp.b64",
+    "B": "editor/cast/dopa-heroine-c.webp.b64",
+    "source": {
+      "A": "142eaa9dafa1a3fba2816034a43ef339dba9b66d",
+      "B": "22d7caad0d7c7981113dce126fb08a42bd63d3bb"
+    },
+    "labels": {
+      "A": "ヒロインB",
+      "B": "ヒロインC"
+    },
+    "mouthCenters": {
+      "A": [
+        0.484,
+        0.258
+      ],
+      "B": [
+        0.714,
+        0.252
+      ]
+    }
+  },
+  "title": "ドパ英語 B/C 固定話者・再利用見本",
+  "promise": "原典の食事の比喩を見抜き、読書の三つの深さを理解する。",
+  "channel": "The Annotated World（旧ドパ英語）",
+  "dialogue": [
+    {
+      "role": "B",
+      "text": "本を飲み込め？この英文、どういう意味？",
+      "caption": "本を飲み込め？\nこの英文、どういう意味？",
+      "visual": "quote",
+      "layout": "board",
+      "gap": 4.5,
+      "focusItem": -1,
+      "beatLabel": "問い・初読",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false
+    },
+    {
+      "role": "A",
+      "text": "四百年前のベーコンの読書論だよ。",
+      "caption": "四百年前のベーコンの\n読書論だよ。",
+      "visual": "quote",
+      "layout": "board",
+      "gap": 0.15,
+      "focusItem": -1,
+      "beatLabel": "原典",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false
+    },
+    {
+      "role": "B",
+      "text": "味見、丸飲み、噛んで消化する。",
+      "caption": "味見、丸飲み、\n噛んで消化する。",
+      "visual": "quote",
+      "layout": "board",
+      "gap": 0.3,
+      "focusItem": -1,
+      "beatLabel": "比喩の発見",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false
+    },
+    {
+      "role": "A",
+      "text": "味見は、一部だけ読むこと。",
+      "caption": "味見は、\n一部だけ読むこと。",
+      "visual": "taste",
+      "layout": "speaker",
+      "gap": 0.25,
+      "focusItem": -1,
+      "beatLabel": "答え①",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": true
+    },
+    {
+      "role": "B",
+      "text": "丸飲みは、細かく考えずに通読すること？",
+      "caption": "丸飲みは、細かく\n考えずに通読すること？",
+      "visual": "swallow",
+      "layout": "speaker",
+      "gap": 0.45,
+      "focusItem": -1,
+      "beatLabel": "答え②",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false
+    },
+    {
+      "role": "A",
+      "text": "そう。噛んで消化するのは、全体を注意深く精読すること。",
+      "caption": "そう。噛んで消化するのは、\n全体を注意深く精読すること。",
+      "visual": "chew",
+      "layout": "speaker",
+      "gap": 0.35,
+      "focusItem": -1,
+      "beatLabel": "答え③",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": true
+    },
+    {
+      "role": "B",
+      "text": "全部の本を同じ深さで読む必要はないんだ。",
+      "caption": "全部の本を同じ深さで\n読む必要はないんだ。",
+      "visual": "recall",
+      "layout": "duo",
+      "gap": 0.25,
+      "focusItem": 1,
+      "beatLabel": "意味の回収",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false
+    },
+    {
+      "role": "A",
+      "text": "味見、通読、精読。あなたは今、どの読み方をしてる？",
+      "caption": "味見、通読、精読。\n今、どの読み方をしてる？",
+      "visual": "recall",
+      "layout": "board",
+      "gap": 1.2,
+      "focusItem": 2,
+      "beatLabel": "想起・問い",
+      "chapter": 1,
+      "chapterTitle": "本を食べる？ 読書の３段階",
+      "purpose": "原典と意味の対応",
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false
+    }
+  ],
+  "cues": [
+    {
+      "id": "white",
+      "line": 0,
+      "fraction": 0,
+      "length": 0.6,
+      "db": -15
+    },
+    {
+      "id": "a0",
+      "line": 0,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -15
+    },
+    {
+      "id": "a94",
+      "line": 0,
+      "fraction": 0.7,
+      "length": 0.45,
+      "db": -19
+    },
+    {
+      "id": "a22",
+      "line": 2,
+      "fraction": 0,
+      "length": 0.4,
+      "db": -17
+    },
+    {
+      "id": "blue",
+      "line": 3,
+      "fraction": 0.3,
+      "length": 0.65,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 3,
+      "fraction": 0.3,
+      "length": 0.4,
+      "db": -18
+    },
+    {
+      "id": "a118",
+      "line": 4,
+      "fraction": 0,
+      "length": 0.4,
+      "db": -18
+    },
+    {
+      "id": "white",
+      "line": 5,
+      "fraction": 0.4,
+      "length": 0.65,
+      "db": -15
+    },
+    {
+      "id": "a96",
+      "line": 5,
+      "fraction": 0.4,
+      "length": 0.4,
+      "db": -18
+    },
+    {
+      "id": "a107",
+      "line": 7,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -17
+    }
+  ],
+  "music": [
+    {
+      "id": "jazz-rusted-maid",
+      "line": 0,
+      "db": -27
+    }
+  ],
+  "fiction": false,
+  "audienceModel": {
+    "refs": [
+      {
+        "id": "daishu-consumer",
+        "version": "1.7",
+        "revision": 8
+      }
+    ],
+    "hypothesis": "既知語で未知の意味を予測し、正解の報酬を即時に得る。認知負荷を下げる。"
+  },
+  "voice": {
+    "engine": "irodori",
+    "bankId": "dopa-heroine-bc-approved-v1",
+    "designSteps": 12,
+    "roles": {
+      "A": {
+        "caption": "若い女性。高音域の鈴のような声、繊細で明瞭な発音、声量は軽く、艶のあるアニメ少女の響き。",
+        "referenceStyle": "深夜アニメの知的なツインテール少女。冷静に見えて得意げ、早口で小気味よく、一瞬くすっと笑う。",
+        "referenceText": "ふふっ、そこが違うんだよ？",
+        "seed": 821,
+        "voiceGuidance": 6,
+        "styleGuidance": 6
+      },
+      "B": {
+        "caption": "若い女性のアニメ声。中高音の甘く丸い響き、少し鼻にかかった柔らかい声、軽い息っぽさ、可愛い独特の声色。",
+        "referenceStyle": "アニメの掛け合い。けだるい少女が意外な事実に目を丸くして、急に声が弾む。語尾は甘く抜く。",
+        "referenceText": "えっ？ なにそれ、面白っ！",
+        "seed": 17,
+        "voiceGuidance": 5,
+        "styleGuidance": 6
+      }
+    }
+  },
+  "voiceProbe": true,
+  "sources": [
+    {
+      "id": "bacon-of-studies",
+      "url": "https://www.gutenberg.org/cache/epub/56463/pg56463-images.html",
+      "quote": "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested;",
+      "limits": "1625 essay public-domain original; not modern empirical finding; Japanese explanations based on following clauses."
+    }
+  ],
+  "visuals": {
+    "quote": {
+      "kind": "quote",
+      "title": "この英文、どう読む？",
+      "lines": [
+        "Some books are to be tasted,",
+        "others to be swallowed,",
+        "and some few to be",
+        "chewed and digested;"
+      ],
+      "note": "Francis Bacon, Of Studies（1625）"
+    },
+    "taste": {
+      "kind": "text",
+      "title": "taste = 味見する",
+      "lines": [
+        "一部だけ読む",
+        "必要な箇所を拾う"
+      ],
+      "note": "原典の直後の説明に基づく"
+    },
+    "swallow": {
+      "kind": "text",
+      "title": "swallow = 飲み込む",
+      "lines": [
+        "通して読む",
+        "細部には深入りしない"
+      ],
+      "note": "原典：to be read, but not curiously"
+    },
+    "chew": {
+      "kind": "text",
+      "title": "chew and digest",
+      "lines": [
+        "噛んで消化する",
+        "全体を注意深く読み込む"
+      ],
+      "note": "原典：wholly, with diligence and attention"
+    },
+    "recall": {
+      "kind": "text",
+      "title": "３つの読み方",
+      "lines": [
+        "味見 → 部分読み",
+        "丸飲み → 通読",
+        "消化 → 精読"
+      ],
+      "note": "Francis Bacon, Of Studies（1625）"
+    }
+  },
+  "credits": [
+    "音声：Irodori-TTS",
+    "英語原典：Francis Bacon, Of Studies"
+  ],
+  "publicationGate": "Unpublished reference. Approved voice identity only; no approval of future video, no auto-post restart.",
+  "cognitiveLayout": true,
+  "editorialRules": {
+    "format": "one question > concrete conditions > choice/prediction > observed result > meaning & limits > next question",
+    "captions": "word-boundary weighted wrapping; intentional thinking pauses; same color for main subtitle; fixed role color strip",
+    "visual": "question comparison full frame, numeric result hero, data bars, host explanation, duo connective shots; result reveal linked to spoken beat; actual sources remain legible",
+    "verification": "render and inspect screen/layout, listen against references, viewer retention is unmeasured"
+  },
+  "prototype": {
+    "mode": "representative_scene",
+    "source": "Original public-domain excerpt; AW channel trial",
+    "sourceLines": [
+      0,
+      7
+    ],
+    "sourceLineCount": 8,
+    "maxSeconds": 60,
+    "reason": "本人採用済み音声バンクと滑らかな発話モーションの見本。新しい企画で参照し、試作は必要箇所だけ。"
+  },
+  "brandLabel": "DOPA ENGLISH",
+  "motionMode": "smooth-bob"
+}
