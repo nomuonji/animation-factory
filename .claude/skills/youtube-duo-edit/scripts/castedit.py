@@ -123,6 +123,8 @@ class CastEdit:
         d.rectangle((0,477,1280,483),fill='#221d1c')
         return im
     def draw(self,j,t,u,q,voice_amp):
+        if self.job.get('cognitiveLayout'):
+            return self.draw_cognitive(j,t,u,q,voice_amp)
         row=self.rows[j];role=row['role'];chapter=row.get('chapter',1)
         a,b,c=self.palette[(chapter-1)%len(self.palette)]
         im=self.background(chapter).copy();d=ImageDraw.Draw(im)
@@ -224,4 +226,119 @@ class CastEdit:
                 frames=self.pictures[k]
                 effect=frames[min(len(frames)-1,int((t-start)*15))] if len(frames)>1 else frames[0]
                 im.paste(effect,(0,0),effect)
+        return im
+
+    def draw_cognitive(self,j,t,u,q,voice_amp):
+        """16:9 editorial composition with a single visual task per beat.
+        The study source and caption bands are never covered by effects.
+        Reveal state is specified by the actual spoken beat, not a timer.
+        """
+        row=self.rows[j];role=row['role'];chapter=row['chapter']
+        v=self.job['visuals'][row['visual']]
+        mode=v.get('kind','text');layout=row.get('layout','board')
+        bg='#151925';ink='#f8f3e4';muted='#b7c1cb';accent='#e9bf59'
+        red='#f27768';teal='#65d9ca'
+        im=Image.new('RGB',(1280,720),bg);d=ImageDraw.Draw(im)
+        def fit(x,y,txt,size,width,col=ink,anchor='mm',minimum=20):
+            txt=str(txt)
+            while size>minimum and self.font(size).getlength(txt)>width:size-=1
+            if self.font(size).getlength(txt)>width:raise ValueError('text overflow '+txt)
+            self.text(d,(x,y),txt,size,col,anchor)
+        def panel(box,color='#252c39',edge='#3e4b5a'):
+            d.rounded_rectangle(box,18,fill=color,outline=edge,width=2)
+        def portrait(who,x,y,h,large=False):
+            p=self.sprite(who,h,large,0)
+            im.paste(p,(x-p.width//2,y-p.height),p)
+        # Constant orientation cue, not a second headline competing with the evidence.
+        d.rectangle((0,0,1280,61),fill='#10131c')
+        fit(27,30,'GANBARU  /  '+str(chapter).zfill(2),23,260,accent,'lm')
+        fit(1250,30,row['chapterTitle'],26,700,ink,'rm')
+        d.rectangle((0,62,1280,68),fill='#303b49')
+        d.rectangle((0,62,round(1280*(j+min(q,1))/len(self.rows)),68),fill=teal if role=='A' else red)
+        # Change shot scale only on a meaningful shift: question, evidence, result, interpretation.
+        if layout=='speaker':
+            panel((26,83,420,492),'#303741')
+            portrait(role,223,494,400,True)
+            left,right=452,1250
+            panel((left,83,right,492))
+        elif layout=='duo':
+            panel((20,85,248,493),'#303741');panel((1032,85,1260,493),'#303741')
+            portrait('B',134,493,375)
+            portrait('A',1146,493,375)
+            left,right=269,1011;panel((left,83,right,492))
+        else:
+            left,right=30,1250
+            panel((left,83,right,492))
+        cx=(left+right)//2;width=right-left
+        fit(cx,124,row.get('visualTitle',v['title']),40,width-45)
+        # Reveal only the specific facts currently being narrated; previous facts remain stable.
+        count=row.get('revealCount',99)
+        if q<row.get('revealAt',0):
+            count=row.get('priorCount',count)
+        if mode=='compare':
+            items=row.get('itemsOverride',v['items'])
+            side_by_side=layout!='speaker'
+            for k,item in enumerate(items):
+                if side_by_side:
+                    l=left+25+k*((width-65)//2+15);r=l+(width-65)//2
+                    top,bottom=173,436
+                else:
+                    l,r=left+22,right-22;top=166+k*134;bottom=top+117
+                revealed=k<count
+                chosen=row.get('focusItem')==k
+                fill=('#55343b' if k==0 else '#164c4b') if revealed else '#202632'
+                d.rounded_rectangle((l,top,r,bottom),16,fill=fill,outline=accent if chosen else '#465467',width=4 if chosen else 2)
+                fit((l+r)//2,top+36,item[0],31,r-l-25,ink if revealed else muted)
+                value=item[1] if revealed else '？'
+                parts=value.split('／') if side_by_side else [value]
+                for ix,part in enumerate(parts):
+                    yy=top+(111+ix*75 if side_by_side else 83)
+                    fit((l+r)//2,yy,part,48 if side_by_side else 34,r-l-28,red if k==0 and chosen else accent if chosen else ink)
+        elif mode=='number':
+            # No numerical answer before it is spoken.
+            val=v['number'] if count>=1 else '？'
+            fit(cx,260,val,152 if layout=='hero' else 110,width-90,accent)
+            for i,txt in enumerate(v.get('lines',[])):
+                if count>=i+2:
+                    fit(cx,370+i*47,txt,34,width-52,ink)
+        elif mode=='bars':
+            vals=v['values'];labels=v['labels'];displays=v.get('display',[str(x) for x in vals]);scale=v.get('scale',max(vals))
+            for k,(label,value,num) in enumerate(zip(labels,vals,displays,strict=True)):
+                yy=186+k*(100 if len(vals)<=2 else 70);l=left+46;r=right-46
+                fit(l,yy,label,31,width*.62,ink,'lm')
+                if k<count:
+                    fit(r,yy,num,35,width*.25,accent,'rm')
+                d.rounded_rectangle((l,yy+24,r,yy+50),9,fill='#46515b')
+                if k<count:
+                    # Animate the actual bar once when a value is first introduced.
+                    introduced=(j==0 or self.rows[j-1].get('visual')!=row['visual'] or self.rows[j-1].get('revealCount',99)<=k)
+                    p=min(1,max(.04,(u-row.get('revealAt',0)*max(.001,u/max(q,.001)))/.38)) if introduced else 1
+                    ww=max(1,round((r-l)*value/scale*p))
+                    d.rounded_rectangle((l,yy+24,l+ww,yy+50),9,fill=red if k==0 else teal)
+        else:
+            lines=v['lines']
+            for k,txt in enumerate(lines):
+                yy=190+k*87
+                if k>=count:
+                    continue
+                if k==row.get('focusItem',min(count-1,len(lines)-1)):
+                    d.rounded_rectangle((left+26,yy-31,right-26,yy+31),12,fill='#36404e')
+                fit(cx,yy,txt,40 if layout!='speaker' else 34,width-70,ink)
+        note=v.get('note','')
+        if note:fit(cx,467,note,22,width-45,muted)
+        # Effects occupy the editorial field, not the numbers, source line or subtitles.
+        for start,end,k in self.events:
+            if start<=t<end:
+                frames=self.pictures[k]
+                effect=frames[min(len(frames)-1,int((t-start)*15))] if len(frames)>1 else frames[0]
+                # Actual distributed asset, with central information masked out.
+                for box in ((0,69,1280,83),(0,83,20,493),(1260,83,1280,493),(0,493,1280,535)):
+                    patch=effect.crop(box)
+                    im.paste(patch,(box[0],box[1]),patch)
+        d=ImageDraw.Draw(im)
+        # Compact on-screen role cue for fullscreen evidence shots.
+        d.rectangle((0,493,1280,535),fill='#10131c')
+        d.ellipse((24,507,38,521),fill=teal if role=='A' else red)
+        fit(49,514,'女性ホスト' if role=='A' else '男性ホスト',21,260,muted,'lm')
+        fit(1254,514,row.get('beatLabel',''),21,630,muted,'rm')
         return im
