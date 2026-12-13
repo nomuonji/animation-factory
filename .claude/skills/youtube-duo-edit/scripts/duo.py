@@ -59,32 +59,18 @@ times = []
 dur = []
 n = 7200
 voice_manifest = None
+voice_worker = None
 if not takes:
-    endpoint = 'http://127.0.0.1:50021'
-    role_speakers = {'A':8,'B':13}
-    if cast:
-        role_speakers = cast.job.get('voice',{}).get('speakers',role_speakers)
-    if set(role_speakers)!= {'A','B'} or len(set(role_speakers.values()))!=2 or any(type(x)!=int for x in role_speakers.values()):
-        raise ValueError('two distinct fixed speaker IDs required')
-    with urlopen(endpoint+'/speakers',timeout=60) as resp:
-        speakers=json.load(resp)
-    identities={style['id']:{'speaker_uuid':person['speaker_uuid'],'name':person['name'],'style':style['name']} for person in speakers for style in person['styles']}
-    selected={role:dict(identities[style],style_id=style) for role,style in role_speakers.items()}
-    if len({x['speaker_uuid'] for x in selected.values()})!=2:raise ValueError('roles must be different speakers')
-    with urlopen(endpoint+'/version',timeout=60) as resp:version=json.load(resp)
-    voice_manifest=dict(engine='VOICEVOX',version=version,roles=selected,utterances=[])
-    def post(path,params,data=b''):
-        req=Request(endpoint+path+'?'+urlencode(params),data=data,headers={'Content-Type':'application/json'},method='POST')
-        with urlopen(req,timeout=180) as resp:return resp.read()
+    from irodori_voice import Worker
+    if not cast or cast.job.get('voice',{}).get('engine')!='irodori':
+        raise ValueError('explicit Irodori bank required')
+    bank=cast.root/'editor-voice-bank'/cast.job['voice']['bankId']
+    voice_worker=Worker(bank,cast.job['voice'])
+    voice_manifest=dict(engine='Irodori-TTS',version='0.1.1',model=voice_worker.meta['config']['model'],bank=voice_worker.meta,utterances=[])
 for j, l in enumerate(lines):
     src = takes / f"{rows[j].get('take', j)}.wav" if takes else Path(f'{j}.wav')
-    if not takes:
-        role=rows[j]['role']
-        sid=role_speakers[role]
-        query=json.loads(post('/audio_query',{'speaker':sid,'text':l}))
-        query.update(speedScale=1.06,prePhonemeLength=0.08,postPhonemeLength=0.12)
-        src.write_bytes(post('/synthesis',{'speaker':sid},json.dumps(query).encode()))
-        voice_manifest['utterances'].append(dict(line=j,role=role,style_id=sid,sha256=__import__('hashlib').sha256(src.read_bytes()).hexdigest()))
+    if voice_worker:
+        voice_manifest['utterances'].append(voice_worker.say(j,rows[j],src))
     a = np.frombuffer(subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', str(src), '-ar', str(sr), '-ac', '1', '-f', 'f32le', '-']), np.float32)
     if not np.isfinite(a).all() or np.count_nonzero(abs(a) > 0.014) < 100:
         raise ValueError(f'silent/corrupt take {j}')
@@ -96,6 +82,7 @@ for j, l in enumerate(lines):
     parts.append(a)
     n += len(a) + int(sr * rows[j].get('gap', 0.105))
 if voice_manifest:
+    voice_worker.close()
     Path('voices.json').write_text(json.dumps(voice_manifest,ensure_ascii=False,indent=2))
 z = np.zeros(n + sr * 2)
 for start, a in zip(times, parts):
@@ -283,7 +270,7 @@ for frame in range(math.ceil(n / sr * 30)):
         previous = scene
         d = ImageDraw.Draw(im)
     d.rectangle((0, 820 if V else 535, W, 827 if V else 542), Y if g else B)
-    words(('' if t < times[j] or q >= 1 else row.get('before', '') if early else row.get('caption', lines[j])), x, 931 if V else 622, 596 if V else 1190, 56 if V else 62, Y if g else B)
+    words(('' if t < times[j] or (q >= 1 and not row.get('holdCaption')) else row.get('before', '') if early else row.get('caption', lines[j])), x, 931 if V else 622, 596 if V else 1190, 56 if V else 54, F if cast else Y if g else B)
     encoder.stdin.write(im.tobytes())
 encoder.stdin.close()
 if encoder.wait():
