@@ -2,7 +2,7 @@ name: Publish approved Ganbaru Levi essay once
 on:
   pull_request:
     branches: [main]
-    types: [opened]
+    types: [synchronize]
     paths: ['.github/workflows/publish-ganbaru-levi-once.yml']
 permissions:
   contents: read
@@ -39,9 +39,25 @@ jobs:
           path: approved-video
       - name: Confirm exact reviewed MP4
         run: echo '393149a096a1947e1e4a85530f8fd7742b7392c2abc4b8bfd47f26dd8c908515  approved-video/final.mp4' | sha256sum -c -
+      - name: Diagnose historical verification without uploading
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.parse
+          data=urllib.parse.urlencode({'client_id':os.environ['YOUTUBE_CLIENT_ID'],'client_secret':os.environ['YOUTUBE_CLIENT_SECRET'],'refresh_token':os.environ['YOUTUBE_REFRESH_TOKEN'],'grant_type':'refresh_token'}).encode()
+          try:
+              auth=json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token',data,timeout=30))
+              headers={'Authorization':'Bearer '+auth['access_token']}
+              def read(url):return json.load(urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=30))
+              mine=read('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true')
+              historical=read('https://www.googleapis.com/youtube/v3/videos?part=id,snippet&id=xeoGIqyAY8I,GatfRfzaH3U,m_JwNRut4DU')
+              print(json.dumps({'authenticatedChannels':[{'id':x['id'],'title':x['snippet']['title']} for x in mine.get('items',[])],'historicalVideos':[{'id':x['id'],'channelId':x['snippet']['channelId']} for x in historical.get('items',[])]},ensure_ascii=False))
+          except Exception as e:
+              raise SystemExit('Read-only diagnostic failed: '+type(e).__name__)
+          PY
       - name: Verify Ganbaru ownership
         run: node tools/verify-ganbaru-channel.mjs
       - name: Publish one approved video
+        if: false
         run: |
           set -euo pipefail
           python3 - <<'PY'
