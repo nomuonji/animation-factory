@@ -270,7 +270,7 @@ for frame in range(math.ceil(n / sr * 30)):
         previous = scene
         d = ImageDraw.Draw(im)
     d.rectangle((0, 820 if V else 535, W, 827 if V else 542), Y if g else B)
-    words(('' if t < times[j] or (q >= 1 and not row.get('holdCaption')) else row.get('before', '') if early else row.get('caption', lines[j])), x, 931 if V else 622, 596 if V else 1190, 56 if V else 54, F if cast else Y if g else B)
+    words(('' if t < times[j] or (q >= 1 and not row.get('holdCaption')) else row.get('before', '') if early else row.get('caption', lines[j])), x, 931 if V else 622, 596 if V else 1190, 56 if V else 62, Y if g else B)
     encoder.stdin.write(im.tobytes())
 encoder.stdin.close()
 if encoder.wait():
