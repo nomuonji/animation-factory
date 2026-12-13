@@ -1,0 +1,769 @@
+{
+  "vertical": true,
+  "cast": {
+    "A": "editor/cast/dopa-heroine-b.webp.b64",
+    "B": "editor/cast/dopa-heroine-c.webp.b64",
+    "source": {
+      "A": "142eaa9dafa1a3fba2816034a43ef339dba9b66d",
+      "B": "22d7caad0d7c7981113dce126fb08a42bd63d3bb"
+    },
+    "labels": {
+      "A": "リゼ",
+      "B": "モモ"
+    },
+    "mouthCenters": {
+      "A": [
+        0.484,
+        0.258
+      ],
+      "B": [
+        0.714,
+        0.252
+      ]
+    }
+  },
+  "title": "リゼ＆モモ｜知ってる単語なのに訳せない３問 V3",
+  "promise": "買う・話す・休憩という直訳で会話を誤解する3フレーズを、文脈から見抜く。",
+  "channel": "ドパ英語 / 実用娯楽シリーズ",
+  "dialogue": [
+    {
+      "role": "A",
+      "text": "モモ、直訳クイズ！寝坊の言い訳に、この返事。",
+      "caption": "寝坊の言い訳に、この返事。\nどういう意味？",
+      "visual": "buyQ",
+      "gap": 0.1,
+      "focusItem": 1,
+      "phase": "hook",
+      "beatLabel": "hook",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "voicePerformance": {
+        "seed": 1000,
+        "instructions": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+        "pitchMedianMin": 340,
+        "pitchMedianMax": 590,
+        "referenceMedian": 470.6
+      }
+    },
+    {
+      "role": "B",
+      "text": "Sorry, I overslept.",
+      "caption": "Sorry, I\noverslept.",
+      "visual": "buyQ",
+      "gap": 0.08,
+      "focusItem": 0,
+      "phase": "example",
+      "beatLabel": "example",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false,
+      "readout": true,
+      "language": "en"
+    },
+    {
+      "role": "A",
+      "text": "I don't buy it.",
+      "caption": "I don't buy it.",
+      "visual": "buyQ",
+      "gap": 1.2,
+      "focusItem": 1,
+      "phase": "example",
+      "beatLabel": "example",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false,
+      "readout": true,
+      "language": "en"
+    },
+    {
+      "role": "B",
+      "text": "買わない？何も売ってないけど。",
+      "caption": "買わない？\n何も売ってないけど。",
+      "visual": "buyQ",
+      "gap": 0.06,
+      "focusItem": 1,
+      "phase": "wrong",
+      "beatLabel": "wrong",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+      "voicePerformance": {
+        "seed": 1001,
+        "instructions": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+        "pitchMedianMin": 145,
+        "pitchMedianMax": 390,
+        "referenceMedian": 238.8
+      }
+    },
+    {
+      "role": "A",
+      "text": "その言い訳、信じないってこと。バイには信じるって意味もあるの。",
+      "caption": "その言い訳、信じない。\nbuyには信じる意味も。",
+      "visual": "buyA",
+      "gap": 0.17,
+      "focusItem": 1,
+      "phase": "answer",
+      "beatLabel": "answer",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "voicePerformance": {
+        "seed": 1000,
+        "instructions": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+        "pitchMedianMin": 340,
+        "pitchMedianMax": 590,
+        "referenceMedian": 470.6
+      }
+    },
+    {
+      "role": "A",
+      "text": "次。上司に残業させられるって愚痴った時の返事ね。",
+      "caption": "上司に残業させられる。\n愚痴に返す一言は？",
+      "visual": "tellQ",
+      "gap": 0.08,
+      "focusItem": 1,
+      "phase": "setup",
+      "beatLabel": "setup",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "voicePerformance": {
+        "seed": 1000,
+        "instructions": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+        "pitchMedianMin": 340,
+        "pitchMedianMax": 590,
+        "referenceMedian": 470.6
+      }
+    },
+    {
+      "role": "B",
+      "text": "My boss makes me work late.",
+      "caption": "My boss makes\nme work late.",
+      "visual": "tellQ",
+      "gap": 0.08,
+      "focusItem": 0,
+      "phase": "example",
+      "beatLabel": "example",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false,
+      "readout": true,
+      "language": "en"
+    },
+    {
+      "role": "A",
+      "text": "Tell me about it!",
+      "caption": "Tell me\nabout it!",
+      "visual": "tellQ",
+      "gap": 1.2,
+      "focusItem": 1,
+      "phase": "example",
+      "beatLabel": "example",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false,
+      "readout": true,
+      "language": "en"
+    },
+    {
+      "role": "B",
+      "text": "え、まだ話させるの？",
+      "caption": "え、まだ話させるの？",
+      "visual": "tellQ",
+      "gap": 0.06,
+      "focusItem": 1,
+      "phase": "wrong",
+      "beatLabel": "wrong",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+      "voicePerformance": {
+        "seed": 1001,
+        "instructions": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+        "pitchMedianMin": 145,
+        "pitchMedianMax": 390,
+        "referenceMedian": 238.8
+      }
+    },
+    {
+      "role": "A",
+      "text": "もっと話して、じゃなくて、わかる、私も同じ！って共感ね。",
+      "caption": "もっと話して、じゃなくて\nわかる！ 私も同じ！",
+      "visual": "tellA",
+      "gap": 0.17,
+      "focusItem": 1,
+      "phase": "answer",
+      "beatLabel": "answer",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "voicePerformance": {
+        "seed": 1000,
+        "instructions": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+        "pitchMedianMin": 340,
+        "pitchMedianMax": 590,
+        "referenceMedian": 470.6
+      }
+    },
+    {
+      "role": "A",
+      "text": "最後。ミスばかりって責められた時、こう返すよ。",
+      "caption": "ミスばかりだと責められた。\nこんな時の返事は？",
+      "visual": "breakQ",
+      "gap": 0.08,
+      "focusItem": 1,
+      "phase": "setup",
+      "beatLabel": "setup",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "voicePerformance": {
+        "seed": 1000,
+        "instructions": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+        "pitchMedianMin": 340,
+        "pitchMedianMax": 590,
+        "referenceMedian": 470.6
+      }
+    },
+    {
+      "role": "B",
+      "text": "You always make mistakes.",
+      "caption": "You always\nmake mistakes.",
+      "visual": "breakQ",
+      "gap": 0.08,
+      "focusItem": 0,
+      "phase": "example",
+      "beatLabel": "example",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false,
+      "readout": true,
+      "language": "en"
+    },
+    {
+      "role": "A",
+      "text": "Give me a break!",
+      "caption": "Give me a break!",
+      "visual": "breakQ",
+      "gap": 1.2,
+      "focusItem": 1,
+      "phase": "example",
+      "beatLabel": "example",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false,
+      "readout": true,
+      "language": "en"
+    },
+    {
+      "role": "B",
+      "text": "休憩？さんせーい！",
+      "caption": "休憩？ さんせーい！",
+      "visual": "breakQ",
+      "gap": 0.08,
+      "focusItem": 1,
+      "phase": "wrong",
+      "beatLabel": "wrong",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+      "voicePerformance": {
+        "seed": 1001,
+        "instructions": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+        "pitchMedianMin": 145,
+        "pitchMedianMax": 390,
+        "referenceMedian": 238.8
+      }
+    },
+    {
+      "role": "A",
+      "text": "休憩じゃないよ。もう勘弁して！って、責めるのをやめてほしいの。",
+      "caption": "もう勘弁して！\n責めるのをやめて。",
+      "visual": "breakA",
+      "gap": 0.16,
+      "focusItem": 1,
+      "phase": "answer",
+      "beatLabel": "answer",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": false,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "voicePerformance": {
+        "seed": 1000,
+        "instructions": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+        "pitchMedianMin": 340,
+        "pitchMedianMax": 590,
+        "referenceMedian": 470.6
+      }
+    },
+    {
+      "role": "B",
+      "text": "あたし、単語帳からやり直し？",
+      "caption": "あたし、単語帳から\nやり直し？",
+      "visual": "recall",
+      "gap": 0.08,
+      "focusItem": 1,
+      "phase": "recall",
+      "beatLabel": "recall",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+      "voicePerformance": {
+        "seed": 1001,
+        "instructions": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+        "pitchMedianMin": 145,
+        "pitchMedianMax": 390,
+        "referenceMedian": 238.8
+      }
+    },
+    {
+      "role": "A",
+      "text": "単語だけじゃなく、場面ごと覚えよ。",
+      "caption": "単語だけじゃなく\n場面ごと覚えよ。",
+      "visual": "recall",
+      "gap": 0.6,
+      "focusItem": 2,
+      "phase": "recall",
+      "beatLabel": "recall",
+      "chapter": 1,
+      "chapterTitle": "直訳トラップ３選",
+      "purpose": "音声だけで場面・英文・誤答・意味・理由を理解できる",
+      "holdCaption": true,
+      "revealCount": 99,
+      "close": false,
+      "delivery": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "voicePerformance": {
+        "seed": 1000,
+        "instructions": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+        "pitchMedianMin": 340,
+        "pitchMedianMax": 590,
+        "referenceMedian": 470.6
+      }
+    }
+  ],
+  "cues": [
+    {
+      "id": "white",
+      "line": 0,
+      "length": 0.48
+    },
+    {
+      "id": "a0",
+      "line": 0,
+      "length": 0.3,
+      "db": -19
+    },
+    {
+      "id": "a22",
+      "line": 3,
+      "length": 0.27,
+      "db": -18
+    },
+    {
+      "id": "blue",
+      "line": 4,
+      "length": 0.5
+    },
+    {
+      "id": "a96",
+      "line": 4,
+      "length": 0.3,
+      "db": -16
+    },
+    {
+      "id": "a94",
+      "line": 5,
+      "length": 0.25,
+      "db": -22
+    },
+    {
+      "id": "a22",
+      "line": 8,
+      "length": 0.27,
+      "db": -18
+    },
+    {
+      "id": "white",
+      "line": 9,
+      "length": 0.5
+    },
+    {
+      "id": "a96",
+      "line": 9,
+      "length": 0.3,
+      "db": -16
+    },
+    {
+      "id": "a94",
+      "line": 10,
+      "length": 0.25,
+      "db": -22
+    },
+    {
+      "id": "a22",
+      "line": 13,
+      "length": 0.3,
+      "db": -18
+    },
+    {
+      "id": "blue",
+      "line": 14,
+      "length": 0.5
+    },
+    {
+      "id": "a96",
+      "line": 14,
+      "length": 0.3,
+      "db": -16
+    },
+    {
+      "id": "a107",
+      "line": 15,
+      "length": 0.3,
+      "db": -18
+    }
+  ],
+  "music": [
+    {
+      "id": "amacha-otenbahime",
+      "line": 0,
+      "db": -20
+    },
+    {
+      "id": "amacha-nichinichi",
+      "line": 15,
+      "db": -23
+    }
+  ],
+  "fiction": "Examples are original invented dialogue for language teaching; not recordings or real anecdotes.",
+  "audienceModel": {
+    "refs": [
+      {
+        "id": "daishu-consumer",
+        "version": "1.7",
+        "revision": 8
+      }
+    ],
+    "hypothesis": "知っている単語が文脈で裏切られる認知的報酬を、短い状況→予想→即答→次の問いで繰り返す。"
+  },
+  "voice": {
+    "engine": "irodori",
+    "bankId": "dopa-heroine-bc-approved-v1",
+    "designSteps": 12,
+    "roles": {
+      "A": {
+        "caption": "若い女性。高音域の鈴のような声、繊細で明瞭な発音、声量は軽く、艶のあるアニメ少女の響き。",
+        "referenceStyle": "深夜アニメの知的なツインテール少女。冷静に見えて得意げ、早口で小気味よく、一瞬くすっと笑う。",
+        "referenceText": "ふふっ、そこが違うんだよ？",
+        "seed": 821,
+        "voiceGuidance": 6,
+        "styleGuidance": 6
+      },
+      "B": {
+        "caption": "若い女性のアニメ声。中高音の甘く丸い響き、少し鼻にかかった柔らかい声、軽い息っぽさ、可愛い独特の声色。",
+        "referenceStyle": "アニメの掛け合い。けだるい少女が意外な事実に目を丸くして、急に声が弾む。語尾は甘く抜く。",
+        "referenceText": "えっ？ なにそれ、面白っ！",
+        "seed": 17,
+        "voiceGuidance": 5,
+        "styleGuidance": 6
+      }
+    }
+  },
+  "voiceProbe": true,
+  "sources": [
+    {
+      "id": "buy",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/buy",
+      "claim": "informal sense believe",
+      "limits": "context-specific, ordinary purchase sense remains valid"
+    },
+    {
+      "id": "tell-me-about-it",
+      "url": "https://dictionary.cambridge.org/dictionary/english/tell-me-about-it",
+      "claim": "informal agreement/shared experience",
+      "limits": "literal request possible in other contexts"
+    },
+    {
+      "id": "give-a-break",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/give-a-break",
+      "claim": "request for reprieve from criticism/annoyance",
+      "limits": "other literal and pragmatic senses exist"
+    }
+  ],
+  "visuals": {
+    "buyQ": {
+      "kind": "quote",
+      "title": "① 遅刻の言い訳を聞いて",
+      "lines": [
+        "Sorry, I overslept.",
+        "I don't buy it."
+      ],
+      "translation": "",
+      "note": "意味を予想してみよう"
+    },
+    "buyA": {
+      "kind": "quote",
+      "title": "① 遅刻の言い訳を聞いて",
+      "lines": [
+        "Sorry, I overslept.",
+        "I don't buy it."
+      ],
+      "translation": "その言い訳、信じない。",
+      "note": "buy: 口語で「信じる」"
+    },
+    "tellQ": {
+      "kind": "quote",
+      "title": "② また残業を頼まれた",
+      "lines": [
+        "My boss makes me work late.",
+        "Tell me about it!"
+      ],
+      "translation": "",
+      "note": "意味を予想してみよう"
+    },
+    "tellA": {
+      "kind": "quote",
+      "title": "② また残業を頼まれた",
+      "lines": [
+        "My boss makes me work late.",
+        "Tell me about it!"
+      ],
+      "translation": "わかる、私も同じ！",
+      "note": "Tell me about it!: 共感・同意の口語表現"
+    },
+    "breakQ": {
+      "kind": "quote",
+      "title": "③ 何度も責められて",
+      "lines": [
+        "You always make mistakes.",
+        "Give me a break!"
+      ],
+      "translation": "",
+      "note": "意味を予想してみよう"
+    },
+    "breakA": {
+      "kind": "quote",
+      "title": "③ 何度も責められて",
+      "lines": [
+        "You always make mistakes.",
+        "Give me a break!"
+      ],
+      "translation": "もう勘弁してよ！",
+      "note": "Give me a break!: 苛立ち・批判への反応"
+    },
+    "recall": {
+      "kind": "text",
+      "title": "直訳では会話が読めない",
+      "lines": [
+        "buy → 信じる",
+        "Tell me about it! → わかる！",
+        "Give me a break! → 勘弁して！"
+      ],
+      "note": "文脈で判断。直訳になる用法もある。"
+    }
+  },
+  "credits": [
+    "日本語：Irodori-TTS（本人採用B/C）",
+    "英語例文：Kokoro-82M af_heart（別の英語例文音声）",
+    "BGM：甘茶の音楽工房『おてんば姫』『日々是好日』",
+    "語義：Cambridge Dictionary"
+  ],
+  "publicationGate": "Unpublished Shorts review. No upload. English example voice is separate from approved character voices.",
+  "cognitiveLayout": true,
+  "editorialRules": {
+    "format": "one question > concrete conditions > choice/prediction > observed result > meaning & limits > next question",
+    "captions": "word-boundary weighted wrapping; intentional thinking pauses; same color for main subtitle; fixed role color strip",
+    "visual": "question comparison full frame, numeric result hero, data bars, host explanation, duo connective shots; result reveal linked to spoken beat; actual sources remain legible",
+    "verification": "render and inspect screen/layout, listen against references, viewer retention is unmeasured",
+    "audio": "画面なしでも、誰が何を言ったか、会話の日本語状況、問い、英語音声、誤答、正解の意味と理由が順につながる。映像でしか与えていない重要前提を禁止。視覚は理解補助・演出。"
+  },
+  "prototype": {
+    "mode": "representative_scene",
+    "source": "Shorts V2 improved / owner feedback centered layout and auditory comprehension",
+    "sourceLines": [
+      0,
+      16
+    ],
+    "sourceLineCount": 17,
+    "maxSeconds": 60,
+    "reason": "同一3問の縦動画、音声単独理解・重心改善。"
+  },
+  "brandLabel": "ドパ英語",
+  "motionMode": "smooth-bob",
+  "englishReadout": {
+    "engine": "Kokoro-82M",
+    "version": "0.9.4",
+    "voice": "af_heart",
+    "language": "en-US",
+    "modelRevision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+  },
+  "shortLayout": true,
+  "characterProfile": {
+    "version": "1.0",
+    "roles": {
+      "A": {
+        "id": "lead-duo-heroine-b",
+        "name": "リゼ",
+        "role": "モモの友人。趣味やノリは合うが勉強もできる。気取らず、軽くツッコんでから教えてあげる。",
+        "speech": {
+          "firstPerson": "私",
+          "addressOther": "モモ",
+          "endings": [
+            "〜じゃん",
+            "〜でしょ",
+            "〜だよ",
+            "〜ね"
+          ],
+          "avoid": [
+            "講師口調",
+            "敬語の連続",
+            "人格を見下す言い方"
+          ]
+        },
+        "delivery": "知的で涼しい声。友達とのくだけた会話。モモの珍回答に少し笑い、答えは聞き取りやすく。"
+      },
+      "B": {
+        "id": "lead-duo-heroine-c",
+        "name": "モモ",
+        "role": "リゼと気が合う友人。勉強はちょっと苦手で、単語を知っていると自信満々に早とちりする。ノリと好奇心が良く、間違いも笑える。",
+        "speech": {
+          "firstPerson": "あたし",
+          "addressOther": "リゼ",
+          "endings": [
+            "〜じゃん！",
+            "〜っしょ？",
+            "え、待って",
+            "〜ってこと？",
+            "マジ？"
+          ],
+          "avoid": [
+            "幼児語",
+            "毎回同じ驚き方",
+            "意味のない語尾"
+          ]
+        },
+        "delivery": "甘く気だるいアニメ声。自信満々の早とちり、急な困惑、納得すると楽しそうに弾む。"
+      }
+    },
+    "relationship": "同年代の仲良し。勉強以外は対等。モモが早とちりし、リゼが軽くいじって分かりやすく教える。笑いの対象は直訳のズレ。モモ自身を侮辱しない。外見と採用済み音声は変更しない。"
+  },
+  "voicePerformance": {
+    "A": {
+      "seed": 1000,
+      "instructions": "クールなアニメ少女の会話。得意げな笑み、語尾に軽い弾み。",
+      "pitchMedianMin": 340,
+      "pitchMedianMax": 590,
+      "referenceMedian": 470.6
+    },
+    "B": {
+      "seed": 1001,
+      "instructions": "アニメ少女の会話。気だるい声から好奇心で一気に弾む。",
+      "pitchMedianMin": 145,
+      "pitchMedianMax": 390,
+      "referenceMedian": 238.8
+    }
+  },
+  "audioUnderstanding": {
+    "required": true,
+    "questions": [
+      {
+        "id": "buy",
+        "setupLine": 0,
+        "exampleLines": [
+          1,
+          2
+        ],
+        "wrongLine": 3,
+        "answerLine": 4,
+        "context": "寝坊の言い訳",
+        "meaning": "その言い訳を信じない",
+        "reason": "buyには信じる意味もある"
+      },
+      {
+        "id": "tell",
+        "setupLine": 5,
+        "exampleLines": [
+          6,
+          7
+        ],
+        "wrongLine": 8,
+        "answerLine": 9,
+        "context": "上司から残業を求められ愚痴る",
+        "meaning": "わかる、私も同じ",
+        "reason": "共感の表現"
+      },
+      {
+        "id": "break",
+        "setupLine": 10,
+        "exampleLines": [
+          11,
+          12
+        ],
+        "wrongLine": 13,
+        "answerLine": 14,
+        "context": "ミスばかりだと責められる",
+        "meaning": "もう勘弁して",
+        "reason": "責めるのをやめてほしい"
+      }
+    ],
+    "review": "日本語台詞・英文の文字列による構成確認。実音声の聞き取りは別検収。"
+  }
+}

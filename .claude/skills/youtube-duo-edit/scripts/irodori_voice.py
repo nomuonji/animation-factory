@@ -62,8 +62,23 @@ class Worker:
         if not line:raise RuntimeError(f'irodori worker ended: {self.p.poll()}')
         return json.loads(line)
     def say(self,j,row,src):
+        policy=row.get('voicePerformance')
+        if not policy:
+            return self._say(j,row,src,1000+j,row.get('delivery','自然な会話、明瞭に話す'))
+        from voice_pitch import estimate,accept
+        # First try exactly the approved audition seed and performance direction.
+        # Only retry on a measured pitch outlier, at most two alternatives.
+        attempts=[]
+        for seed in (policy['seed'],policy['seed']+23,policy['seed']+47):
+            record=self._say(j,row,src,seed,policy['instructions'])
+            stat=estimate(src)
+            attempts.append(dict(seed=seed,**stat))
+            if accept(stat,policy):
+                return dict(record,pitch=stat,attempts=attempts,pitchGate='pass')
+        raise ValueError(f'voice pitch outside approved proxy envelope on line {j}: {attempts}')
+    def _say(self,j,row,src,seed,instructions):
         role=row['role']
-        req=dict(type='synthesize',id=str(j),text=row['text'],voice=role,seed=1000+j,speed=1.04,instructions=row.get('delivery','自然な会話、明瞭に話す'))
+        req=dict(type='synthesize',id=str(j),text=row['text'],voice=role,seed=seed,speed=1.04,instructions=instructions)
         self.p.stdin.write(json.dumps(req,ensure_ascii=False)+'\n');self.p.stdin.flush()
         chunks=[];seq=0
         while True:

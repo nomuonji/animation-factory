@@ -1,0 +1,60 @@
+{
+  "id": "dopa-001-idiom-trap",
+  "series": "dopa-english",
+  "version": "V3",
+  "stage": "owner-approved-for-publication",
+  "ownerAuthorization": {
+    "publicReleaseAuthorized": true,
+    "platforms": [
+      "YouTube",
+      "Instagram"
+    ],
+    "scope": "dopa-001-idiom-trap V3 exact approved MP4 only",
+    "quote": "めっちゃいいね。ドパ英語に投稿して（youtube,insta）。",
+    "date": "2026-12-13"
+  },
+  "source": {
+    "repo": "nomuonji/animation-factory",
+    "commit": "61cf8c26fbf37e62922d42e9b8064c7a8810f748",
+    "runId": 49114168002,
+    "artifactId": 16676526284,
+    "sha256": "ed4c6ac7bb9472e6b936a02428d7df1ec59c7d387cf59c10a589b88acccb6b9f",
+    "bytes": 6095161,
+    "width": 720,
+    "height": 1280,
+    "seconds": 54.5
+  },
+  "platforms": {
+    "youtube": {
+      "expectedChannelId": "UCBy9F1fD4SQTyjTK8yfZGhA",
+      "historicVideoId": "7u0H0AkkLD4",
+      "status": "not_verified_published"
+    },
+    "instagram": {
+      "status": "not_verified_published",
+      "accountIdentity": "existing error-english Instagram professional account, verify historic media ownership before publishing"
+    }
+  },
+  "metadata": {
+    "title": "知ってる単語なのに訳せない英語3選｜リゼ＆モモ #Shorts",
+    "description": "「買わない」「もっと話して」「休憩して」…その直訳、本当に合ってる？\nリゼとモモの英語直訳トラップ3問。会話の場面ごと覚えよう。\n\n日本語音声：Irodori-TTS（オリジナルキャラクター固定話者）\n英文例文音声：Kokoro-82M (Apache-2.0) https://huggingface.co/hexgrad/Kokoro-82M\nBGM：甘茶の音楽工房「おてんば姫」「日々是好日」 https://amachamusic.chagasi.com/\n語義参考：Cambridge Dictionary（buy / Tell me about it! / Give me a break!）\n例文・キャラクター会話は創作です。\n#ドパ英語 #英語学習 #英会話 #英語クイズ #Shorts"
+  },
+  "rights": {
+    "originalExamples": true,
+    "originalCast": true,
+    "tts": "Irodori synthetic original fixed voices; Kokoro-82M Apache-2.0",
+    "music": "Official Amacha downloaded and credited, commercial video use allowed; raw files not redistributed; no Content ID",
+    "source": "Cambridge dictionary lexical meanings, original examples not copied",
+    "otherAssets": "Existing official hash-verified stock sound/picture sources; see sources.json and cut.json"
+  },
+  "validation": {
+    "ownerRating": "めっちゃいいね",
+    "japaneseLines": 11,
+    "englishLines": 6,
+    "pitchGate": "11/11 pass",
+    "audioUnderstanding": "structural pass; owner approval of exact MP4, not independent ASR",
+    "audioVideoDurationEqual": true,
+    "retention": "unknown"
+  },
+  "futureDirection": "次回から学習外の雑談、生活の出来事、趣味、ささやかな失敗などを入れ、キャラの日常の延長から英語に接続。二人の関係・小さな過去エピソードを維持。内容の理解と学習報酬を犠牲にする尺稼ぎはしない。割合や世界設定は仮説として試作。"
+}

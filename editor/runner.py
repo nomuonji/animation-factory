@@ -14,7 +14,7 @@ def sha(p):
 def run(*args):
     sp.run(args,check=True)
 def download(url,p,page):
-    if not url.startswith(('https://www.aomoya.com/','https://miirriin.com/','https://soundeffect-lab.info/')):
+    if not url.startswith(('https://www.aomoya.com/','https://miirriin.com/','https://soundeffect-lab.info/','https://amachamusic.chagasi.com/')):
         raise ValueError('unapproved source')
     run('curl','-fsSL','--proto','=https','--max-filesize','50000000','--retry','3','--max-time','90','-e',page,url,'-o',p)
 def fetch(job):
@@ -54,14 +54,57 @@ def fetch(job):
         if sha(dest)!=x['sha256']:raise ValueError('source changed: '+key)
         report[key]=x
         save(out/'sources.json',report)
+    # Licensed music is fetched from its official download page, not streamed or redistributed.
+    music_catalog={x['id']:x for x in load(home/'references/HumanBGM.json')['tracks']}
+    external={}
+    for m in job.get('music',[]):
+        key=m['id']
+        if key not in music_catalog or key in external:continue
+        x=music_catalog[key].copy()
+        if not job.get('cast'):raise ValueError('external music requires cast mix')
+        if not re.fullmatch(r'[\w-]+',key):raise ValueError('invalid music ID')
+        page=x['source']
+        listing=work/('music-page-'+key)
+        download(page,listing,page)
+        html=listing.read_text(encoding='utf8',errors='replace')
+        hrefs=re.findall(r'href\s*=\s*["\']([^"\']+)["\']',html,re.I)
+        url=x.pop('download')
+        if url not in [urljoin(page,h) for h in hrefs]:raise ValueError('music download link no longer on official page: '+key)
+        dest=work/('music-'+key)
+        download(url,dest,page)
+        meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',dest]))
+        if not any(a['codec_type']=='audio' and a['codec_name']=='mp3' for a in meta['streams']):raise ValueError('not official MP3')
+        seconds=float(meta['format']['duration'])
+        if abs(seconds-x['expectedSeconds'])>3:raise ValueError('unexpected BGM length')
+        actual=sha(dest)
+        if x.get('sha256') and actual!=x['sha256']:raise ValueError('music changed')
+        x.update(sha256=actual,track='sound',downloaded_seconds=seconds,license='Amacha terms',path=dest.name)
+        external[key]=x
+    save(work/'external-music.json',external)
     if not report:raise ValueError('no real assets')
     with open(os.environ['GITHUB_ENV'],'a') as f:
         print('NARRATE='+('no' if 'video' in job else 'yes'),file=f)
         print('FIXED_CAST='+('yes' if job.get('cast') else 'no'),file=f)
+        print('ENGLISH_READOUT='+('yes' if job.get('englishReadout') else 'no'),file=f)
         if job.get('cast'):
             bank=job['voice']['bankId']
             print('BANK_ARCHIVED='+('yes' if (Path('editor/voice-banks')/bank/'bank.json').is_file() else 'no'),file=f)
+def check_audio_understanding(job):
+    contract=job.get('audioUnderstanding')
+    if not contract or not contract.get('required'):return
+    rows=job['dialogue']
+    last=-1
+    for q in contract['questions']:
+        indices=[q['setupLine'],*q['exampleLines'],q['wrongLine'],q['answerLine']]
+        if indices!=sorted(set(indices)) or indices[0]<=last or indices[-1]>=len(rows):raise ValueError('audio comprehension sequence')
+        if not all(rows[i].get('readout') for i in q['exampleLines']):raise ValueError('missing spoken English example')
+        if any(rows[i].get('readout') for i in (q['setupLine'],q['wrongLine'],q['answerLine'])):raise ValueError('missing Japanese context/answer')
+        if not all(rows[i]['text'].strip() for i in indices):raise ValueError('empty spoken beat')
+        last=indices[-1]
+    save(out/'audio-understanding.json',dict(contract=contract,spoken_lines=[r['text'] for r in rows],note='Structural check only; not ASR or human listening comprehension.'))
+
 def render(job):
+    check_audio_understanding(job)
     sources=load(out/'sources.json')
     if 'video' in job:
         src=Path(job['video']).resolve()
@@ -71,7 +114,7 @@ def render(job):
         save(work/'dialogue.json',job['dialogue'])
         extra=[]
         if job.get('cast'):
-            if job.get('vertical'):raise ValueError('custom cast currently landscape only')
+            if job.get('vertical') and not job.get('shortLayout'):raise ValueError('vertical custom cast requires shortLayout')
             save(work/'cast-job.json',job)
             extra=['--cast-job',str((work/'cast-job.json').resolve())]
         run(sys.executable,home/'scripts/duo.py',work/'dialogue.json',work/'base',*(['--vertical'] if job.get('vertical') else []),*extra)
@@ -86,10 +129,14 @@ def render(job):
             if len(manifest['utterances'])!=len(job['dialogue']):raise ValueError('missing voice manifest rows')
             for i,(u,row) in enumerate(zip(manifest['utterances'],job['dialogue'],strict=True)):
                 role=row['role']
-                if (u['line'],u['role'],u['voice'],u['reference_sha256'])!=(i,role,role,bank['roles'][role]['sha256']):raise ValueError('speaker drift at '+str(i))
+                if row.get('readout'):
+                    e=load(work/'english/manifest.json')['utterances'][str(i)]
+                    if u!=e or e['text']!=row['text'] or e['engine']!='Kokoro-82M':raise ValueError('English take mismatch')
+                elif (u['line'],u['role'],u['voice'],u['reference_sha256'])!=(i,role,role,bank['roles'][role]['sha256']):raise ValueError('speaker drift at '+str(i))
                 if sha(work/'base'/f'{i}.wav')!=u['sha256']:raise ValueError('voice take mismatch')
             shutil.copytree(Path('editor-voice-bank')/job['voice']['bankId'],out/'voice-bank')
             save(out/'voices.json',manifest)
+            if job.get('englishReadout'):shutil.copyfile(work/'english/manifest.json',out/'english-voices.json')
             if job.get('voiceProbe'):
                 shutil.copyfile(work/'base/dialogue.wav',out/'voice-probe.wav')
         lines,times,dur=load(work/'base/timeline.json')
