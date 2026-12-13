@@ -1,0 +1,344 @@
+"""Optional data-driven cast renderer for original long-form dialogue.
+Uses the exact archived transparent character art, licensed music and editor source files.
+"""
+import base64, hashlib, io, math, subprocess as sp, json
+from functools import lru_cache
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+class CastEdit:
+    def __init__(self, job, root, work):
+        self.job,self.root,self.work=job,root,work
+        self.rows=job['dialogue']
+        self.sprites={}
+        for role in ('A','B'):
+            path=(root/job['cast'][role]).resolve()
+            if not path.is_relative_to(root):raise ValueError('cast path')
+            data=base64.b64decode(path.read_text(),validate=True)
+            expected=job['cast']['source'][role]
+            if hashlib.sha1(('blob '+str(len(data))+'\0').encode()+data).hexdigest()!=expected:
+                raise ValueError('cast source blob changed')
+            im=Image.open(io.BytesIO(data)).convert('RGBA')
+            # Remove only the isolated chroma artifact outside the male shoulder.
+            ar=np.array(im); h,w=ar.shape[:2]
+            if role=='B' and expected=='ddd332cd80cc2fb688771bcb86bfdedab4175eb6':
+                yy,xx=np.indices((h,w))
+                bad=(xx>w*.59)&(yy>h*.25)&(yy<h*.33)&(ar[:,:,0]>220)&(ar[:,:,1]<45)&(ar[:,:,2]<45)
+                ar[bad,3]=0
+            self.sprites[role]=Image.fromarray(ar)
+        self.palette=[('#d3bd9c','#514535','#e5d1ac'),('#b9c7ba','#3e5751','#e5ddc2'),('#c6b6a4','#5a4b42','#f0d7a4'),('#b6b8ca','#3a4056','#eee0c4'),('#c7c9ae','#485b48','#eae5d1'),('#bdb1c5','#54425b','#ece0d4'),('#c8c4a8','#565b40','#f2e2ad')]
+        self.pictures={}
+        for k in {c['id'] for c in job['cues']} & {'white','black','blue'}:
+            p=work/('asset-'+k)
+            if k=='blue':
+                a=Image.open(p).convert('RGBA').resize((1280,720),Image.Resampling.LANCZOS)
+                a.putalpha(a.getchannel('A').point(lambda x: int(x*.40)))
+                self.pictures[k]=[a]
+            else:
+                raw=sp.check_output(['ffmpeg','-v','error','-i',str(p),'-t','2','-vf','fps=15,scale=640:360','-f','rawvideo','-pix_fmt','rgb24','-'])
+                frames=np.frombuffer(raw,np.uint8).reshape((-1,360,640,3))
+                imgs=[]
+                for f in frames:
+                    x=f.astype(np.int16)
+                    if k=='white':
+                        alpha=np.clip((x.max(2)-38)*1.15,0,230).astype('uint8')
+                        rgb=np.full_like(f,255)
+                    else:
+                        # Green-screen black lines: green area becomes transparent.
+                        alpha=np.clip((145-(x[:,:,1]-np.maximum(x[:,:,0],x[:,:,2])))*2,0,210).astype('uint8')
+                        rgb=np.zeros_like(f)
+                    imgs.append(Image.fromarray(np.dstack([rgb,alpha]),'RGBA').resize((1280,720),Image.Resampling.BILINEAR))
+                if not imgs: raise ValueError('empty visual '+k)
+                self.pictures[k]=imgs
+    @staticmethod
+    def audio(p,sr):
+        return np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(p),'-ar',str(sr),'-ac','1','-f','f32le','-']),np.float32)
+    def prepare(self,times,dur,n,sr):
+        self.events=[]; self.music_records=[]; self.cue_records=[]
+        audio=np.zeros(n+sr*2,dtype=np.float32)
+        catalog={x['id']:x for x in json.loads((self.root/'catalog/asset-library.json').read_text())['music']}
+        cache={}
+        for i,m in enumerate(self.job.get('music',[])):
+            x=catalog[m['id']];p=self.root/x['path']
+            if x['license']!='CC0-1.0' or hashlib.sha256(p.read_bytes()).hexdigest()!=x['sha256']:raise ValueError('music identity')
+            a=self.audio(p,sr)
+            if not len(a):raise ValueError('empty music')
+            start=0 if i==0 else round(times[m['line']]*sr)
+            end=round(times[self.job['music'][i+1]['line']]*sr) if i+1<len(self.job['music']) else n
+            l=end-start; segment=np.tile(a,math.ceil(l/len(a)))[:l].copy()*10**(m.get('db',-24)/20)
+            fade=min(round(.25*sr),l//2)
+            if fade:segment[:fade]*=np.linspace(0,1,fade);segment[-fade:]*=np.linspace(1,0,fade)
+            # Briefly lower the bed at punchlines and section cuts.
+            for j,row in enumerate(self.rows):
+                if row.get('close') and start<=times[j]*sr<end:
+                    a0=max(0,round(times[j]*sr)-start);a1=min(l,a0+round(dur[j]*sr))
+                    segment[a0:a1]*=.27
+            audio[start:end]+=segment
+            self.music_records.append(dict(id=x['id'],name=x.get('title',x['id']),source=x['source'],terms='CC0-1.0',sha256=x['sha256'],track='sound',method='direct',start=start/sr,end=end/sr))
+        for c in self.job['cues']:
+            j=c['line'];start=times[j]+dur[j]*c.get('fraction',0)+c.get('offset',0)
+            end=min(start+c['length'],n/sr)
+            if not 0<=start<end:raise ValueError('cue outside timeline')
+            k=c['id'];self.cue_records.append(dict(id=k,start=start,end=end,method='direct'))
+            if k in self.pictures:
+                self.events.append((start,end,k))
+            else:
+                if k not in cache:cache[k]=self.audio(self.work/('asset-'+k),sr)
+                a=cache[k][:max(1,round((end-start)*sr))].copy()
+                if not len(a):raise ValueError('empty SFX '+k)
+                fade=min(round(.04*sr),len(a))
+                a[-fade:]*=np.linspace(1,0,fade)
+                at=round(start*sr)
+                audio[at:at+len(a)]+=a*10**(c.get('db',-13)/20)
+        self.events.sort()
+        return audio
+    @staticmethod
+    @lru_cache(maxsize=40)
+    def font(s):
+        return ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',s)
+    def text(self,d,xy,s,size,color,anchor='mm',stroke=0):
+        d.text(xy,s,font=self.font(size),fill=color,anchor=anchor,stroke_width=stroke,stroke_fill='#251e20')
+    @lru_cache(maxsize=48)
+    def sprite(self,role,h,close=False,mouth=0):
+        src=self.sprites[role].copy()
+        # Use the existing mouth pixels, not a replacement character or generic mouth.
+        w,sh=src.size
+        x,y=(.40,.239) if role=='A' else (.50,.231)
+        rx,ry=round(w*.044),round(sh*.014)
+        cx,cy=round(w*x),round(sh*y)
+        if mouth:
+            box=(cx-rx,cy-ry,cx+rx,cy+ry)
+            patch=src.crop(box).resize((2*rx,2*ry+mouth*2),Image.Resampling.BILINEAR)
+            src.paste(patch,(cx-rx,cy-ry-mouth),patch)
+        if close:src=src.crop((0,0,w,round(sh*.44)))
+        return src.resize((round(src.width*h/src.height),h),Image.Resampling.LANCZOS)
+    @lru_cache(maxsize=7)
+    def background(self,chapter):
+        a,b,c=self.palette[(chapter-1)%len(self.palette)]
+        im=Image.new('RGB',(1280,720),a);d=ImageDraw.Draw(im)
+        d.rectangle((0,0,1280,62),fill=b);d.rectangle((0,477,1280,720),fill=b)
+        for x in range(0,1280,42):
+            d.line((x,63,x,477),fill=c,width=1)
+        d.rectangle((0,477,1280,483),fill='#221d1c')
+        return im
+    def draw(self,j,t,u,q,voice_amp):
+        if self.job.get('cognitiveLayout'):
+            return self.draw_cognitive(j,t,u,q,voice_amp)
+        row=self.rows[j];role=row['role'];chapter=row.get('chapter',1)
+        a,b,c=self.palette[(chapter-1)%len(self.palette)]
+        im=self.background(chapter).copy();d=ImageDraw.Draw(im)
+        self.text(d,(30,31),'GANBARU  /  '+str(chapter).zfill(2),24,'#fff4d9','lm')
+        self.text(d,(1250,31),row['chapterTitle'],25,'#fff4d9','rm')
+        close=row.get('close',False)
+        for who,x in [('B',225),('A',1055)]:
+            talking=who==role and q<1
+            if close and who!=role:continue
+            h=(420 if close else 390)+(8 if talking else 0)
+            bob=round(5*math.sin(u*10)) if talking else round(2*math.sin(t*1.7))
+            p=self.sprite(who,h,close, min(3,int(voice_amp*22)) if talking else 0)
+            center=(335 if who=='B' else 945) if close else x
+            y=473-p.height+bob
+            im.paste(p,(center-p.width//2,y),p)
+        d=ImageDraw.Draw(im)
+        center=(920 if role=='B' else 360) if close else 640
+        width=520 if close else 460
+        left,right=center-width//2,center+width//2
+        d.rounded_rectangle((left,108,right,446),18,fill='#27272b',outline='#151518',width=5)
+        d.rounded_rectangle((left+11,119,right-11,435),10,fill='#fff2d4')
+        visual=self.job.get('visuals',{}).get(row.get('visual'))
+        if visual:
+            # Data-backed research cards: figures are exact or explicitly marked illustrations.
+            v=visual
+            mode=v.get('kind','text')
+            ink='#26232c';red='#ad382e';green='#186c68';muted='#655a51'
+            self.text(d,(center,153),v['title'],min(33,int((width-30)/max(1,len(v['title'])))),ink)
+            if mode=='bars':
+                vals=v['values']; labels=v['labels']; displays=v.get('display',[str(x) for x in vals])
+                scale=v.get('scale',max(vals)); span=width-55
+                for i,(label,value,num) in enumerate(zip(labels,vals,displays,strict=True)):
+                    yy=193+i*(60 if len(vals)>2 else 91)
+                    self.text(d,(left+25,yy),label,23,ink,'lm')
+                    self.text(d,(right-25,yy),num,25,ink,'rm')
+                    d.rounded_rectangle((left+25,yy+18,right-25,yy+36),6,fill='#ddcbb0')
+                    progress=min(1,max(.06,u/.38)) if j==0 or self.rows[j-1].get('visual')!=row.get('visual') else 1
+                    ww=max(1,round(span*value/scale*progress))
+                    d.rounded_rectangle((left+25,yy+18,left+25+ww,yy+36),6,fill=red if i%2==0 else green)
+            elif mode=='compare':
+                for i,item in enumerate(v['items']):
+                    yy=225+i*91
+                    d.rounded_rectangle((left+22,yy-40,right-22,yy+39),8,fill=red if i==0 else green)
+                    self.text(d,(center,yy-16),item[0],24,'#fff4da')
+                    self.text(d,(center,yy+12),item[1],min(34,int((width-60)/max(1,len(item[1])))),'#fff4da')
+            elif mode=='number':
+                val=v['number'];self.text(d,(center,250),val,min(100,int((width-30)/max(1,len(val))*.95)),red)
+                for i,txt in enumerate(v.get('lines',[])):
+                    self.text(d,(center,321+i*34),txt,min(27,int((width-30)/max(1,len(txt)))),ink)
+            else:
+                for i,txt in enumerate(v['lines']):
+                    yy=211+i*56
+                    if i==0:d.rounded_rectangle((left+22,yy-23,right-22,yy+23),8,fill='#e9d3b1')
+                    self.text(d,(center,yy),txt,min(32,int((width-52)/max(1,len(txt)))),ink if i==0 else muted)
+            note=v.get('note','')
+            if note:self.text(d,(center,415),note,min(18,int((width-30)/max(1,len(note)))),muted)
+        else:
+            # Each chapter has a physical object, not an identical title card.
+            cx=center; y=223
+            if chapter in (1,6):
+                d.rounded_rectangle((cx-89,y-55,cx+89,y+64),8,fill='#f4e4c4',outline=b,width=4)
+                d.rectangle((cx-89,y-55,cx+89,y-22),fill='#a4423e')
+                for k in range(4):
+                    for l in range(2):
+                        d.rectangle((cx-64+k*43,y-6+l*31,cx-43+k*43,y+14+l*31),fill=b if (k+l+j)%5==0 else '#c4b39b')
+            elif chapter in (2,7):
+                d.rounded_rectangle((cx-85,y-61,cx+85,y+61),6,fill='#e4c99a',outline=b,width=4)
+                for k in range(4):
+                    d.line((cx-63,y-34+k*24,cx+63,y-34+k*24),fill=b,width=3)
+                d.line((cx-65,y+45,cx+35,y-48),fill='#a4423e',width=9)
+            elif chapter==3:
+                d.rectangle((cx-91,y-45,cx+91,y+53),fill='#dac7a4',outline=b,width=4)
+                d.rectangle((cx-105,y-66,cx+105,y-37),fill='#a4423e')
+                self.text(d,(cx,y+4),'準備中',30,b)
+            elif chapter==4:
+                d.rounded_rectangle((cx-47,y-72,cx+47,y+77),13,fill='#292731',outline=b,width=4)
+                d.rectangle((cx-37,y-55,cx+37,y+55),fill='#8f9ca2')
+                for k in range(4):
+                    d.rectangle((cx-30,y-47+k*24,cx+30,y-29+k*24),fill=['#b76e4c','#ece5c7','#3f6268','#8c5263'][(k+j)%4])
+            else:
+                d.ellipse((cx-67,y-67,cx+67,y+67),fill='#e7d0a5',outline=b,width=6)
+                for k in range(12):
+                    ang=k*math.tau/12
+                    d.line((cx+51*math.sin(ang),y-51*math.cos(ang),cx+60*math.sin(ang),y-60*math.cos(ang)),fill=b,width=4)
+                ang=(j*.46+min(u,5)*.1)
+                d.line((cx,y,cx+47*math.sin(ang),y-47*math.cos(ang)),fill='#a4423e',width=7)
+            lines=row['card'].splitlines()
+            for k,s in enumerate(lines):
+                self.text(d,(cx,343+k*36),s,min(30,int((width-28)/max(1,len(s)))),b)
+
+        if row.get('headline'):
+            d.rounded_rectangle((left-10,79,right+10,134),9,fill='#a4423e')
+            self.text(d,(center,106),row['headline'].replace('\n',' '),min(34,int((width-10)/max(1,len(row['headline'])))),'#fff4d9',stroke=1)
+        # Progress within the current chapter advances with the real spoken lines.
+        d.rectangle((30,67,1250,73),fill='#9e8976')
+        d.rectangle((30,67,30+round(1220*(j+min(q,1))/len(self.rows)),73),fill='#a4423e')
+        for start,end,k in self.events:
+            if start<=t<end:
+                frames=self.pictures[k]
+                effect=frames[min(len(frames)-1,int((t-start)*15))] if len(frames)>1 else frames[0]
+                im.paste(effect,(0,0),effect)
+        return im
+
+    def draw_cognitive(self,j,t,u,q,voice_amp):
+        """16:9 editorial composition with a single visual task per beat.
+        The study source and caption bands are never covered by effects.
+        Reveal state is specified by the actual spoken beat, not a timer.
+        """
+        row=self.rows[j];role=row['role'];chapter=row['chapter']
+        v=self.job['visuals'][row['visual']]
+        mode=v.get('kind','text');layout=row.get('layout','board')
+        bg='#151925';ink='#f8f3e4';muted='#b7c1cb';accent='#e9bf59'
+        red='#f27768';teal='#65d9ca'
+        im=Image.new('RGB',(1280,720),bg);d=ImageDraw.Draw(im)
+        def fit(x,y,txt,size,width,col=ink,anchor='mm',minimum=20):
+            txt=str(txt)
+            while size>minimum and self.font(size).getlength(txt)>width:size-=1
+            if self.font(size).getlength(txt)>width:raise ValueError('text overflow '+txt)
+            self.text(d,(x,y),txt,size,col,anchor)
+        def panel(box,color='#252c39',edge='#3e4b5a'):
+            d.rounded_rectangle(box,18,fill=color,outline=edge,width=2)
+        def portrait(who,x,y,h,large=False):
+            p=self.sprite(who,h,large,0)
+            im.paste(p,(x-p.width//2,y-p.height),p)
+        # Constant orientation cue, not a second headline competing with the evidence.
+        d.rectangle((0,0,1280,61),fill='#10131c')
+        fit(27,30,'GANBARU  /  '+str(chapter).zfill(2),23,260,accent,'lm')
+        fit(1250,30,row['chapterTitle'],26,700,ink,'rm')
+        d.rectangle((0,62,1280,68),fill='#303b49')
+        d.rectangle((0,62,round(1280*(j+min(q,1))/len(self.rows)),68),fill=teal if role=='A' else red)
+        # Change shot scale only on a meaningful shift: question, evidence, result, interpretation.
+        if layout=='speaker':
+            panel((26,83,420,492),'#303741')
+            portrait(role,223,494,400,True)
+            left,right=452,1250
+            panel((left,83,right,492))
+        elif layout=='duo':
+            panel((20,85,248,493),'#303741');panel((1032,85,1260,493),'#303741')
+            portrait('B',134,493,375)
+            portrait('A',1146,493,375)
+            left,right=269,1011;panel((left,83,right,492))
+        else:
+            left,right=30,1250
+            panel((left,83,right,492))
+        cx=(left+right)//2;width=right-left
+        fit(cx,124,row.get('visualTitle',v['title']),40,width-45)
+        # Reveal only the specific facts currently being narrated; previous facts remain stable.
+        count=row.get('revealCount',99)
+        if q<row.get('revealAt',0):
+            count=row.get('priorCount',count)
+        if mode=='compare':
+            items=row.get('itemsOverride',v['items'])
+            side_by_side=layout!='speaker'
+            for k,item in enumerate(items):
+                if side_by_side:
+                    l=left+25+k*((width-65)//2+15);r=l+(width-65)//2
+                    top,bottom=173,436
+                else:
+                    l,r=left+22,right-22;top=166+k*134;bottom=top+117
+                revealed=k<count
+                chosen=row.get('focusItem')==k
+                fill=('#55343b' if k==0 else '#164c4b') if revealed else '#202632'
+                d.rounded_rectangle((l,top,r,bottom),16,fill=fill,outline=accent if chosen else '#465467',width=4 if chosen else 2)
+                fit((l+r)//2,top+36,item[0],31,r-l-25,ink if revealed else muted)
+                value=item[1] if revealed else '？'
+                parts=value.split('／') if side_by_side else [value]
+                for ix,part in enumerate(parts):
+                    yy=top+(111+ix*75 if side_by_side else 83)
+                    fit((l+r)//2,yy,part,48 if side_by_side else 34,r-l-28,red if k==0 and chosen else accent if chosen else ink)
+        elif mode=='number':
+            # No numerical answer before it is spoken.
+            val=v['number'] if count>=1 else '？'
+            fit(cx,260,val,152 if layout=='hero' else 110,width-90,accent)
+            for i,txt in enumerate(v.get('lines',[])):
+                if count>=i+2:
+                    fit(cx,370+i*47,txt,34,width-52,ink)
+        elif mode=='bars':
+            vals=v['values'];labels=v['labels'];displays=v.get('display',[str(x) for x in vals]);scale=v.get('scale',max(vals))
+            for k,(label,value,num) in enumerate(zip(labels,vals,displays,strict=True)):
+                yy=186+k*(100 if len(vals)<=2 else 70);l=left+46;r=right-46
+                fit(l,yy,label,31,width*.62,ink,'lm')
+                if k<count:
+                    fit(r,yy,num,35,width*.25,accent,'rm')
+                d.rounded_rectangle((l,yy+24,r,yy+50),9,fill='#46515b')
+                if k<count:
+                    # Animate the actual bar once when a value is first introduced.
+                    introduced=(j==0 or self.rows[j-1].get('visual')!=row['visual'] or self.rows[j-1].get('revealCount',99)<=k)
+                    p=min(1,max(.04,(u-row.get('revealAt',0)*max(.001,u/max(q,.001)))/.38)) if introduced else 1
+                    ww=max(1,round((r-l)*value/scale*p))
+                    d.rounded_rectangle((l,yy+24,l+ww,yy+50),9,fill=red if k==0 else teal)
+        else:
+            lines=v['lines']
+            for k,txt in enumerate(lines):
+                yy=190+k*87
+                if k>=count:
+                    continue
+                if k==row.get('focusItem',min(count-1,len(lines)-1)):
+                    d.rounded_rectangle((left+26,yy-31,right-26,yy+31),12,fill='#36404e')
+                fit(cx,yy,txt,40 if layout!='speaker' else 34,width-70,ink)
+        note=v.get('note','')
+        if note:fit(cx,467,note,22,width-45,muted)
+        # Effects occupy the editorial field, not the numbers, source line or subtitles.
+        for start,end,k in self.events:
+            if start<=t<end:
+                frames=self.pictures[k]
+                effect=frames[min(len(frames)-1,int((t-start)*15))] if len(frames)>1 else frames[0]
+                # Actual distributed asset, with central information masked out.
+                for box in ((0,69,1280,83),(0,83,20,493),(1260,83,1280,493),(0,493,1280,535)):
+                    patch=effect.crop(box)
+                    im.paste(patch,(box[0],box[1]),patch)
+        d=ImageDraw.Draw(im)
+        # Compact on-screen role cue for fullscreen evidence shots.
+        d.rectangle((0,493,1280,535),fill='#10131c')
+        d.ellipse((24,507,38,521),fill=teal if role=='A' else red)
+        fit(49,514,'女性ホスト' if role=='A' else '男性ホスト',21,260,muted,'lm')
+        fit(1254,514,row.get('beatLabel',''),21,630,muted,'rm')
+        return im

@@ -1,98 +1,4517 @@
 {
-  "vertical": true,
+  "vertical": false,
+  "cast": {
+    "A": "editor/cast/ganbaru-A.webp.b64",
+    "B": "editor/cast/ganbaru-B.webp.b64",
+    "source": {
+      "A": "a9329bc033c62cc04fe42344c057937d99ce661a",
+      "B": "acca2f39dd35c7cc0c23a50202e805f8987d98e0"
+    }
+  },
+  "title": "なぜ人は、自分が損してでも他人を引きずり下ろすのか",
+  "promise": "実際の研究を通じて、相対的な順位・公平性・嫉妬・集団間の差・SNS反応という別々の報酬を見分ける。",
+  "channel": "ganbaru",
   "dialogue": [
     {
-      "role": "A",
-      "text": "会議が半分になったよ。",
-      "headline": "働き方改革",
-      "hit": "up",
-      "purpose": "改善を予告"
-    },
-    {
       "role": "B",
-      "text": "どうやったの？",
-      "gap": 0.3,
-      "purpose": "方法を尋ねる"
-    },
-    {
-      "role": "A",
-      "text": "前半と後半に分けた。",
-      "before": "前半と…",
-      "reveal": 0.5,
-      "quiet": true,
-      "gap": 0.35,
-      "purpose": "半分の意味を反転"
-    },
-    {
-      "role": "B",
-      "text": "増えてるじゃん！",
-      "headline": "２本立て",
+      "text": "同僚の給料が、自分より高いとします。",
+      "caption": "同僚の給料が、\n自分より高いとします。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "実験：あなたなら？",
+      "visual": "hook",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
       "close": true,
-      "gap": 0.65,
-      "purpose": "回数が増えたと指摘"
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "千円払うと、同僚は五千円失う。あなたなら払いますか。",
+      "caption": "千円払うと、同僚は五千円失う。\nあなたなら払いますか。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "実験：あなたなら？",
+      "visual": "hook",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 1.2,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.38
+    },
+    {
+      "role": "B",
+      "text": "実際のお金で、似た選択を試した経済学の研究があります。",
+      "caption": "実際のお金で、似た選択を\n試した経済学の研究があります。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "結果は、六十二パーセントが他人の金を減らしました。",
+      "caption": "結果は、六十二パーセントが\n他人の金を減らしました。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "実際に選んだ人",
+      "visual": "sixty",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "hero",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 0,
+      "revealAt": 0.33,
+      "before": "実験の結果は…",
+      "reveal": 0.33
+    },
+    {
+      "role": "B",
+      "text": "しかも、そのお金は自分に入らない。",
+      "caption": "しかも、\nそのお金は自分に入らない。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "実際に選んだ人",
+      "visual": "sixty",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "hero",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "ただし、六割が悪人という意味ではありません。",
+      "caption": "ただし、六割が\n悪人という意味ではありません。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "自分も損をする。でも、相手との差は縮まる。",
+      "caption": "自分も損をする。でも、\n相手との差は縮まる。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": true,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "豊かになることと、上に立つことは違うんです。",
+      "caption": "豊かになることと、\n上に立つことは違うんです。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "それを確かめるため、二つの世界を比べてみます。",
+      "caption": "それを確かめるため、\n二つの世界を比べてみます。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "物価は同じ。どちらの世界に住みたいですか。",
+      "caption": "物価は同じ。\nどちらの世界に住みたいですか。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "世界Ａ。あなたの年収は五万ドル。",
+      "caption": "世界Ａ。あなたの年収は五万ドル。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.48,
+      "focusItem": 0,
+      "itemsOverride": [
+        [
+          "世界A",
+          "自分５万／周囲？"
+        ],
+        [
+          "世界B",
+          "自分10万／周囲20万"
+        ]
+      ]
+    },
+    {
+      "role": "B",
+      "text": "周囲の平均年収は二万五千ドル。",
+      "caption": "周囲の平均年収は二万五千ドル。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "focusItem": 0
+    },
+    {
+      "role": "A",
+      "text": "世界Ｂ。あなたの年収は十万ドル。",
+      "caption": "世界Ｂ。あなたの年収は十万ドル。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5,
+      "focusItem": 1,
+      "itemsOverride": [
+        [
+          "世界A",
+          "自分５万／周囲２.５万"
+        ],
+        [
+          "世界B",
+          "自分10万／周囲？"
+        ]
+      ]
+    },
+    {
+      "role": "A",
+      "text": "周囲は二十万ドルです。",
+      "caption": "周囲は二十万ドルです。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "focusItem": 1
+    },
+    {
+      "role": "B",
+      "text": "世界Ｂに行けば、自分の買える物は増える。",
+      "caption": "世界Ｂに行けば、\n自分の買える物は増える。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "自分の年収（ドル）",
+      "visual": "income2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "家賃も食費も同じ。実質的に二倍です。",
+      "caption": "家賃も食費も同じ。\n実質的に二倍です。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "自分の年収（ドル）",
+      "visual": "income2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "ただし、自分が周囲より金持ちなのは世界Ａ。",
+      "caption": "ただし、自分が\n周囲より金持ちなのは世界Ａ。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "focusItem": 0
+    },
+    {
+      "role": "A",
+      "text": "あなたなら、どっち？",
+      "caption": "あなたなら、どっち？",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "相対的な順位を選ぶ",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 1.2,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "ハーバード公衆衛生大学院で、実際に聞いたんです。",
+      "caption": "ハーバード公衆衛生大学院で、\n実際に聞いたんです。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "相対的な順位を選ぶ",
+      "visual": "half",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "hero",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0,
+      "visualTitle": "何人が世界Aを選んだ？"
+    },
+    {
+      "role": "A",
+      "text": "調査対象は、教員や学生など二百五十七人。",
+      "caption": "調査対象は、\n教員や学生など二百五十七人。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "相対的な順位を選ぶ",
+      "visual": "half",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "hero",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0,
+      "visualTitle": "何人が世界Aを選んだ？"
+    },
+    {
+      "role": "B",
+      "text": "およそ半数が、所得の少ない世界を選びました。",
+      "caption": "およそ半数が、\n所得の少ない世界を選びました。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "相対的な順位を選ぶ",
+      "visual": "half",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "hero",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 3,
+      "priorCount": 0,
+      "revealAt": 0.4,
+      "before": "選んだ人は…",
+      "reveal": 0.4
+    },
+    {
+      "role": "A",
+      "text": "あくまで仮想の選択。現実の給料ではありません。",
+      "caption": "あくまで仮想の選択。\n現実の給料ではありません。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "相対的な順位を選ぶ",
+      "visual": "half",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "この調査から、日本人全体の割合は分かりません。",
+      "caption": "この調査から、\n日本人全体の割合は分かりません。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "相対的な順位を選ぶ",
+      "visual": "half",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "でも、年収を休暇に置き換えると、答えが変わる。",
+      "caption": "でも、年収を休暇に置き換えると、\n答えが変わる。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "休暇ならどうする？",
+      "visual": "holiday",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0,
+      "visualTitle": "所得ではなく休暇なら？"
+    },
+    {
+      "role": "B",
+      "text": "世界Ａは、あなたの休みが二週間、周囲は一週間。",
+      "caption": "世界Ａは、あなたの休みが二週間、\n周囲は一週間。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "休暇ならどうする？",
+      "visual": "holiday",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.5,
+      "focusItem": 0
+    },
+    {
+      "role": "A",
+      "text": "世界Ｂは、あなたが四週間、周囲は八週間です。",
+      "caption": "世界Ｂは、あなたが四週間、\n周囲は八週間です。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "休暇ならどうする？",
+      "visual": "holiday",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5,
+      "focusItem": 1
+    },
+    {
+      "role": "B",
+      "text": "では、今度はどっちを選びますか。",
+      "caption": "では、今度はどっちを選びますか。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "休暇ならどうする？",
+      "visual": "holiday",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 1.2,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "休暇は、相対的な順位よりも多く取れる方が好まれた。",
+      "caption": "休暇は、相対的な順位よりも\n多く取れる方が好まれた。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "休暇は違う",
+      "visual": "holiday2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 3,
+      "priorCount": 0,
+      "revealAt": 0.45
+    },
+    {
+      "role": "B",
+      "text": "年収と休暇で、同じようには答えなかったんです。",
+      "caption": "年収と休暇で、\n同じようには答えなかったんです。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "休暇は違う",
+      "visual": "holiday2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "比較がすべてを支配するわけではないということ。",
+      "caption": "比較がすべてを支配するわけでは\nないということ。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "休暇は違う",
+      "visual": "holiday2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "お金のように比較されやすいものもあるんです。",
+      "caption": "お金のように\n比較されやすいものもあるんです。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "休暇は違う",
+      "visual": "holiday2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "ただし、順位で現実の機会が変わることもある。",
+      "caption": "ただし、順位で現実の機会が\n変わることもある。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "見栄だけが理由とは限りません。",
+      "caption": "見栄だけが理由とは限りません。",
+      "chapter": 2,
+      "chapterTitle": "年収が半分でもいい",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "同僚の給料を知るだけで、仕事への不満は増えるのか。",
+      "caption": "同僚の給料を知るだけで、\n仕事への不満は増えるのか。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "職場の給与公開",
+      "visual": "salary",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "二千十二年に発表された、カリフォルニア大学の研究。",
+      "caption": "二千十二年に発表された、\nカリフォルニア大学の研究。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "職場の給与公開",
+      "visual": "salary",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "研究者は、職員の給与情報が載ったサイトに注目した。",
+      "caption": "研究者は、職員の給与情報が\n載ったサイトに注目した。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "職場の給与公開",
+      "visual": "salary",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5
+    },
+    {
+      "role": "A",
+      "text": "無作為に選んだ一部の職員に、そのサイトを知らせました。",
+      "caption": "無作為に選んだ一部の職員に、\nそのサイトを知らせました。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "職場の給与公開",
+      "visual": "salary",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "知らせるだけ。給料を増減させる実験ではありません。",
+      "caption": "知らせるだけ。給料を\n増減させる実験ではありません。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "職場の給与公開",
+      "visual": "salary",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 2,
+      "revealAt": 0.4
+    },
+    {
+      "role": "A",
+      "text": "サイトを見る人の割合は、情報を知らせると約二倍に。",
+      "caption": "サイトを見る人の割合は、\n情報を知らせると約二倍に。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "職場の給与公開",
+      "visual": "salary",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "新しく見た人の多くが、同じ部署の同僚の給料を調べた。",
+      "caption": "新しく見た人の多くが、\n同じ部署の同僚の給料を調べた。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "職場の給与公開",
+      "visual": "salary",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "遠くの億万長者ではなく、一緒に働く相手です。",
+      "caption": "遠くの億万長者ではなく、\n一緒に働く相手です。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "比較相手の距離",
+      "visual": "near",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "さて、給料が高い人と低い人は、どう変わった？",
+      "caption": "さて、給料が高い人と低い人は、\nどう変わった？",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "給与中央値と満足度",
+      "visual": "salary2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0,
+      "visualTitle": "給与の上・下で結果は？"
+    },
+    {
+      "role": "A",
+      "text": "給与が比較対象の中央値より下の人は、不満が増えた。",
+      "caption": "給与が比較対象の中央値より\n下の人は、不満が増えた。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "給与中央値と満足度",
+      "visual": "salary2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.5,
+      "focusItem": 0
+    },
+    {
+      "role": "B",
+      "text": "上の人の満足度は、有意には増えなかった。",
+      "caption": "上の人の満足度は、\n有意には増えなかった。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "給与中央値と満足度",
+      "visual": "salary2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5,
+      "focusItem": 1
+    },
+    {
+      "role": "A",
+      "text": "比較は、嬉しさと不満を同じ量だけ生むわけではない。",
+      "caption": "比較は、嬉しさと不満を\n同じ量だけ生むわけではない。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "給与中央値と満足度",
+      "visual": "salary2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "しかし、給料の不満が全部嫉妬だと考えるのも間違いです。",
+      "caption": "しかし、給料の不満が全部嫉妬だと\n考えるのも間違いです。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "待遇の不公平を知り、正当に改善を求める場合もある。",
+      "caption": "待遇の不公平を知り、\n正当に改善を求める場合もある。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "自分の利益を増やそうとするのと、他人を落とすのは別です。",
+      "caption": "自分の利益を増やそうとするのと、\n他人を落とすのは別です。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "別の研究では、近隣住民の所得と幸福度も調べています。",
+      "caption": "別の研究では、近隣住民の所得と\n幸福度も調べています。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "近所の人の所得",
+      "visual": "neighbor",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "二千五年のラットマーの研究です。",
+      "caption": "二千五年のラットマーの研究です。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "近所の人の所得",
+      "visual": "neighbor",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "自分の所得などが同じだと考えて比べると。",
+      "caption": "自分の所得などが\n同じだと考えて比べると。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "近所の人の所得",
+      "visual": "neighbor",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5
+    },
+    {
+      "role": "B",
+      "text": "近所の人の所得が高いほど、幸福度が低い傾向でした。",
+      "caption": "近所の人の所得が高いほど、\n幸福度が低い傾向でした。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "近所の人の所得",
+      "visual": "neighbor",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 3,
+      "priorCount": 2,
+      "revealAt": 0.5
+    },
+    {
+      "role": "A",
+      "text": "ただし観察研究なので、全ての原因を比較だと断定できません。",
+      "caption": "ただし観察研究なので、全ての\n原因を比較だと断定できません。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "近所の人の所得",
+      "visual": "neighbor",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "ここまでは、他人の成功を知るだけの話。",
+      "caption": "ここまでは、\n他人の成功を知るだけの話。",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "では、その成功を消せるとしたら？",
+      "caption": "では、その成功を消せるとしたら？",
+      "chapter": 3,
+      "chapterTitle": "給料は同じなのに不満になる",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "冒頭の実験に戻りましょう。",
+      "caption": "冒頭の実験に戻りましょう。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "二千一年の、ジッゾとオズワルドの研究です。",
+      "caption": "二千一年の、\nジッゾとオズワルドの研究です。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "参加者には、実際のお金が関わる選択が用意されました。",
+      "caption": "参加者には、実際のお金が\n関わる選択が用意されました。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "他の人のお金を減らすことができる。",
+      "caption": "他の人のお金を\n減らすことができる。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.55
+    },
+    {
+      "role": "B",
+      "text": "でもそのためには、自分のお金も支払う。",
+      "caption": "でもそのためには、\n自分のお金も支払う。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5
+    },
+    {
+      "role": "A",
+      "text": "自分の受け取る金額が増える取引ではないんです。",
+      "caption": "自分の受け取る金額が\n増える取引ではないんです。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "研究者はこれを、お金を燃やすと呼びました。",
+      "caption": "研究者はこれを、\nお金を燃やすと呼びました。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "大学の発表によると、六十二パーセントが実行。",
+      "caption": "大学の発表によると、\n六十二パーセントが実行。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "他人の金を減らした割合",
+      "visual": "burn2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 0,
+      "revealAt": 0.4,
+      "before": "実際に払った割合は…",
+      "reveal": 0.4
+    },
+    {
+      "role": "B",
+      "text": "相手の財産や順位と、減らす金額にも関連があった。",
+      "caption": "相手の財産や順位と、\n減らす金額にも関連があった。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "他人の金を減らした割合",
+      "visual": "burn2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "ただ、なぜ払ったのか。理由は一つではありません。",
+      "caption": "ただ、なぜ払ったのか。\n理由は一つではありません。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0,
+      "visualTitle": "どうして払ったのか？"
+    },
+    {
+      "role": "B",
+      "text": "相手の取り分が正当かどうかも、関係していました。",
+      "caption": "相手の取り分が正当かどうかも、\n関係していました。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 0,
+      "revealAt": 0.55
+    },
+    {
+      "role": "A",
+      "text": "相手が不当に得をしたと思えば、減らしたくなる。",
+      "caption": "相手が不当に得をしたと思えば、\n減らしたくなる。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "不公平が嫌なのか、自分より上なのが嫌なのか。",
+      "caption": "不公平が嫌なのか、\n自分より上なのが嫌なのか。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "外から見れば、同じお金を減らす行動になる。",
+      "caption": "外から見れば、\n同じお金を減らす行動になる。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "同じ行動でも、理由は外からは分かりません。",
+      "caption": "同じ行動でも、\n理由は外からは分かりません。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "だから、相手の失敗を喜んだだけで人格を判定できません。",
+      "caption": "だから、相手の失敗を喜んだだけで\n人格を判定できません。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "自分の正義感だけを理由と決めつけることもできない。",
+      "caption": "自分の正義感だけを理由と\n決めつけることもできない。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "そこで羨ましさを、二種類に分けて調べた研究があります。",
+      "caption": "そこで羨ましさを、二種類に\n分けて調べた研究があります。",
+      "chapter": 4,
+      "chapterTitle": "他人の金を燃やす",
+      "card": "羨ましさの２方向",
+      "visual": "envy",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "二千九年、ファン・デ・フェンらの研究。",
+      "caption": "二千九年、\nファン・デ・フェンらの研究。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "羨ましさの２方向",
+      "visual": "envy",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "他人の幸運を見て苦しくなる。その先の行動に注目した。",
+      "caption": "他人の幸運を見て苦しくなる。\nその先の行動に注目した。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "羨ましさの２方向",
+      "visual": "envy",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "羨ましい。だから、自分も追いつきたい。",
+      "caption": "羨ましい。だから、\n自分も追いつきたい。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "羨ましさの２方向",
+      "visual": "envy",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.5,
+      "focusItem": 0
+    },
+    {
+      "role": "A",
+      "text": "もう一つは、あいつに落ちてきてほしい。",
+      "caption": "もう一つは、\nあいつに落ちてきてほしい。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "羨ましさの２方向",
+      "visual": "envy",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.45,
+      "focusItem": 1
+    },
+    {
+      "role": "B",
+      "text": "同じ羨ましさから、反対の行動が生まれるんです。",
+      "caption": "同じ羨ましさから、\n反対の行動が生まれるんです。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "羨ましさの２方向",
+      "visual": "envy",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "研究ではオランダ、アメリカ、スペインの体験を検討した。",
+      "caption": "研究ではオランダ、アメリカ、\nスペインの体験を検討した。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "羨ましさの２方向",
+      "visual": "envy",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "二つの異なる体験が、それぞれの文化で確認された。",
+      "caption": "二つの異なる体験が、\nそれぞれの文化で確認された。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "羨ましさの２方向",
+      "visual": "envy",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "人を羨むこと自体が、他人を傷つけることではありません。",
+      "caption": "人を羨むこと自体が、他人を\n傷つけることではありません。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "羨ましさの２方向",
+      "visual": "envy",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "ところで、なぜ相手によって嫉妬の強さが違うのか。",
+      "caption": "ところで、なぜ相手によって\n嫉妬の強さが違うのか。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "比較相手の距離",
+      "visual": "near",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "興味のない分野の天才と、同じ職場のライバル。",
+      "caption": "興味のない分野の天才と、\n同じ職場のライバル。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "比較相手の距離",
+      "visual": "near",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5
+    },
+    {
+      "role": "B",
+      "text": "どちらの成功の方が、気になりますか。",
+      "caption": "どちらの成功の方が、\n気になりますか。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "比較相手の距離",
+      "visual": "near",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 1.2,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "二千九年、高橋英彦らは、嫉妬を脳画像でも調べました。",
+      "caption": "二千九年、高橋英彦らは、\n嫉妬を脳画像でも調べました。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "２つの反応",
+      "visual": "brain",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "自分に関係のある特徴で優れた人に、嫉妬が生まれやすい。",
+      "caption": "自分に関係のある特徴で\n優れた人に、嫉妬が生まれやすい。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "比較相手の距離",
+      "visual": "near",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 3,
+      "priorCount": 2,
+      "revealAt": 0.5
+    },
+    {
+      "role": "A",
+      "text": "そのような相手の不運を知った時の反応も調べた。",
+      "caption": "そのような相手の不運を\n知った時の反応も調べた。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "２つの反応",
+      "visual": "brain",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.5
+    },
+    {
+      "role": "B",
+      "text": "相手の不運を喜ぶ感情は、シャーデンフロイデと呼ばれます。",
+      "caption": "相手の不運を喜ぶ感情は、\nシャーデンフロイデと呼ばれます。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "２つの反応",
+      "visual": "brain",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5
+    },
+    {
+      "role": "A",
+      "text": "嫉妬と不運への喜びに関連する脳活動が見られた。",
+      "caption": "嫉妬と不運への喜びに\n関連する脳活動が見られた。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "２つの反応",
+      "visual": "brain",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "ただし、脳画像だけで一人の隠れた本音を読めるわけではない。",
+      "caption": "ただし、脳画像だけで一人の隠れ\nた本音を読めるわけではない。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "２つの反応",
+      "visual": "brain",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "自分に重要な比較がある。それは一つの手掛かりです。",
+      "caption": "自分に重要な比較がある。\nそれは一つの手掛かりです。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "比較相手の距離",
+      "visual": "near",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "この比較は、個人の順位だけで終わりません。",
+      "caption": "この比較は、\n個人の順位だけで終わりません。",
+      "chapter": 5,
+      "chapterTitle": "嫉妬には二つの方向がある",
+      "card": "集団に分けるだけ",
+      "visual": "group",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "次は、千九百七十一年のタジフェルらの集団研究。",
+      "caption": "次は、千九百七十一年の\nタジフェルらの集団研究。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "集団に分けるだけ",
+      "visual": "group",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "元から敵対しているわけではない人たちを、集団に分けます。",
+      "caption": "元から敵対しているわけでは\nない人たちを、集団に分けます。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "集団に分けるだけ",
+      "visual": "group",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5
+    },
+    {
+      "role": "A",
+      "text": "分類に大きな意味がなくても、自分の側を優遇する傾向が出た。",
+      "caption": "分類に大きな意味がなくても、\n自分の側を優遇する傾向が出た。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "集団に分けるだけ",
+      "visual": "group",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": true,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 2,
+      "revealAt": 0.5
+    },
+    {
+      "role": "B",
+      "text": "味方が得することと、敵に勝つこと。どっちを選ぶ？",
+      "caption": "味方が得することと、\n敵に勝つこと。どっちを選ぶ？",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "配分のジレンマ",
+      "visual": "group2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "数字は、仕組みを説明するための例です。",
+      "caption": "数字は、\n仕組みを説明するための例です。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "配分のジレンマ",
+      "visual": "group2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "案一。味方に十点、相手に八点。",
+      "caption": "案一。味方に十点、相手に八点。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "配分のジレンマ",
+      "visual": "group2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.5,
+      "focusItem": 0
+    },
+    {
+      "role": "A",
+      "text": "案二。味方に七点、相手に一点。",
+      "caption": "案二。味方に七点、相手に一点。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "配分のジレンマ",
+      "visual": "group2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5,
+      "focusItem": 1
+    },
+    {
+      "role": "B",
+      "text": "味方の取り分を最大にするなら、案一。",
+      "caption": "味方の取り分を最大にするなら、\n案一。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "配分のジレンマ",
+      "visual": "group2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "focusItem": 0
+    },
+    {
+      "role": "A",
+      "text": "相手との差を最大にするなら、案二。",
+      "caption": "相手との差を最大にするなら、\n案二。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "差だけ見ると？（模式）",
+      "visual": "group3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "focusItem": 1
+    },
+    {
+      "role": "B",
+      "text": "案二では、味方も三点損をしている。",
+      "caption": "案二では、\n味方も三点損をしている。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "差だけ見ると？（模式）",
+      "visual": "group3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "実験では、集団間の差を最大にする方向が強く現れた。",
+      "caption": "実験では、集団間の差を\n最大にする方向が強く現れた。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "差だけ見ると？（模式）",
+      "visual": "group3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "他の利益を犠牲にしても、差を広げる選択があったんです。",
+      "caption": "他の利益を犠牲にしても、\n差を広げる選択があったんです。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "差だけ見ると？（模式）",
+      "visual": "group3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "ただ、これは歴史的な実験の条件下での結果。",
+      "caption": "ただ、これは\n歴史的な実験の条件下での結果。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "集団に分けるだけ",
+      "visual": "group",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "全ての集団や対立が、同じ原因で起こるとは言えません。",
+      "caption": "全ての集団や対立が、\n同じ原因で起こるとは言えません。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "集団に分けるだけ",
+      "visual": "group",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "それでも、味方が得することと、味方が勝つことは違う。",
+      "caption": "それでも、味方が得することと、\n味方が勝つことは違う。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "差だけ見ると？（模式）",
+      "visual": "group3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "そして現代には、賛同や勝ち負けが数字で見える場所がある。",
+      "caption": "そして現代には、賛同や勝ち負けが\n数字で見える場所がある。",
+      "chapter": 6,
+      "chapterTitle": "味方まで損させる勝ち方",
+      "card": "SNSの研究規模",
+      "visual": "outrage3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "ＳＮＳ。批判をすると、いいねが付くことがあります。",
+      "caption": "ＳＮＳ。批判をすると、\nいいねが付くことがあります。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "反応が次の言葉を変える",
+      "visual": "outrage3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "二千二十一年、ブレイディらは道徳的な怒りの表明を研究。",
+      "caption": "二千二十一年、ブレイディらは\n道徳的な怒りの表明を研究。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "SNSの研究規模",
+      "visual": "outrage",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "hero",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "当時のツイッター、七千三百三十一人の投稿履歴。",
+      "caption": "当時のツイッター、\n七千三百三十一人の投稿履歴。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "SNSの研究規模",
+      "visual": "outrage",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "hero",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    },
+    {
+      "role": "B",
+      "text": "合計、およそ千二百七十万件のツイートです。",
+      "caption": "合計、およそ千二百七十\n万件のツイートです。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "SNSの研究規模",
+      "visual": "outrage",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "hero",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 3,
+      "priorCount": 0,
+      "revealAt": 0.5,
+      "before": "ツイート総数は…",
+      "reveal": 0.5
+    },
+    {
+      "role": "A",
+      "text": "それに加えて、二百四十人を対象とした二つの行動実験。",
+      "caption": "それに加えて、二百四十人を\n対象とした二つの行動実験。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "追加の行動実験",
+      "visual": "outrage2",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "hero",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 0,
+      "revealAt": 0.45
+    },
+    {
+      "role": "B",
+      "text": "怒りを表明した後に肯定的な反応を受けると。",
+      "caption": "怒りを表明した後に\n肯定的な反応を受けると。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "反応が次の言葉を変える",
+      "visual": "outrage3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.5
+    },
+    {
+      "role": "A",
+      "text": "次の怒りの表明が増えやすくなる結果でした。",
+      "caption": "次の怒りの表明が\n増えやすくなる結果でした。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "反応が次の言葉を変える",
+      "visual": "outrage3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 3,
+      "priorCount": 2,
+      "revealAt": 0.5
+    },
+    {
+      "role": "B",
+      "text": "もう一つ、周囲の人たちの表現の仕方も影響する。",
+      "caption": "もう一つ、周囲の人たち\nの表現の仕方も影響する。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "周囲の空気も影響する",
+      "visual": "norm",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "何をどう表現するのが、その場で普通なのかを学ぶんです。",
+      "caption": "何をどう表現するのが、\nその場で普通なのかを学ぶんです。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "周囲の空気も影響する",
+      "visual": "norm",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 1,
+      "revealAt": 0.5
+    },
+    {
+      "role": "B",
+      "text": "ここで測られたのは、主に怒りの表明。",
+      "caption": "ここで測られたのは、\n主に怒りの表明。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "反応が次の言葉を変える",
+      "visual": "outrage3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "心の中で本当に怒っているかと、同じではありません。",
+      "caption": "心の中で本当に怒っているかと、\n同じではありません。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "反応が次の言葉を変える",
+      "visual": "outrage3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "正当な批判も、社会を改善するための怒りも存在する。",
+      "caption": "正当な批判も、社会を\n改善するための怒りも存在する。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "ただし、反応の数字が次の表現に関係するなら。",
+      "caption": "ただし、反応の数字が\n次の表現に関係するなら。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "反応が次の言葉を変える",
+      "visual": "outrage3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "批判には、問題を改善する以外の報酬も生まれ得る。",
+      "caption": "批判には、問題を\n改善する以外の報酬も生まれ得る。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "反応が次の言葉を変える",
+      "visual": "outrage3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "それが、自分の順位なのか、仲間の支持なのか。",
+      "caption": "それが、自分の順位なのか、\n仲間の支持なのか。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "最初の実験と同じで、行動だけからは断定できません。",
+      "caption": "最初の実験と同じで、\n行動だけからは断定できません。",
+      "chapter": 7,
+      "chapterTitle": "正義にも点数が付く",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "最初の二つの世界を思い出してください。",
+      "caption": "最初の二つの世界を\n思い出してください。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "所得を二倍にするか、周囲より上にいるか。",
+      "caption": "所得を二倍にするか、\n周囲より上にいるか。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "他人のお金を消す実験では、自分も払っていました。",
+      "caption": "他人のお金を消す実験では、\n自分も払っていました。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "集団実験では、味方の利益と相手との差が別でした。",
+      "caption": "集団実験では、味方の利益と\n相手との差が別でした。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "差だけ見ると？（模式）",
+      "visual": "group3",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "羨ましいと思って、自分が前進することもある。",
+      "caption": "羨ましいと思って、\n自分が前進することもある。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "羨ましさの２方向",
+      "visual": "envy",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "相手が不当に得た利益を問題にすることもある。",
+      "caption": "相手が不当に得た利益を\n問題にすることもある。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "だから人間の本性は悪だ、とまとめる必要はありません。",
+      "caption": "だから人間の本性は悪だ、\nとまとめる必要はありません。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "相手が失敗した時、自分は何を得たんでしょう。",
+      "caption": "相手が失敗した時、\n自分は何を得たんでしょう。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "最後の問い",
+      "visual": "end",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0,
+      "visualTitle": "何を得た？"
+    },
+    {
+      "role": "A",
+      "text": "生活が良くなった？不公平が解消された？",
+      "caption": "生活が良くなった？\n不公平が解消された？",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "最後の問い",
+      "visual": "end",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.5
+    },
+    {
+      "role": "B",
+      "text": "それとも、相手が落ちて、順位だけが変わった？",
+      "caption": "それとも、相手が落ちて、\n順位だけが変わった？",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "最後の問い",
+      "visual": "end",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.45
+    },
+    {
+      "role": "A",
+      "text": "その違いを考えると、自分の感情も少し違って見える。",
+      "caption": "その違いを考えると、\n自分の感情も少し違って見える。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "最後の問い",
+      "visual": "end",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "人は、自分の利益と、他人との比較を見ています。",
+      "caption": "人は、自分の利益と、\n他人との比較を見ています。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "ただし、何を比べるかは状況によって変わる。",
+      "caption": "ただし、何を比べるかは\n状況によって変わる。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "あなたなら最初の二つの世界、どちらを選びますか。",
+      "caption": "あなたなら最初の二つの世界、\nどちらを選びますか。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。",
+      "holdCaption": true,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "今回の研究出典は、概要欄にまとめます。",
+      "caption": "今回の研究出典は、\n概要欄にまとめます。",
+      "chapter": 8,
+      "chapterTitle": "何が得られたのか",
+      "card": "出典・音声",
+      "visual": "credits",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": true,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0
     }
   ],
   "cues": [
     {
+      "id": "white",
+      "line": 0,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
       "id": "a0",
       "line": 0,
-      "offset": -0.22,
-      "length": 0.6
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
     },
     {
-      "id": "blue",
-      "line": 0,
-      "length": 0.54
-    },
-    {
-      "id": "a130",
-      "line": 0,
-      "offset": 0.58,
-      "length": 0.43
+      "id": "a94",
+      "line": 1,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
     },
     {
       "id": "a22",
-      "line": 1,
-      "length": 0.4
+      "line": 2,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
     },
     {
-      "id": "a24",
+      "id": "white",
       "line": 2,
-      "length": 0.48
-    },
-    {
-      "id": "black",
-      "line": 2,
-      "fraction": 0.5,
-      "length": 0.72
-    },
-    {
-      "id": "a53",
-      "line": 2,
-      "fraction": 0.5,
-      "length": 0.4
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
     },
     {
       "id": "white",
       "line": 3,
-      "length": 0.86
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
     },
     {
-      "id": "shake",
+      "id": "a53",
       "line": 3,
-      "length": 0.3
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
     },
     {
-      "id": "a134",
+      "id": "a130",
       "line": 3,
-      "length": 0.34
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
     },
     {
-      "id": "a122",
-      "line": 3,
-      "offset": 0.53,
-      "length": 0.75
+      "id": "a118",
+      "line": 4,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 5,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 5,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "black",
+      "line": 6,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 6,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a107",
+      "line": 7,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 8,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a26",
+      "line": 8,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a0",
+      "line": 9,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 10,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 11,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 12,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 13,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 14,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 14,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 15,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 16,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 16,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a6",
+      "line": 17,
+      "fraction": 0,
+      "length": 0.85,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 17,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a31",
+      "line": 18,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 19,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 20,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 20,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 21,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 22,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 23,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a26",
+      "line": 23,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 24,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 25,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a94",
+      "line": 26,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 27,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a96",
+      "line": 27,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 28,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 29,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 30,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 31,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 31,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a120",
+      "line": 32,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 33,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a26",
+      "line": 33,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a31",
+      "line": 34,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 35,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 36,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 37,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 38,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 38,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 39,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 40,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 40,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a6",
+      "line": 41,
+      "fraction": 0,
+      "length": 0.85,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 41,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "black",
+      "line": 42,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 42,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 43,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 44,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 45,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 45,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 46,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 47,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 47,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 48,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a26",
+      "line": 48,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a31",
+      "line": 49,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 50,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 51,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 52,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 53,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 53,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "black",
+      "line": 54,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a6",
+      "line": 54,
+      "fraction": 0,
+      "length": 0.85,
+      "db": -15
+    },
+    {
+      "id": "a0",
+      "line": 55,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a31",
+      "line": 56,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 57,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 58,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "black",
+      "line": 59,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 59,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 60,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 61,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 62,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 62,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 63,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 64,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 64,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 65,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 66,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "black",
+      "line": 67,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 67,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 68,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 69,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 70,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 71,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 72,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a26",
+      "line": 72,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a31",
+      "line": 73,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 74,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a107",
+      "line": 75,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "black",
+      "line": 76,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 76,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 77,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 78,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 79,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 80,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a94",
+      "line": 81,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 81,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 82,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 83,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 84,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a26",
+      "line": 84,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 85,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 85,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 86,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 86,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 87,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a31",
+      "line": 88,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 89,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 90,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 90,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 91,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a26",
+      "line": 91,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a31",
+      "line": 92,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 93,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 94,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a94",
+      "line": 95,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 95,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 96,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 97,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 98,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 99,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 100,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 100,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "black",
+      "line": 101,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 101,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 102,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a96",
+      "line": 102,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 103,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 104,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 104,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 105,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 106,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 106,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 107,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a26",
+      "line": 107,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 108,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 108,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a31",
+      "line": 109,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 109,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 110,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 111,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 111,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 112,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 112,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 113,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 113,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 114,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 114,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 115,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 115,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 116,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 117,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 117,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 118,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 119,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 119,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 120,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 120,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 121,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 122,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 122,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 123,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 123,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 124,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a26",
+      "line": 124,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 125,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 126,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 126,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 127,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 127,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 128,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 128,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 129,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 129,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 130,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a94",
+      "line": 131,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 131,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 132,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "black",
+      "line": 133,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 133,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 134,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 135,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 135,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 136,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 137,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a130",
+      "line": 137,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a96",
+      "line": 138,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 138,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
     }
   ],
-  "promise": "会議をどうやって半分にした？"
+  "music": [
+    {
+      "id": "strange-music",
+      "line": 0,
+      "db": -25
+    },
+    {
+      "id": "jazz-rusted-maid",
+      "line": 9,
+      "db": -25
+    },
+    {
+      "id": "waiting-lounge",
+      "line": 33,
+      "db": -25
+    },
+    {
+      "id": "tension-build",
+      "line": 55,
+      "db": -25
+    },
+    {
+      "id": "lofi-loop-scoop",
+      "line": 73,
+      "db": -25
+    },
+    {
+      "id": "battle-music-loop",
+      "line": 92,
+      "db": -25
+    },
+    {
+      "id": "strange-music",
+      "line": 108,
+      "db": -25
+    },
+    {
+      "id": "safe-space-loop",
+      "line": 124,
+      "db": -25
+    }
+  ],
+  "fiction": false,
+  "audienceModel": {
+    "refs": [
+      {
+        "id": "daishu-consumer",
+        "version": "1.7",
+        "revision": 8
+      },
+      {
+        "id": "gomi-consumer",
+        "version": "0.17",
+        "revision": 16
+      },
+      {
+        "id": "reply-crowd-consumer",
+        "version": "0.3",
+        "revision": 3
+      }
+    ],
+    "role": "仮説レンズ。研究結果や視聴者実測と区別"
+  },
+  "voice": {
+    "engine": "irodori",
+    "bankId": "ganbaru-original-duo-v1",
+    "roles": {
+      "A": {
+        "caption": "20代の日本語を話す女性。芯のある中低音、少しハスキーで知的、落ち着いて明瞭、自然な会話声。既存の人物やキャラクターの模倣ではない。",
+        "seed": 42,
+        "referenceText": "ちょっと待って。数字だけ見るとそう思うよね。でも、本当にそれで説明できるのかな。次の結果を見てみよう。"
+      },
+      "B": {
+        "caption": "20代後半の日本語を話す男性。やや低めでざらっとした明るい声、自然な話し方、皮肉っぽいが聞き取りやすい。既存の人物やキャラクターの模倣ではない。",
+        "seed": 17,
+        "referenceText": "なるほど、そういうことか。最初は得だと思っていたんだけど、よく考えると変な話だな。じゃあ、次はどうなるんだろう。"
+      }
+    }
+  },
+  "voiceProbe": true,
+  "sources": [
+    {
+      "id": "solnick",
+      "url": "https://doi.org/10.1016/S0167-2681(98)00089-4",
+      "fulltext": "https://studylib.net/doc/18244695/is-more-always-better%3F--a-survey-on-positional-concerns",
+      "limits": "257 faculty/staff/students; hypothetical; sample not population"
+    },
+    {
+      "id": "zizzo",
+      "url": "https://ideas.repec.org/a/adr/anecst/y2001i63-64p39-65.html",
+      "resultSource": "https://www.eurekalert.org/news-releases/649129",
+      "limits": "62% per university release; fairness/deservingness not all envy"
+    },
+    {
+      "id": "card",
+      "url": "https://doi.org/10.1257/aer.102.6.2981",
+      "resultSource": "https://www.nber.org/digest/mar11/peer-salaries-and-job-satisfaction",
+      "limits": "randomized information, asymmetric satisfaction response; not salary manipulation"
+    },
+    {
+      "id": "luttmer",
+      "url": "https://doi.org/10.1093/qje/120.3.963",
+      "limits": "observational association; no universal causal claim"
+    },
+    {
+      "id": "envy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19485619/",
+      "limits": "experiential studies, not diagnosis"
+    },
+    {
+      "id": "takahashi",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19213918/",
+      "limits": "fMRI association; no individual mind reading"
+    },
+    {
+      "id": "tajfel",
+      "url": "https://doi.org/10.1002/ejsp.2420010202",
+      "limits": "historical laboratory context; examples marked illustrative"
+    },
+    {
+      "id": "brady",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34389534/",
+      "limits": "expression not inner emotion; observations and experiments distinct"
+    }
+  ],
+  "visuals": {
+    "hook": {
+      "kind": "compare",
+      "title": "あなたなら、お金を払う？",
+      "items": [
+        [
+          "何もしない",
+          "自分も相手も維持"
+        ],
+        [
+          "自腹で１千円払う",
+          "相手は５千円失う"
+        ]
+      ],
+      "note": "理解用の仮想例・実験の実額ではない"
+    },
+    "sixty": {
+      "kind": "number",
+      "title": "実際に選んだ人",
+      "number": "62%",
+      "lines": [
+        "自分の金を使い",
+        "他人の取り分を減らした"
+      ],
+      "note": "Warwick 大学発表 (2002)"
+    },
+    "rank": {
+      "kind": "text",
+      "title": "得をする方法は２つ？",
+      "lines": [
+        "自分が上がる",
+        "相手が下がる",
+        "順位は同じでも結果が違う"
+      ],
+      "note": "概念図"
+    },
+    "income": {
+      "kind": "compare",
+      "title": "どちらに住みたい？",
+      "items": [
+        [
+          "世界A",
+          "自分５万／周囲２.５万"
+        ],
+        [
+          "世界B",
+          "自分10万／周囲20万"
+        ]
+      ],
+      "note": "ドル・物価は同じ／Solnick & Hemenway"
+    },
+    "income2": {
+      "kind": "bars",
+      "title": "自分の年収（ドル）",
+      "labels": [
+        "世界A",
+        "世界B"
+      ],
+      "values": [
+        5,
+        10
+      ],
+      "display": [
+        "５万",
+        "10万"
+      ],
+      "scale": 10,
+      "note": "元調査の金額"
+    },
+    "half": {
+      "kind": "number",
+      "title": "相対的な順位を選ぶ",
+      "number": "約50%",
+      "lines": [
+        "所得が半分でも",
+        "周囲より高い順位を選択"
+      ],
+      "note": "Solnick & Hemenway (1998)"
+    },
+    "holiday": {
+      "kind": "compare",
+      "title": "休暇ならどうする？",
+      "items": [
+        [
+          "世界A",
+          "自分２週／周囲１週"
+        ],
+        [
+          "世界B",
+          "自分４週／周囲８週"
+        ]
+      ],
+      "note": "同じ調査の別設問"
+    },
+    "holiday2": {
+      "kind": "text",
+      "title": "休暇は違う",
+      "lines": [
+        "所得：順位への関心が強い",
+        "休暇：自分の量を重視",
+        "比較の強さは対象による"
+      ],
+      "note": "Solnick & Hemenway (1998)"
+    },
+    "salary": {
+      "kind": "text",
+      "title": "職場の給与公開",
+      "lines": [
+        "給料そのものは変わらない",
+        "同僚の給料を知る",
+        "満足度はどうなる？"
+      ],
+      "note": "Card et al. (2012)"
+    },
+    "salary2": {
+      "kind": "compare",
+      "title": "給与中央値と満足度",
+      "items": [
+        [
+          "中央値より下",
+          "不満が増える"
+        ],
+        [
+          "中央値より上",
+          "満足度の上昇なし"
+        ]
+      ],
+      "note": "Card et al. (2012)"
+    },
+    "neighbor": {
+      "kind": "text",
+      "title": "近所の人の所得",
+      "lines": [
+        "自分の所得を統計的に調整",
+        "近隣の所得が高い",
+        "幸福度が低い傾向"
+      ],
+      "note": "Luttmer (2005)・観察研究"
+    },
+    "burn": {
+      "kind": "compare",
+      "title": "現金を使う実験",
+      "items": [
+        [
+          "自分",
+          "支払いで残金が減る"
+        ],
+        [
+          "他人",
+          "取り分を消される"
+        ]
+      ],
+      "note": "Zizzo & Oswald (2001)"
+    },
+    "burn2": {
+      "kind": "bars",
+      "title": "他人の金を減らした割合",
+      "labels": [
+        "選択した",
+        "それ以外"
+      ],
+      "values": [
+        62,
+        38
+      ],
+      "display": [
+        "62%",
+        "38%"
+      ],
+      "scale": 100,
+      "note": "大学発表・単一実験の結果"
+    },
+    "fair": {
+      "kind": "compare",
+      "title": "同じ行為、別の理由",
+      "items": [
+        [
+          "嫉妬",
+          "相手が上なのが嫌"
+        ],
+        [
+          "公平性",
+          "不当な取り分だと思う"
+        ]
+      ],
+      "note": "動機の区別を示す概念図"
+    },
+    "envy": {
+      "kind": "compare",
+      "title": "羨ましさの２方向",
+      "items": [
+        [
+          "上がりたい",
+          "自分の位置を改善"
+        ],
+        [
+          "下げたい",
+          "他人の位置を悪化"
+        ]
+      ],
+      "note": "van de Ven et al. (2009)"
+    },
+    "near": {
+      "kind": "text",
+      "title": "比較相手の距離",
+      "lines": [
+        "自分に重要な領域",
+        "自分に関係の深い相手",
+        "嫉妬が強まり得る"
+      ],
+      "note": "Takahashi et al. (2009)"
+    },
+    "brain": {
+      "kind": "compare",
+      "title": "２つの反応",
+      "items": [
+        [
+          "他人の成功",
+          "嫉妬との関連"
+        ],
+        [
+          "その人の不運",
+          "快の反応との関連"
+        ]
+      ],
+      "note": "Takahashi et al. (2009)・fMRI"
+    },
+    "group": {
+      "kind": "text",
+      "title": "集団に分けるだけ",
+      "lines": [
+        "些細な分類で２集団",
+        "本物の報酬を配分",
+        "自分側を優遇する傾向"
+      ],
+      "note": "Tajfel et al. (1971)"
+    },
+    "group2": {
+      "kind": "compare",
+      "title": "配分のジレンマ",
+      "items": [
+        [
+          "案１",
+          "味方10／相手８"
+        ],
+        [
+          "案２",
+          "味方７／相手１"
+        ]
+      ],
+      "note": "理解用の例・原論文の配分表ではない"
+    },
+    "group3": {
+      "kind": "bars",
+      "title": "差だけ見ると？（模式）",
+      "labels": [
+        "案１の差",
+        "案２の差"
+      ],
+      "values": [
+        2,
+        6
+      ],
+      "display": [
+        "２",
+        "６"
+      ],
+      "scale": 6,
+      "note": "理解用の数値例"
+    },
+    "outrage": {
+      "kind": "number",
+      "title": "SNSの研究規模",
+      "number": "1270万",
+      "lines": [
+        "ツイートを分析",
+        "7331人・観察研究２件"
+      ],
+      "note": "Brady et al. (2021)"
+    },
+    "outrage2": {
+      "kind": "number",
+      "title": "追加の行動実験",
+      "number": "240人",
+      "lines": [
+        "実験２件",
+        "反応と表明の関係を調査"
+      ],
+      "note": "Brady et al. (2021)"
+    },
+    "outrage3": {
+      "kind": "text",
+      "title": "反応が次の言葉を変える",
+      "lines": [
+        "怒りを表明",
+        "肯定的な反応が返る",
+        "次の表明が増えやすい"
+      ],
+      "note": "Brady et al. (2021)"
+    },
+    "norm": {
+      "kind": "text",
+      "title": "周囲の空気も影響する",
+      "lines": [
+        "何を怒るべきか",
+        "どう表現すべきか",
+        "仲間の規範から学ぶ"
+      ],
+      "note": "Brady et al. (2021)"
+    },
+    "end": {
+      "kind": "compare",
+      "title": "最後の問い",
+      "items": [
+        [
+          "相手の失敗",
+          "自分の生活は変わった？"
+        ],
+        [
+          "自分の前進",
+          "何を得た？"
+        ]
+      ],
+      "note": "番組からの問い"
+    },
+    "credits": {
+      "kind": "text",
+      "title": "出典・音声",
+      "lines": [
+        "研究出典は概要欄",
+        "音声：Irodori-TTS",
+        "オリジナル合成話者"
+      ],
+      "note": "音声の参照はオリジナル合成音声"
+    }
+  },
+  "credits": [
+    "音声：Irodori-TTS v5-Small-MF",
+    "話者：オリジナル合成音声（固定参照）"
+  ],
+  "publicationGate": "No publication. Listen to synthetic reference voices and cross-utterance identity; review source claims, captions, phone legibility, shot pacing, asset rights, and owner feedback.",
+  "cognitiveLayout": true,
+  "editorialRules": {
+    "format": "one question > concrete conditions > choice/prediction > observed result > meaning & limits > next question",
+    "captions": "word-boundary weighted wrapping; intentional thinking pauses; same color for main subtitle; fixed role color strip",
+    "visual": "question comparison full frame, numeric result hero, data bars, host explanation, duo connective shots; result reveal linked to spoken beat; actual sources remain legible",
+    "verification": "render and inspect screen/layout, listen against references, viewer retention is unmeasured"
+  }
 }
