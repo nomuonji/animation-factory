@@ -82,3 +82,6 @@ Choose from human editing references in .claude/skills/youtube-duo-edit/referenc
 ## Ganbaru approved reference
 
 For evidence-led dialogue with stable original Irodori voices, consult `editor/ganbaru-approved.md`. Use archived voice references, visible foreground effects, active-speaker motion, and short probes before full render. Keep prototype jobs out of the default job.json.
+
+## 長編・ショート共通の採用済み知見（2026-12-13）
+制作前に [共通動画制作契約](docs/video-cross-format-method.md) を参照する。Ganbaruとドパ英語で得た音声単独理解、固定話者の品質管理、キャラ関係、画面重心、実素材・BGM、短い代表場面検証を形式に合わせて適用する。個別エンジンの未実装部分・全尺未検収は契約に明記。

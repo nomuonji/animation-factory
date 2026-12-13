@@ -20,3 +20,6 @@ Chat は台本と演出指定を GitHub に書き、GitHub Actions の Editor re
 ## 固定キャラ・研究ベース長編の再利用
 
 [Ganbaru V4基準と資産](ganbaru-approved.md)、[短尺job見本](ganbaru-v4-reference.json) を参照。従来の非castジョブは互換経路を残すが、新しい固定キャラは voice.engine=irodori のバンク指定が必須。アーカイブ済みのvoice.ggufは設計モデルを再取得せず使用。試作は prototype を指定し、最大60秒・18台詞・350文字の上限を先に検査する。全尺は完成工程に限る。
+
+## 長編・ショート共通の採用済み知見（2026-12-13）
+制作前に [共通動画制作契約](../docs/video-cross-format-method.md) を参照する。Ganbaruとドパ英語で得た音声単独理解、固定話者の品質管理、キャラ関係、画面重心、実素材・BGM、短い代表場面検証を形式に合わせて適用する。個別エンジンの未実装部分・全尺未検収は契約に明記。
