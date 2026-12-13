@@ -29,7 +29,38 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "pair",
+      "illustrationText": [
+        "判断を求めるエレン"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "こういう場面って、友情の大切さを教えるでしょ。",
+      "caption": "こういう場面って、\n友情の大切さを教えるでしょ。",
+      "chapter": 1,
+      "chapterTitle": "リヴァイはなぜ答えなかったのか",
+      "card": "俺にはわからない",
+      "visual": "choice",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "pair",
+      "illustrationText": [
+        "判断を求めるエレン"
+      ]
     },
     {
       "role": "A",
@@ -48,7 +79,13 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "B",
@@ -67,7 +104,13 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "fork",
+      "illustrationText": [
+        "二つの選択肢"
+      ]
     },
     {
       "role": "B",
@@ -86,7 +129,63 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "fork",
+      "illustrationText": [
+        "二つの選択肢"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "ここは巨大な敵から逃げている場面。",
+      "caption": "ここは巨大な敵から\n逃げている場面。",
+      "chapter": 1,
+      "chapterTitle": "リヴァイはなぜ答えなかったのか",
+      "card": "俺にはわからない",
+      "visual": "choice",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "fork",
+      "illustrationText": [
+        "二つの選択肢"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "一人の判断が、仲間の命にも関わる。",
+      "caption": "一人の判断が、\n仲間の命にも関わる。",
+      "chapter": 1,
+      "chapterTitle": "リヴァイはなぜ答えなかったのか",
+      "card": "俺にはわからない",
+      "visual": "choice",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "fork",
+      "illustrationText": [
+        "二つの選択肢"
+      ]
     },
     {
       "role": "A",
@@ -105,7 +204,13 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "pair",
+      "illustrationText": [
+        "判断を求めるエレン"
+      ]
     },
     {
       "role": "A",
@@ -118,13 +223,19 @@
       "purpose": "理解の反転",
       "gap": 0.52,
       "close": true,
-      "layout": "speaker",
+      "layout": "board",
       "beatLabel": "ここがポイント",
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "B",
@@ -143,7 +254,38 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "しかも、彼は仲間を信じるなとも言わない。",
+      "caption": "しかも、\n彼は仲間を信じるなとも言わない。",
+      "chapter": 1,
+      "chapterTitle": "リヴァイはなぜ答えなかったのか",
+      "card": "俺にはわからない",
+      "visual": "choice",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "A",
@@ -162,7 +304,34 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": ""
+    },
+    {
+      "role": "A",
+      "text": "経験を積めば、結果が分かるとは限らない。",
+      "caption": "経験を積めば、\n結果が分かるとは限らない。",
+      "chapter": 1,
+      "chapterTitle": "リヴァイはなぜ答えなかったのか",
+      "card": "俺にはわからない",
+      "visual": "choice",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "B",
@@ -173,7 +342,7 @@
       "card": "俺にはわからない",
       "visual": "choice",
       "purpose": "回収",
-      "gap": 0.48,
+      "gap": 0.65,
       "close": false,
       "layout": "duo",
       "beatLabel": "次の問い",
@@ -181,7 +350,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない"
     },
     {
       "role": "A",
@@ -200,7 +371,13 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない",
+      "illustration": "eren",
+      "illustrationText": [
+        "選択を迫られる人物"
+      ]
     },
     {
       "role": "A",
@@ -213,13 +390,44 @@
       "purpose": "理解の反転",
       "gap": 0.52,
       "close": true,
-      "layout": "speaker",
+      "layout": "board",
       "beatLabel": "ここがポイント",
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない",
+      "illustration": "unknown",
+      "illustrationText": [
+        "もう一方は未観測"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "信じたからこそ、こんな結末になったのか。",
+      "caption": "信じたからこそ、\nこんな結末になったのか。",
+      "chapter": 1,
+      "chapterTitle": "リヴァイはなぜ答えなかったのか",
+      "card": "その後、何が起きた？",
+      "visual": "result",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない",
+      "illustration": "unknown",
+      "illustrationText": [
+        "もう一方は未観測"
+      ]
     },
     {
       "role": "B",
@@ -238,7 +446,13 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 2,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない",
+      "illustration": "unknown",
+      "illustrationText": [
+        "もう一方は未観測"
+      ]
     },
     {
       "role": "A",
@@ -257,7 +471,38 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない",
+      "illustration": "unknown",
+      "illustrationText": [
+        "もう一方は未観測"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "その場合、エレンまで失った可能性もある。",
+      "caption": "その場合、\nエレンまで失った可能性もある。",
+      "chapter": 1,
+      "chapterTitle": "リヴァイはなぜ答えなかったのか",
+      "card": "その後、何が起きた？",
+      "visual": "result",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない",
+      "illustration": "unknown",
+      "illustrationText": [
+        "もう一方は未観測"
+      ]
     },
     {
       "role": "B",
@@ -276,7 +521,9 @@
       "holdCaption": true,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない"
     },
     {
       "role": "A",
@@ -289,13 +536,44 @@
       "purpose": "理解の反転",
       "gap": 0.52,
       "close": true,
-      "layout": "speaker",
+      "layout": "board",
       "beatLabel": "ここがポイント",
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない",
+      "illustration": "unknown",
+      "illustrationText": [
+        "もう一方は未観測"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "選ばれなかった道は、観測できない。",
+      "caption": "選ばれなかった道は、\n観測できない。",
+      "chapter": 1,
+      "chapterTitle": "リヴァイはなぜ答えなかったのか",
+      "card": "その後、何が起きた？",
+      "visual": "result",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない",
+      "illustration": "unknown",
+      "illustrationText": [
+        "もう一方は未観測"
+      ]
     },
     {
       "role": "B",
@@ -314,7 +592,30 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "未来の保証はない"
+    },
+    {
+      "role": "A",
+      "text": "結果を知ることと、比較できることは別なんだ。",
+      "caption": "結果を知ることと、\n比較できることは別なんだ。",
+      "chapter": 1,
+      "chapterTitle": "リヴァイはなぜ答えなかったのか",
+      "card": "その後、何が起きた？",
+      "visual": "result",
+      "purpose": "補足・理解の定着",
+      "gap": 0.65,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "リヴァイはなぜ答えない？",
+      "takeaway": "選ばなかった未来は不明"
     },
     {
       "role": "A",
@@ -333,7 +634,9 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "選ばなかった未来は不明"
     },
     {
       "role": "A",
@@ -352,7 +655,13 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "選ばなかった未来は不明",
+      "illustration": "exam",
+      "illustrationText": [
+        "答えは先にある"
+      ]
     },
     {
       "role": "B",
@@ -371,7 +680,38 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "選ばなかった未来は不明",
+      "illustration": "exam",
+      "illustrationText": [
+        "答えは先にある"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "知らないだけで、答えは先に決まっている。",
+      "caption": "知らないだけで、\n答えは先に決まっている。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "同じ「わからない」でも違う",
+      "visual": "exam",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "選ばなかった未来は不明",
+      "illustration": "exam",
+      "illustrationText": [
+        "答えは先にある"
+      ]
     },
     {
       "role": "A",
@@ -390,7 +730,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "選ばなかった未来は不明"
     },
     {
       "role": "B",
@@ -409,7 +751,30 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "選ばなかった未来は不明"
+    },
+    {
+      "role": "B",
+      "text": "でも、未来を予知できれば解決するのかな。",
+      "caption": "でも、未来を予知でき\nれば解決するのかな。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "同じ「わからない」でも違う",
+      "visual": "exam",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "選ばなかった未来は不明"
     },
     {
       "role": "A",
@@ -428,7 +793,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "選ばなかった未来は不明"
     },
     {
       "role": "A",
@@ -447,7 +814,30 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "選ばなかった未来は不明"
+    },
+    {
+      "role": "A",
+      "text": "予測の問題だけではない、ということ。",
+      "caption": "予測の問題だけではない、\nということ。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "同じ「わからない」でも違う",
+      "visual": "exam",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "選ばなかった未来は不明"
     },
     {
       "role": "B",
@@ -458,7 +848,7 @@
       "card": "同じ「わからない」でも違う",
       "visual": "exam",
       "purpose": "回収",
-      "gap": 0.48,
+      "gap": 0.65,
       "close": false,
       "layout": "duo",
       "beatLabel": "次の問い",
@@ -466,7 +856,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別"
     },
     {
       "role": "A",
@@ -485,7 +877,13 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別",
+      "illustration": "message",
+      "illustrationText": [
+        "絶対に忘れない"
+      ]
     },
     {
       "role": "A",
@@ -504,7 +902,38 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別",
+      "illustration": "message",
+      "illustrationText": [
+        "絶対に忘れない"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "文字だけを見れば、好意か敵意か決まらない。",
+      "caption": "文字だけを見れば、\n好意か敵意か決まらない。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "意味が逆転する一言",
+      "visual": "letter",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別",
+      "illustration": "message",
+      "illustrationText": [
+        "絶対に忘れない"
+      ]
     },
     {
       "role": "B",
@@ -523,7 +952,13 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別",
+      "illustration": "message",
+      "illustrationText": [
+        "絶対に忘れない"
+      ]
     },
     {
       "role": "A",
@@ -542,7 +977,13 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別",
+      "illustration": "thanks",
+      "illustrationText": [
+        "ありがとう"
+      ]
     },
     {
       "role": "B",
@@ -561,7 +1002,38 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別",
+      "illustration": "thanks",
+      "illustrationText": [
+        "ありがとう"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "同じ言葉のまま、次の一言を変えてみよう。",
+      "caption": "同じ言葉のまま、\n次の一言を変えてみよう。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "意味が逆転する一言",
+      "visual": "letter",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別",
+      "illustration": "message",
+      "illustrationText": [
+        "絶対に忘れない"
+      ]
     },
     {
       "role": "A",
@@ -574,13 +1046,19 @@
       "purpose": "理解の反転",
       "gap": 0.52,
       "close": true,
-      "layout": "speaker",
+      "layout": "board",
       "beatLabel": "ここがポイント",
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 2,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別",
+      "illustration": "debt",
+      "illustrationText": [
+        "貸した金、返せ"
+      ]
     },
     {
       "role": "B",
@@ -599,7 +1077,38 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別",
+      "illustration": "debt",
+      "illustrationText": [
+        "貸した金、返せ"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "さっきまで感動してた自分が恥ずかしい。",
+      "caption": "さっきまで感動してた\n自分が恥ずかしい。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "意味が逆転する一言",
+      "visual": "letter",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別",
+      "illustration": "debt",
+      "illustrationText": [
+        "貸した金、返せ"
+      ]
     },
     {
       "role": "A",
@@ -618,7 +1127,9 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別"
     },
     {
       "role": "B",
@@ -637,7 +1148,30 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "予測と意味は別"
+    },
+    {
+      "role": "A",
+      "text": "後の言葉が、前の言葉の読み方を決めた。",
+      "caption": "後の言葉が、\n前の言葉の読み方を決めた。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "意味が逆転する一言",
+      "visual": "letter",
+      "purpose": "補足・理解の定着",
+      "gap": 0.65,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "後の言葉で意味が変わる"
     },
     {
       "role": "A",
@@ -656,7 +1190,13 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる",
+      "illustration": "rejection",
+      "illustrationText": [
+        "当時は失敗に見える"
+      ]
     },
     {
       "role": "A",
@@ -675,7 +1215,38 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる",
+      "illustration": "rejection",
+      "illustrationText": [
+        "当時は失敗に見える"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "その日の自分には、不合格は失敗でしかない。",
+      "caption": "その日の自分には、\n不合格は失敗でしかない。",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は未来で変わる",
+      "card": "同じ不合格、二つの未来",
+      "visual": "university",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる",
+      "illustration": "rejection",
+      "illustrationText": [
+        "当時は失敗に見える"
+      ]
     },
     {
       "role": "B",
@@ -694,7 +1265,13 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる",
+      "illustration": "rejection",
+      "illustrationText": [
+        "当時は失敗に見える"
+      ]
     },
     {
       "role": "A",
@@ -713,7 +1290,13 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる",
+      "illustration": "hope",
+      "illustrationText": [
+        "あの時があったから"
+      ]
     },
     {
       "role": "B",
@@ -732,7 +1315,38 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる",
+      "illustration": "hope",
+      "illustrationText": [
+        "あの時があったから"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "当時は失敗だと思っていたのにね。",
+      "caption": "当時は失敗だと思っていたのにね。",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は未来で変わる",
+      "card": "同じ不合格、二つの未来",
+      "visual": "university",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる",
+      "illustration": "hope",
+      "illustrationText": [
+        "あの時があったから"
+      ]
     },
     {
       "role": "A",
@@ -751,7 +1365,13 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる",
+      "illustration": "regret",
+      "illustrationText": [
+        "あの時さえなければ"
+      ]
     },
     {
       "role": "B",
@@ -770,7 +1390,38 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる",
+      "illustration": "regret",
+      "illustrationText": [
+        "あの時さえなければ"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "同じ不合格に、まるで逆の意味が生まれる。",
+      "caption": "同じ不合格に、\nまるで逆の意味が生まれる。",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は未来で変わる",
+      "card": "同じ不合格、二つの未来",
+      "visual": "university",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる",
+      "illustration": "regret",
+      "illustrationText": [
+        "あの時さえなければ"
+      ]
     },
     {
       "role": "A",
@@ -789,7 +1440,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる"
     },
     {
       "role": "B",
@@ -808,7 +1461,30 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "後の言葉で意味が変わる"
+    },
+    {
+      "role": "A",
+      "text": "しかも、その意味が次の選択にも影響する。",
+      "caption": "しかも、\nその意味が次の選択にも影響する。",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は未来で変わる",
+      "card": "同じ不合格、二つの未来",
+      "visual": "university",
+      "purpose": "補足・理解の定着",
+      "gap": 0.65,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別"
     },
     {
       "role": "A",
@@ -827,7 +1503,9 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別"
     },
     {
       "role": "B",
@@ -846,7 +1524,9 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別"
     },
     {
       "role": "A",
@@ -865,7 +1545,63 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別",
+      "illustration": "lacan",
+      "illustrationText": [
+        "言葉の意味の成立"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "ジャック・ラカン。フランスの精神分析家。",
+      "caption": "ジャック・ラカン。\nフランスの精神分析家。",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は未来で変わる",
+      "card": "遡及性：未来から過去へ",
+      "visual": "retro",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別",
+      "illustration": "lacan",
+      "illustrationText": [
+        "言葉の意味の成立"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "後の言葉が、先の言葉の意味を留める。",
+      "caption": "後の言葉が、\n先の言葉の意味を留める。",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は未来で変わる",
+      "card": "遡及性：未来から過去へ",
+      "visual": "retro",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別",
+      "illustration": "lacan",
+      "illustrationText": [
+        "言葉の意味の成立"
+      ]
     },
     {
       "role": "A",
@@ -884,7 +1620,63 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別",
+      "illustration": "freud",
+      "illustrationText": [
+        "後の経験と過去"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "精神分析を始めた、フロイトの考えにも通じる。",
+      "caption": "精神分析を始めた、\nフロイトの考えにも通じる。",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は未来で変わる",
+      "card": "遡及性：未来から過去へ",
+      "visual": "retro",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別",
+      "illustration": "freud",
+      "illustrationText": [
+        "後の経験と過去"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "後の経験で、昔の記憶の意味が変わる。",
+      "caption": "後の経験で、\n昔の記憶の意味が変わる。",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は未来で変わる",
+      "card": "遡及性：未来から過去へ",
+      "visual": "retro",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別",
+      "illustration": "freud",
+      "illustrationText": [
+        "後の経験と過去"
+      ]
     },
     {
       "role": "B",
@@ -903,7 +1695,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別"
     },
     {
       "role": "A",
@@ -922,7 +1716,30 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 2,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別"
+    },
+    {
+      "role": "B",
+      "text": "過去の事実と、過去が今に持つ意味は別だ。",
+      "caption": "過去の事実と、\n過去が今に持つ意味は別だ。",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は未来で変わる",
+      "card": "遡及性：未来から過去へ",
+      "visual": "retro",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別"
     },
     {
       "role": "B",
@@ -941,7 +1758,38 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "ただ、決断の話にはもう一つ段階がある。",
+      "caption": "ただ、\n決断の話にはもう一つ段階がある。",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は未来で変わる",
+      "card": "遡及性：未来から過去へ",
+      "visual": "retro",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "事実と意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "A",
@@ -952,15 +1800,21 @@
       "card": "遡及性：未来から過去へ",
       "visual": "retro",
       "purpose": "回収",
-      "gap": 0.48,
+      "gap": 0.65,
       "close": false,
-      "layout": "duo",
+      "layout": "board",
       "beatLabel": "次の問い",
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "過去の意味は変わる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "zizek",
+      "illustrationText": [
+        "ヘーゲルとラカンを読む"
+      ]
     },
     {
       "role": "B",
@@ -979,7 +1833,63 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "train",
+      "illustrationText": [
+        "出会いは偶然"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "ここから登場するのが、スラヴォイ・ジジェク。",
+      "caption": "ここから登場するのが、\nスラヴォイ・ジジェク。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "運命はいつ生まれた？",
+      "visual": "fate",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "zizek",
+      "illustrationText": [
+        "ヘーゲルとラカンを読む"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "ヘーゲルとラカンを結びつけて読む現代の思想家。",
+      "caption": "ヘーゲルとラカンを結びつ\nけて読む現代の思想家。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "運命はいつ生まれた？",
+      "visual": "fate",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "zizek",
+      "illustrationText": [
+        "ヘーゲルとラカンを読む"
+      ]
     },
     {
       "role": "A",
@@ -998,7 +1908,13 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "train",
+      "illustrationText": [
+        "出会いは偶然"
+      ]
     },
     {
       "role": "B",
@@ -1017,7 +1933,38 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "train",
+      "illustrationText": [
+        "出会いは偶然"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "出会った瞬間には、特別な意味もなかった。",
+      "caption": "出会った瞬間には、\n特別な意味もなかった。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "運命はいつ生まれた？",
+      "visual": "fate",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "train",
+      "illustrationText": [
+        "出会いは偶然"
+      ]
     },
     {
       "role": "A",
@@ -1036,7 +1983,13 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "rings",
+      "illustrationText": [
+        "後から運命と呼ぶ"
+      ]
     },
     {
       "role": "A",
@@ -1055,7 +2008,38 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 2,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "rings",
+      "illustrationText": [
+        "後から運命と呼ぶ"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "二人の今の人生は、その出会いを前提にしている。",
+      "caption": "二人の今の人生は、\nその出会いを前提にしている。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "運命はいつ生まれた？",
+      "visual": "fate",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "rings",
+      "illustrationText": [
+        "後から運命と呼ぶ"
+      ]
     },
     {
       "role": "B",
@@ -1074,7 +2058,9 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立"
     },
     {
       "role": "A",
@@ -1093,7 +2079,38 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "zizek",
+      "illustrationText": [
+        "ヘーゲルとラカンを読む"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "結果が、自分の成立に必要だった過去を作る。",
+      "caption": "結果が、自分の成立に必\n要だった過去を作る。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "運命はいつ生まれた？",
+      "visual": "fate",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立",
+      "illustration": "zizek",
+      "illustrationText": [
+        "ヘーゲルとラカンを読む"
+      ]
     },
     {
       "role": "B",
@@ -1112,7 +2129,30 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "遡及性＝後から意味が成立"
+    },
+    {
+      "role": "B",
+      "text": "最初から決まっていたとは言ってないんだ。",
+      "caption": "最初から決まっていた\nとは言ってないんだ。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "運命はいつ生まれた？",
+      "visual": "fate",
+      "purpose": "補足・理解の定着",
+      "gap": 0.65,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
     },
     {
       "role": "A",
@@ -1131,7 +2171,9 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
     },
     {
       "role": "A",
@@ -1150,7 +2192,30 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
+    },
+    {
+      "role": "A",
+      "text": "ドングリが樫の木になるようなイメージだ。",
+      "caption": "ドングリが樫の木にな\nるようなイメージだ。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "二つの時間の見方",
+      "visual": "telos",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
     },
     {
       "role": "B",
@@ -1169,7 +2234,30 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
+    },
+    {
+      "role": "B",
+      "text": "目指すべきものが、先にあるわけね。",
+      "caption": "目指すべきものが、\n先にあるわけね。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "二つの時間の見方",
+      "visual": "telos",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
     },
     {
       "role": "A",
@@ -1188,7 +2276,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
     },
     {
       "role": "A",
@@ -1207,7 +2297,30 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
+    },
+    {
+      "role": "A",
+      "text": "偶然だった出来事が、後から必然に見える。",
+      "caption": "偶然だった出来事が、\n後から必然に見える。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "二つの時間の見方",
+      "visual": "telos",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
     },
     {
       "role": "B",
@@ -1226,7 +2339,30 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
+    },
+    {
+      "role": "A",
+      "text": "ここでの必然は、成立した結果から見た必然。",
+      "caption": "ここでの必然は、\n成立した結果から見た必然。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "二つの時間の見方",
+      "visual": "telos",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
     },
     {
       "role": "A",
@@ -1245,7 +2381,30 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
+    },
+    {
+      "role": "B",
+      "text": "じゃあ、歴史についても同じことが言える？",
+      "caption": "じゃあ、\n歴史についても同じことが言える？",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "二つの時間の見方",
+      "visual": "telos",
+      "purpose": "補足・理解の定着",
+      "gap": 0.65,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "目的の発見と生成は別"
     },
     {
       "role": "B",
@@ -1264,7 +2423,63 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "目的の発見と生成は別",
+      "illustration": "hegel",
+      "illustrationText": [
+        "歴史と哲学"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "十九世紀のドイツの哲学者、ヘーゲル。",
+      "caption": "十九世紀のドイツの哲学者、\nヘーゲル。",
+      "chapter": 5,
+      "chapterTitle": "ミネルヴァのフクロウ",
+      "card": "哲学は夕暮れに飛ぶ",
+      "visual": "owl",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "目的の発見と生成は別",
+      "illustration": "hegel",
+      "illustrationText": [
+        "歴史と哲学"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "個人だけでなく、社会や歴史を考えた人だ。",
+      "caption": "個人だけでなく、\n社会や歴史を考えた人だ。",
+      "chapter": 5,
+      "chapterTitle": "ミネルヴァのフクロウ",
+      "card": "哲学は夕暮れに飛ぶ",
+      "visual": "owl",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "目的の発見と生成は別",
+      "illustration": "hegel",
+      "illustrationText": [
+        "歴史と哲学"
+      ]
     },
     {
       "role": "A",
@@ -1283,7 +2498,13 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "目的の発見と生成は別",
+      "illustration": "owl",
+      "illustrationText": [
+        "夕暮れに理解が訪れる"
+      ]
     },
     {
       "role": "A",
@@ -1302,7 +2523,38 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "目的の発見と生成は別",
+      "illustration": "owl",
+      "illustrationText": [
+        "夕暮れに理解が訪れる"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "社会の形が成熟してから、それを理解できる。",
+      "caption": "社会の形が成熟してから、\nそれを理解できる。",
+      "chapter": 5,
+      "chapterTitle": "ミネルヴァのフクロウ",
+      "card": "哲学は夕暮れに飛ぶ",
+      "visual": "owl",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "目的の発見と生成は別",
+      "illustration": "owl",
+      "illustrationText": [
+        "夕暮れに理解が訪れる"
+      ]
     },
     {
       "role": "B",
@@ -1321,7 +2573,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "目的の発見と生成は別"
     },
     {
       "role": "A",
@@ -1340,7 +2594,38 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 2,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "目的の発見と生成は別",
+      "illustration": "owl",
+      "illustrationText": [
+        "夕暮れに理解が訪れる"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "昼間は、自分が生きている時代をまだ知らない。",
+      "caption": "昼間は、自分が生きてい\nる時代をまだ知らない。",
+      "chapter": 5,
+      "chapterTitle": "ミネルヴァのフクロウ",
+      "card": "哲学は夕暮れに飛ぶ",
+      "visual": "owl",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "目的の発見と生成は別",
+      "illustration": "owl",
+      "illustrationText": [
+        "夕暮れに理解が訪れる"
+      ]
     },
     {
       "role": "B",
@@ -1351,7 +2636,7 @@
       "card": "哲学は夕暮れに飛ぶ",
       "visual": "owl",
       "purpose": "回収",
-      "gap": 0.48,
+      "gap": 0.65,
       "close": false,
       "layout": "duo",
       "beatLabel": "次の問い",
@@ -1359,7 +2644,9 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる"
     },
     {
       "role": "A",
@@ -1378,7 +2665,9 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる"
     },
     {
       "role": "A",
@@ -1397,7 +2686,13 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる",
+      "illustration": "script",
+      "illustrationText": [
+        "答え合わせ"
+      ]
     },
     {
       "role": "B",
@@ -1416,7 +2711,38 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる",
+      "illustration": "script",
+      "illustrationText": [
+        "答え合わせ"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "意味は最初から脚本の中に用意されていた。",
+      "caption": "意味は最初から脚本の\n中に用意されていた。",
+      "chapter": 5,
+      "chapterTitle": "ミネルヴァのフクロウ",
+      "card": "答え合わせか、意味の誕生か",
+      "visual": "film",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる",
+      "illustration": "script",
+      "illustrationText": [
+        "答え合わせ"
+      ]
     },
     {
       "role": "A",
@@ -1435,7 +2761,38 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる",
+      "illustration": "stage",
+      "illustrationText": [
+        "後から意味が生まれる"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "最初の台詞を言った時には、結末はない。",
+      "caption": "最初の台詞を言った時には、\n結末はない。",
+      "chapter": 5,
+      "chapterTitle": "ミネルヴァのフクロウ",
+      "card": "答え合わせか、意味の誕生か",
+      "visual": "film",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる",
+      "illustration": "stage",
+      "illustrationText": [
+        "後から意味が生まれる"
+      ]
     },
     {
       "role": "A",
@@ -1454,7 +2811,38 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる",
+      "illustration": "stage",
+      "illustrationText": [
+        "後から意味が生まれる"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "後から、あれが伏線だったと見えるわけだ。",
+      "caption": "後から、\nあれが伏線だったと見えるわけだ。",
+      "chapter": 5,
+      "chapterTitle": "ミネルヴァのフクロウ",
+      "card": "答え合わせか、意味の誕生か",
+      "visual": "film",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる",
+      "illustration": "stage",
+      "illustrationText": [
+        "後から意味が生まれる"
+      ]
     },
     {
       "role": "B",
@@ -1473,7 +2861,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる"
     },
     {
       "role": "A",
@@ -1492,7 +2882,13 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる",
+      "illustration": "zizek",
+      "illustrationText": [
+        "ヘーゲルとラカンを読む"
+      ]
     },
     {
       "role": "A",
@@ -1511,7 +2907,38 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる",
+      "illustration": "hegel",
+      "illustrationText": [
+        "歴史と哲学"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "ジジェクは、ヘーゲルを読み直しているんだ。",
+      "caption": "ジジェクは、\nヘーゲルを読み直しているんだ。",
+      "chapter": 5,
+      "chapterTitle": "ミネルヴァのフクロウ",
+      "card": "答え合わせか、意味の誕生か",
+      "visual": "film",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる",
+      "illustration": "zizek",
+      "illustrationText": [
+        "ヘーゲルとラカンを読む"
+      ]
     },
     {
       "role": "B",
@@ -1530,7 +2957,34 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "理解は後からやってくる"
+    },
+    {
+      "role": "B",
+      "text": "じゃあリヴァイの判断にも、戻れるね。",
+      "caption": "じゃあリヴァイの判断にも、\n戻れるね。",
+      "chapter": 5,
+      "chapterTitle": "ミネルヴァのフクロウ",
+      "card": "答え合わせか、意味の誕生か",
+      "visual": "film",
+      "purpose": "補足・理解の定着",
+      "gap": 0.65,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "発見か、意味の生成か？",
+      "takeaway": "結末が過去を意味づける",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "B",
@@ -1549,7 +3003,9 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける"
     },
     {
       "role": "A",
@@ -1568,7 +3024,13 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "A",
@@ -1587,7 +3049,55 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける",
+      "illustration": "unknown",
+      "illustrationText": [
+        "もう一方は未観測"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "例えば事業に成功すれば、退職を英断と呼ぶ。",
+      "caption": "例えば事業に成功すれば、\n退職を英断と呼ぶ。",
+      "chapter": 6,
+      "chapterTitle": "結果がよければ正しかったのか",
+      "card": "三つは別々の問い",
+      "visual": "verdict",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける"
+    },
+    {
+      "role": "B",
+      "text": "失敗したら、無計画だって言われそう。",
+      "caption": "失敗したら、\n無計画だって言われそう。",
+      "chapter": 6,
+      "chapterTitle": "結果がよければ正しかったのか",
+      "card": "三つは別々の問い",
+      "visual": "verdict",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける"
     },
     {
       "role": "A",
@@ -1606,7 +3116,38 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける",
+      "illustration": "judgment",
+      "illustrationText": [
+        "判断と結果は別"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "たまたま成功した無謀な判断もあり得る。",
+      "caption": "たまたま成功した無謀\nな判断もあり得る。",
+      "chapter": 6,
+      "chapterTitle": "結果がよければ正しかったのか",
+      "card": "三つは別々の問い",
+      "visual": "verdict",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける",
+      "illustration": "judgment",
+      "illustrationText": [
+        "判断と結果は別"
+      ]
     },
     {
       "role": "B",
@@ -1625,7 +3166,38 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける",
+      "illustration": "judgment",
+      "illustrationText": [
+        "判断と結果は別"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "よく考えても、予想外のことは起こるからね。",
+      "caption": "よく考えても、\n予想外のことは起こるからね。",
+      "chapter": 6,
+      "chapterTitle": "結果がよければ正しかったのか",
+      "card": "三つは別々の問い",
+      "visual": "verdict",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける",
+      "illustration": "judgment",
+      "illustrationText": [
+        "判断と結果は別"
+      ]
     },
     {
       "role": "A",
@@ -1644,7 +3216,34 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 2,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける",
+      "illustration": "eren",
+      "illustrationText": [
+        "選択を迫られる人物"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "同じ過去の意味は、次の出来事でも変わり得る。",
+      "caption": "同じ過去の意味は、\n次の出来事でも変わり得る。",
+      "chapter": 6,
+      "chapterTitle": "結果がよければ正しかったのか",
+      "card": "三つは別々の問い",
+      "visual": "verdict",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける"
     },
     {
       "role": "B",
@@ -1663,7 +3262,9 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける"
     },
     {
       "role": "A",
@@ -1682,7 +3283,30 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結末が過去を意味づける"
+    },
+    {
+      "role": "B",
+      "text": "成功したから何をしてもいい、ではないんだ。",
+      "caption": "成功したから何をしてもいい、\nではないんだ。",
+      "chapter": 6,
+      "chapterTitle": "結果がよければ正しかったのか",
+      "card": "三つは別々の問い",
+      "visual": "verdict",
+      "purpose": "補足・理解の定着",
+      "gap": 0.65,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "結果と正しさは同じ？",
+      "takeaway": "結果・判断・意味は別"
     },
     {
       "role": "B",
@@ -1701,7 +3325,13 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "A",
@@ -1720,7 +3350,13 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "B",
@@ -1739,7 +3375,9 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別"
     },
     {
       "role": "A",
@@ -1758,7 +3396,63 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "より詳しい人に相談するのは、もちろん有効。",
+      "caption": "より詳しい人に相談するのは、\nもちろん有効。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "誰かが正解を持っている？",
+      "visual": "guarantee",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "でも、未来の正解を誰かが持つとは限らない。",
+      "caption": "でも、未来の正解を誰か\nが持つとは限らない。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "誰かが正解を持っている？",
+      "visual": "guarantee",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "B",
@@ -1777,7 +3471,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別"
     },
     {
       "role": "A",
@@ -1796,7 +3492,13 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "zizek",
+      "illustrationText": [
+        "ヘーゲルとラカンを読む"
+      ]
     },
     {
       "role": "A",
@@ -1815,7 +3517,38 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "lacan",
+      "illustrationText": [
+        "言葉の意味の成立"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "絶対の保証を与える権威を想定するわけだ。",
+      "caption": "絶対の保証を与える権\n威を想定するわけだ。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "誰かが正解を持っている？",
+      "visual": "guarantee",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "lacan",
+      "illustrationText": [
+        "言葉の意味の成立"
+      ]
     },
     {
       "role": "B",
@@ -1834,7 +3567,30 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別"
+    },
+    {
+      "role": "B",
+      "text": "親や専門家、世間に、決めてもらいたくなる。",
+      "caption": "親や専門家、世間に、\n決めてもらいたくなる。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "誰かが正解を持っている？",
+      "visual": "guarantee",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別"
     },
     {
       "role": "A",
@@ -1853,7 +3609,38 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 2,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "わからないと言って、他人の判断を奪わない。",
+      "caption": "わからないと言って、\n他人の判断を奪わない。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "誰かが正解を持っている？",
+      "visual": "guarantee",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "A",
@@ -1866,13 +3653,19 @@
       "purpose": "理解の反転",
       "gap": 0.52,
       "close": true,
-      "layout": "speaker",
+      "layout": "board",
       "beatLabel": "ここがポイント",
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "B",
@@ -1891,7 +3684,55 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別"
+    },
+    {
+      "role": "A",
+      "text": "もちろん、考えずに賭けろという話じゃない。",
+      "caption": "もちろん、\n考えずに賭けろという話じゃない。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "誰かが正解を持っている？",
+      "visual": "guarantee",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "結果・判断・意味は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "考え抜いても残る不確実性を、引き受ける。",
+      "caption": "考え抜いても残る不確実性を、\n引き受ける。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "誰かが正解を持っている？",
+      "visual": "guarantee",
+      "purpose": "補足・理解の定着",
+      "gap": 0.65,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ"
     },
     {
       "role": "A",
@@ -1910,7 +3751,13 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "eren",
+      "illustrationText": [
+        "選択を迫られる人物"
+      ]
     },
     {
       "role": "A",
@@ -1929,7 +3776,13 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "A",
@@ -1948,7 +3801,84 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "eren",
+      "illustrationText": [
+        "選択を迫られる人物"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "未来のエレンが、父の過去の判断に関わる。",
+      "caption": "未来のエレンが、\n父の過去の判断に関わる。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "知らないリヴァイ／知るエレン",
+      "visual": "eren_short",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "eren",
+      "illustrationText": [
+        "選択を迫られる人物"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "その父の行動が、今のエレンを生んでいる。",
+      "caption": "その父の行動が、\n今のエレンを生んでいる。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "知らないリヴァイ／知るエレン",
+      "visual": "eren_short",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "eren",
+      "illustrationText": [
+        "選択を迫られる人物"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "これは作品の因果の輪。遡及性とは区別しよう。",
+      "caption": "これは作品の因果の輪。\n遡及性とは区別しよう。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "知らないリヴァイ／知るエレン",
+      "visual": "eren_short",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ"
     },
     {
       "role": "B",
@@ -1967,7 +3897,13 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "eren",
+      "illustrationText": [
+        "選択を迫られる人物"
+      ]
     },
     {
       "role": "A",
@@ -1986,7 +3922,113 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "eren",
+      "illustrationText": [
+        "選択を迫られる人物"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "例えば夜中、スマホを見ないと決めた人がいる。",
+      "caption": "例えば夜中、\nスマホを見ないと決めた人がいる。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "知らないリヴァイ／知るエレン",
+      "visual": "eren_short",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "phone",
+      "illustrationText": [
+        "見たい気持ちは消せる？"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "なのに自分で動画を開いてしまう。俺だな。",
+      "caption": "なのに自分で動画を開いてしまう。\n俺だな。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "知らないリヴァイ／知るエレン",
+      "visual": "eren_short",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "phone",
+      "illustrationText": [
+        "見たい気持ちは消せる？"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "誰かに命令されず、自分で開いたんだよね。",
+      "caption": "誰かに命令されず、\n自分で開いたんだよね。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "知らないリヴァイ／知るエレン",
+      "visual": "eren_short",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "phone",
+      "illustrationText": [
+        "見たい気持ちは消せる？"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "でも見たい気持ちは、自分で消せない。",
+      "caption": "でも見たい気持ちは、\n自分で消せない。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "知らないリヴァイ／知るエレン",
+      "visual": "eren_short",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "phone",
+      "illustrationText": [
+        "見たい気持ちは消せる？"
+      ]
     },
     {
       "role": "B",
@@ -2005,7 +4047,34 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ"
+    },
+    {
+      "role": "A",
+      "text": "自分で選んだことと、欲望の拘束は両立する。",
+      "caption": "自分で選んだことと、\n欲望の拘束は両立する。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "知らないリヴァイ／知るエレン",
+      "visual": "eren_short",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ",
+      "illustration": "eren",
+      "illustrationText": [
+        "選択を迫られる人物"
+      ]
     },
     {
       "role": "A",
@@ -2024,7 +4093,34 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "保証なしでも考えて選ぶ"
+    },
+    {
+      "role": "B",
+      "text": "だから知らないまま選ぶリヴァイと対照的なのか。",
+      "caption": "だから知らないまま選ぶリ\nヴァイと対照的なのか。",
+      "chapter": 7,
+      "chapterTitle": "答えを保証する者はいない",
+      "card": "知らないリヴァイ／知るエレン",
+      "visual": "eren_short",
+      "purpose": "補足・理解の定着",
+      "gap": 0.65,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "保証なしにどう選ぶ？",
+      "takeaway": "自分で選ぶことと自由は別",
+      "illustration": "pair",
+      "illustrationText": [
+        "判断を求めるエレン"
+      ]
     },
     {
       "role": "B",
@@ -2043,7 +4139,13 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "A",
@@ -2062,7 +4164,13 @@
       "holdCaption": false,
       "revealCount": 0,
       "priorCount": 0,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "B",
@@ -2081,7 +4189,38 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
+    },
+    {
+      "role": "B",
+      "text": "彼はただ、結果を知ったふりをしなかったんだ。",
+      "caption": "彼はただ、結果を知った\nふりをしなかったんだ。",
+      "chapter": 8,
+      "chapterTitle": "まだ結末を知らない私たち",
+      "card": "俺にはわからない",
+      "visual": "ending",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "A",
@@ -2100,7 +4239,9 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別"
     },
     {
       "role": "B",
@@ -2113,13 +4254,44 @@
       "purpose": "理解の反転",
       "gap": 0.52,
       "close": true,
-      "layout": "speaker",
+      "layout": "board",
       "beatLabel": "ここがポイント",
       "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "最初の台詞の文字は、一つも変わってない。",
+      "caption": "最初の台詞の文字は、\n一つも変わってない。",
+      "chapter": 8,
+      "chapterTitle": "まだ結末を知らない私たち",
+      "card": "俺にはわからない",
+      "visual": "ending",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "A",
@@ -2138,7 +4310,30 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別"
+    },
+    {
+      "role": "A",
+      "text": "それでも、先に答えを保証してくれるものはない。",
+      "caption": "それでも、先に答えを保証\nしてくれるものはない。",
+      "chapter": 8,
+      "chapterTitle": "まだ結末を知らない私たち",
+      "card": "俺にはわからない",
+      "visual": "ending",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別"
     },
     {
       "role": "A",
@@ -2157,7 +4352,9 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 2,
-      "revealAt": 0.22
+      "revealAt": 0.22,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別"
     },
     {
       "role": "B",
@@ -2176,7 +4373,30 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別"
+    },
+    {
+      "role": "A",
+      "text": "選んだ後も、その選択の意味は開かれている。",
+      "caption": "選んだ後も、\nその選択の意味は開かれている。",
+      "chapter": 8,
+      "chapterTitle": "まだ結末を知らない私たち",
+      "card": "俺にはわからない",
+      "visual": "ending",
+      "purpose": "補足・理解の定着",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別"
     },
     {
       "role": "A",
@@ -2195,7 +4415,13 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     },
     {
       "role": "B",
@@ -2208,13 +4434,44 @@
       "purpose": "回収",
       "gap": 0.85,
       "close": false,
-      "layout": "duo",
+      "layout": "board",
       "beatLabel": "次の問い",
       "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
       "holdCaption": true,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "自分で選ぶことと自由は別",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "だから、わからないまま考え続ける。",
+      "caption": "だから、\nわからないまま考え続ける。",
+      "chapter": 8,
+      "chapterTitle": "まだ結末を知らない私たち",
+      "card": "俺にはわからない",
+      "visual": "ending",
+      "purpose": "補足・理解の定着",
+      "gap": 0.65,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0,
+      "questionShort": "あの台詞はどう聞こえる？",
+      "takeaway": "わからないまま考え、選ぶ",
+      "illustration": "levi",
+      "illustrationText": [
+        "経験豊富な兵士"
+      ]
     }
   ],
   "cues": [
@@ -2235,9 +4492,9 @@
     {
       "id": "a22",
       "line": 2,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
       "id": "a22",
@@ -2247,101 +4504,94 @@
       "db": -23
     },
     {
-      "id": "a53",
-      "line": 5,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
+      "id": "a22",
+      "line": 4,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 7,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 8,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
       "id": "black",
-      "line": 5,
+      "line": 8,
       "fraction": 0.08,
       "length": 0.68,
       "db": -20
     },
     {
+      "id": "a53",
+      "line": 8,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
       "id": "a24",
-      "line": 7,
+      "line": 11,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
+      "id": "a22",
+      "line": 12,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
       "id": "a26",
-      "line": 9,
+      "line": 14,
       "fraction": 0,
       "length": 0.5,
       "db": -21
     },
     {
       "id": "white",
-      "line": 9,
+      "line": 14,
       "fraction": 0,
       "length": 0.65,
       "db": -18
     },
     {
       "id": "a22",
-      "line": 9,
+      "line": 14,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
-    },
-    {
-      "id": "a53",
-      "line": 10,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "black",
-      "line": 10,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
     },
     {
       "id": "a22",
-      "line": 11,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a24",
-      "line": 12,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
-    },
-    {
-      "id": "a53",
-      "line": 14,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
+      "line": 15,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
       "id": "black",
-      "line": 14,
+      "line": 15,
       "fraction": 0.08,
       "length": 0.68,
       "db": -20
     },
     {
-      "id": "a26",
-      "line": 16,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "blue",
-      "line": 16,
-      "fraction": 0,
-      "length": 0.65,
+      "id": "a53",
+      "line": 15,
+      "fraction": 0.18,
+      "length": 0.55,
       "db": -18
     },
     {
@@ -2352,203 +4602,189 @@
       "db": -23
     },
     {
-      "id": "a22",
-      "line": 19,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a53",
-      "line": 22,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "black",
-      "line": 22,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
       "id": "a24",
-      "line": 23,
+      "line": 18,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
-      "id": "a26",
-      "line": 24,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
+      "id": "a22",
+      "line": 21,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
-      "id": "blue",
-      "line": 24,
-      "fraction": 0,
-      "length": 0.65,
+      "id": "black",
+      "line": 21,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 21,
+      "fraction": 0.18,
+      "length": 0.55,
       "db": -18
     },
     {
-      "id": "a22",
+      "id": "a26",
       "line": 25,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a130",
-      "line": 27,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a53",
-      "line": 29,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "black",
-      "line": 29,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
-      "id": "a24",
-      "line": 31,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
-    },
-    {
-      "id": "a26",
-      "line": 33,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "white",
-      "line": 33,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
-      "id": "a130",
-      "line": 36,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 38,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a24",
-      "line": 40,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
-    },
-    {
-      "id": "a53",
-      "line": 41,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "black",
-      "line": 41,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
-      "id": "a26",
-      "line": 42,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "white",
-      "line": 42,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 42,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 44,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a24",
-      "line": 45,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
-    },
-    {
-      "id": "a22",
-      "line": 47,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a24",
-      "line": 49,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
-    },
-    {
-      "id": "a26",
-      "line": 50,
       "fraction": 0,
       "length": 0.5,
       "db": -21
     },
     {
       "id": "blue",
-      "line": 50,
+      "line": 25,
       "fraction": 0,
       "length": 0.65,
       "db": -18
     },
     {
       "id": "a22",
-      "line": 50,
+      "line": 26,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
       "id": "a22",
+      "line": 29,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "black",
+      "line": 33,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 33,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a24",
+      "line": 35,
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
+    },
+    {
+      "id": "a26",
+      "line": 36,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "blue",
+      "line": 36,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 36,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 37,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 40,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a130",
+      "line": 40,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 42,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 43,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "black",
+      "line": 43,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 43,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a24",
+      "line": 46,
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
+    },
+    {
+      "id": "a26",
+      "line": 49,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "white",
+      "line": 49,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 49,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 53,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a130",
       "line": 53,
       "fraction": 0.24,
       "length": 0.4,
@@ -2556,91 +4792,56 @@
     },
     {
       "id": "a22",
-      "line": 54,
+      "line": 56,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
-      "id": "a53",
-      "line": 55,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "black",
-      "line": 55,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
       "id": "a24",
-      "line": 57,
+      "line": 59,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
-      "id": "a26",
-      "line": 58,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "blue",
-      "line": 58,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 58,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 61,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a53",
-      "line": 62,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
       "id": "black",
-      "line": 62,
+      "line": 60,
       "fraction": 0.08,
       "length": 0.68,
       "db": -20
     },
     {
+      "id": "a53",
+      "line": 60,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
       "id": "a26",
-      "line": 65,
+      "line": 62,
       "fraction": 0,
       "length": 0.5,
       "db": -21
     },
     {
       "id": "white",
-      "line": 65,
+      "line": 62,
       "fraction": 0,
       "length": 0.65,
       "db": -18
     },
     {
       "id": "a22",
-      "line": 66,
+      "line": 62,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 64,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
@@ -2648,100 +4849,79 @@
     {
       "id": "a22",
       "line": 67,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
       "id": "a24",
-      "line": 68,
+      "line": 67,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
       "id": "a22",
-      "line": 69,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a26",
       "line": 71,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "white",
-      "line": 71,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 72,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
       "id": "a22",
-      "line": 74,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
+      "line": 73,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
-      "id": "a53",
-      "line": 76,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "black",
-      "line": 76,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
+      "id": "a22",
+      "line": 75,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
       "id": "a24",
-      "line": 78,
+      "line": 75,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
       "id": "a26",
-      "line": 80,
+      "line": 76,
       "fraction": 0,
       "length": 0.5,
       "db": -21
     },
     {
       "id": "blue",
-      "line": 80,
+      "line": 76,
       "fraction": 0,
       "length": 0.65,
       "db": -18
     },
     {
-      "id": "a53",
-      "line": 80,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
+      "id": "a22",
+      "line": 76,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
     },
     {
-      "id": "black",
-      "line": 80,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
+      "id": "a22",
+      "line": 77,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 79,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
       "id": "a22",
@@ -2758,179 +4938,508 @@
       "db": -23
     },
     {
-      "id": "a22",
+      "id": "black",
       "line": 85,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a24",
-      "line": 87,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
-    },
-    {
-      "id": "a26",
-      "line": 88,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "white",
-      "line": 88,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 89,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 91,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a53",
-      "line": 92,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "black",
-      "line": 92,
       "fraction": 0.08,
       "length": 0.68,
       "db": -20
     },
     {
-      "id": "a24",
-      "line": 95,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
-    },
-    {
-      "id": "a22",
-      "line": 96,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
       "id": "a53",
-      "line": 97,
+      "line": 85,
       "fraction": 0.18,
       "length": 0.55,
       "db": -18
     },
     {
-      "id": "black",
-      "line": 97,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
-      "id": "a26",
-      "line": 99,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "white",
-      "line": 99,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
       "id": "a22",
-      "line": 100,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 101,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
+      "line": 86,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
       "id": "a24",
-      "line": 102,
+      "line": 88,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
       "id": "a26",
-      "line": 106,
+      "line": 90,
       "fraction": 0,
       "length": 0.5,
       "db": -21
     },
     {
       "id": "blue",
-      "line": 106,
+      "line": 90,
       "fraction": 0,
       "length": 0.65,
       "db": -18
     },
     {
       "id": "a22",
-      "line": 108,
+      "line": 90,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
-      "id": "a130",
-      "line": 109,
+      "id": "a22",
+      "line": 95,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
-    },
-    {
-      "id": "a53",
-      "line": 110,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
     },
     {
       "id": "black",
-      "line": 110,
+      "line": 96,
       "fraction": 0.08,
       "length": 0.68,
       "db": -20
     },
     {
+      "id": "a53",
+      "line": 96,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a26",
+      "line": 102,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "white",
+      "line": 102,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
       "id": "a22",
-      "line": 112,
+      "line": 102,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 105,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 106,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
       "id": "a24",
-      "line": 113,
+      "line": 108,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
+    },
+    {
+      "id": "a22",
+      "line": 109,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a26",
+      "line": 112,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "white",
+      "line": 112,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 113,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 116,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "black",
+      "line": 120,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 120,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 121,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 122,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a24",
+      "line": 122,
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
+    },
+    {
+      "id": "a22",
+      "line": 123,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 125,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a26",
+      "line": 126,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "blue",
+      "line": 126,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
+      "id": "black",
+      "line": 126,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 126,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 127,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 128,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 131,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 135,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a24",
+      "line": 138,
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
+    },
+    {
+      "id": "a26",
+      "line": 140,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "white",
+      "line": 140,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 140,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 141,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 143,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "black",
+      "line": 146,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 146,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 147,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 148,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a24",
+      "line": 150,
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
+    },
+    {
+      "id": "a22",
+      "line": 152,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "black",
+      "line": 154,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 154,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 156,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a26",
+      "line": 158,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "white",
+      "line": 158,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 158,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 159,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 160,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 164,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a24",
+      "line": 164,
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
+    },
+    {
+      "id": "a22",
+      "line": 166,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 171,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 173,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a26",
+      "line": 174,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "blue",
+      "line": 174,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 174,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 176,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a130",
+      "line": 178,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 179,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "black",
+      "line": 179,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 179,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 183,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a24",
+      "line": 184,
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
+    },
+    {
+      "id": "a22",
+      "line": 186,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     }
   ],
   "music": [
@@ -3161,9 +5670,22 @@
     "音声：Irodori-TTS v5-Small-MF",
     "話者：オリジナル合成音声（固定参照）"
   ],
-  "publicationGate": "Private editorial review. Revision 3: comprehension and retention. No publication.",
+  "publicationGate": "Private editorial review. Hand-authored SVG illustration and expanded comprehension revision; no publication.",
   "cognitiveLayout": true,
   "editorialRules": [
-    "Concrete before abstract. Resolve one question per scene, return to Levi, explicit narrative payoff. Caption at most 16 code points per line, 2 lines. No mid-word TTS splits."
-  ]
+    "Concrete before abstract. Resolve one question per scene, return to Levi, explicit narrative payoff. Caption at most 16 code points per line, 2 lines. No mid-word TTS splits.",
+    "Preserve depth: expand explanations instead of deleting conceptual distinctions. Original SVG editorial portraits and narrative illustrations replace documentary photography. Persistent chapter, question, and earned takeaway. Fictional portraits are schematic, not official art."
+  ],
+  "essayNav": {
+    "steps": [
+      "問い",
+      "二つの不明",
+      "過去の意味",
+      "偶然と必然",
+      "ヘーゲル",
+      "結果と判断",
+      "決断と自由",
+      "結論"
+    ]
+  }
 }
