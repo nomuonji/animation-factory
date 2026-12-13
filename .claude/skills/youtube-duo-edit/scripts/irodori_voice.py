@@ -13,7 +13,7 @@ def sha(p):
 
 def ensure_bank(bank,spec):
     bank.mkdir(parents=True,exist_ok=True)
-    config=dict(runtime=VERSION,design_model=DESIGN_MODEL,model=MODEL,roles=spec['roles'],bank_id=spec['bankId'])
+    config=dict(runtime=VERSION,design_model=DESIGN_MODEL,model=MODEL,roles=spec['roles'],bank_id=spec['bankId'],design_steps=spec.get('designSteps',40))
     meta=bank/'bank.json'
     if meta.exists():
         doc=json.loads(meta.read_text())
@@ -26,7 +26,9 @@ def ensure_bank(bank,spec):
     for role,r in spec['roles'].items():
         ref=bank/f'{role}.wav'
         voice=bank/f'{role}.voice.gguf'
-        subprocess.run(['irodori-cpu','say',DESIGN_MODEL,'--threads','2','--precision','f32','--voice','none','--voice-caption',r['caption'],'--instructions','自然に、明瞭に話す','--seed',str(r['seed']),'--text',r['referenceText'],'-o',str(ref)],check=True,timeout=300)
+        print(f'Creating synthetic reference {role}',flush=True)
+        subprocess.run(['irodori-cpu','say',DESIGN_MODEL,'--steps',str(config['design_steps']),'--threads','2','--precision','f32','--voice','none','--voice-caption',r['caption'],'--instructions','自然に、明瞭に話す','--seed',str(r['seed']),'--text',r['referenceText'],'-o',str(ref)],check=True,timeout=300)
+        print(f'Encoding reference {role}',flush=True)
         subprocess.run(['irodori-cpu','voice','--model',MODEL,str(ref),str(voice)],check=True,timeout=180)
         doc['roles'][role]=dict(file=voice.name,sha256=sha(voice),reference=ref.name,reference_sha256=sha(ref),origin='synthetic Irodori voice design; no person imitated')
     if len({x['sha256'] for x in doc['roles'].values()})!=2:raise ValueError('identical bank files')
