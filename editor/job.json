@@ -28,7 +28,8 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.1
+      "revealAt": 0.1,
+      "caption": "進撃の巨人で、一番強い男が、\nエレンにこう言う。"
     },
     {
       "role": "A",
@@ -46,11 +47,31 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "俺にはわからない。"
     },
     {
       "role": "B",
-      "text": "仲間を信じるべきか、自分で戦うべきか。答えを求められたのに、リヴァイは答えを出さない。",
+      "text": "仲間を信じるべきか、自分で戦うべきか。",
+      "chapter": 1,
+      "chapterTitle": "なぜリヴァイはわからないと言ったのか",
+      "card": "俺にはわからない",
+      "visual": "levi_hook",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": true,
+      "layout": "speaker",
+      "beatLabel": "展開",
+      "delivery": "率直に問い、反論する。アニメの会話らしい生きた抑揚。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "caption": "仲間を信じるべきか、\n自分で戦うべきか。"
+    },
+    {
+      "role": "B",
+      "text": "答えを求められたのに、リヴァイは答えを出さない。",
       "chapter": 1,
       "chapterTitle": "なぜリヴァイはわからないと言ったのか",
       "card": "俺にはわからない",
@@ -64,11 +85,31 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "答えを求められたのに、\nリヴァイは答えを出さない。"
     },
     {
       "role": "A",
-      "text": "経験が足りないからじゃない。経験を積んだからこそ、結果は誰にも保証できないと知っている。",
+      "text": "経験が足りないからじゃない。経験を積んだからこそ、",
+      "chapter": 1,
+      "chapterTitle": "なぜリヴァイはわからないと言ったのか",
+      "card": "俺にはわからない",
+      "visual": "levi_hook",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "caption": "経験が足りないからじゃない。\n経験を積んだからこそ、"
+    },
+    {
+      "role": "A",
+      "text": "結果は誰にも保証できないと知っている。",
       "chapter": 1,
       "chapterTitle": "なぜリヴァイはわからないと言ったのか",
       "card": "俺にはわからない",
@@ -82,7 +123,8 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "結果は誰にも保証でき\nないと知っている。"
     },
     {
       "role": "B",
@@ -100,7 +142,8 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "でも、正しい選択はあるはずだろ。"
     },
     {
       "role": "A",
@@ -118,7 +161,8 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "あるとして、その正しさは、\nいつ成立するのか。"
     },
     {
       "role": "B",
@@ -136,11 +180,31 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "え、いつ？"
     },
     {
       "role": "A",
-      "text": "それが今日の問い。ヘーゲルとジジェクを通して、リヴァイのわからないを読み直そう。",
+      "text": "それが今日の問い。ヘーゲルとジジェクを通して、",
+      "chapter": 1,
+      "chapterTitle": "なぜリヴァイはわからないと言ったのか",
+      "card": "俺にはわからない",
+      "visual": "levi_hook",
+      "purpose": "回収",
+      "gap": 0.09,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "理解更新",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0.3,
+      "caption": "それが今日の問い。\nヘーゲルとジジェクを通して、"
+    },
+    {
+      "role": "A",
+      "text": "リヴァイのわからないを読み直そう。",
       "chapter": 1,
       "chapterTitle": "なぜリヴァイはわからないと言ったのか",
       "card": "俺にはわからない",
@@ -154,7 +218,8 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "リヴァイのわからな\nいを読み直そう。"
     },
     {
       "role": "B",
@@ -172,7 +237,8 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "女型の巨人に追われて、\nエレンが迷っていた場面だ。"
     },
     {
       "role": "A",
@@ -190,7 +256,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "自分が巨人化して戦うか、\n仲間の判断を信じるか。"
     },
     {
       "role": "B",
@@ -208,7 +275,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "普通の物語なら、\n仲間を信じろって言いそうだよね。"
     },
     {
       "role": "A",
@@ -226,7 +294,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ところがリヴァイは、どちらの\n結果も保証できないと伝える。"
     },
     {
       "role": "B",
@@ -244,7 +313,8 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "何年も戦ってきた人が、\n分からないと言う。"
     },
     {
       "role": "A",
@@ -262,7 +332,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "彼は選択肢を奪わず、\n選ぶ責任をエレンに返す。"
     },
     {
       "role": "B",
@@ -280,7 +351,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "それって冷たいようにも、\n誠実なようにも思える。"
     },
     {
       "role": "B",
@@ -298,7 +370,8 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.1
+      "revealAt": 0.1,
+      "caption": "分からないって、単に情報が\n足りないってことじゃない？"
     },
     {
       "role": "A",
@@ -316,7 +389,8 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "例えば試験なら、知らないだ\nけで正解は決まっている。"
     },
     {
       "role": "B",
@@ -334,11 +408,31 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "でも、まだ結果が出て\nいない人生の選択は？"
     },
     {
       "role": "A",
-      "text": "選んだ瞬間には、選択がその後どんな意味を持つか、成立していないことがある。",
+      "text": "選んだ瞬間には、選択がその後どんな意味を持つか、",
+      "chapter": 2,
+      "chapterTitle": "正解が見えないのか、まだ成立していないのか",
+      "card": "２つの「わからない」",
+      "visual": "counterfactual",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "caption": "選んだ瞬間には、\n選択がその後どんな意味を持つか、"
+    },
+    {
+      "role": "A",
+      "text": "成立していないことがある。",
       "chapter": 2,
       "chapterTitle": "正解が見えないのか、まだ成立していないのか",
       "card": "２つの「わからない」",
@@ -352,11 +446,31 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "成立していないことがある。"
     },
     {
       "role": "B",
-      "text": "正解を見つけられないのと、正解という意味がまだ作られていないのは違うのか。",
+      "text": "正解を見つけられないのと、正解という意",
+      "chapter": 2,
+      "chapterTitle": "正解が見えないのか、まだ成立していないのか",
+      "card": "２つの「わからない」",
+      "visual": "counterfactual",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "率直に問い、反論する。アニメの会話らしい生きた抑揚。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "caption": "正解を見つけられないのと、\n正解という意"
+    },
+    {
+      "role": "B",
+      "text": "味がまだ作られていないのは違うのか。",
       "chapter": 2,
       "chapterTitle": "正解が見えないのか、まだ成立していないのか",
       "card": "２つの「わからない」",
@@ -369,12 +483,32 @@
       "delivery": "率直に問い、反論する。アニメの会話らしい生きた抑揚。",
       "holdCaption": false,
       "revealCount": 2,
-      "priorCount": 1,
-      "revealAt": 0.3
+      "priorCount": 2,
+      "revealAt": 0,
+      "caption": "味がまだ作られてい\nないのは違うのか。"
     },
     {
       "role": "A",
-      "text": "ここで注意。未来を予測できないという話と、意味が事後に成立するという話も違う。",
+      "text": "ここで注意。未来を予測できないという話と、",
+      "chapter": 2,
+      "chapterTitle": "正解が見えないのか、まだ成立していないのか",
+      "card": "２つの「わからない」",
+      "visual": "counterfactual",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0.3,
+      "caption": "ここで注意。\n未来を予測できないという話と、"
+    },
+    {
+      "role": "A",
+      "text": "意味が事後に成立するという話も違う。",
       "chapter": 2,
       "chapterTitle": "正解が見えないのか、まだ成立していないのか",
       "card": "２つの「わからない」",
@@ -388,11 +522,31 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "意味が事後に成立す\nるという話も違う。"
     },
     {
       "role": "B",
-      "text": "リヴァイの台詞は前者。でもそこから後者へ、哲学の問いを広げられるんだね。",
+      "text": "リヴァイの台詞は前者。でもそこから後者へ、",
+      "chapter": 2,
+      "chapterTitle": "正解が見えないのか、まだ成立していないのか",
+      "card": "２つの「わからない」",
+      "visual": "counterfactual",
+      "purpose": "回収",
+      "gap": 0.09,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "理解更新",
+      "delivery": "率直に問い、反論する。アニメの会話らしい生きた抑揚。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0.3,
+      "caption": "リヴァイの台詞は前者。\nでもそこから後者へ、"
+    },
+    {
+      "role": "B",
+      "text": "哲学の問いを広げられるんだね。",
       "chapter": 2,
       "chapterTitle": "正解が見えないのか、まだ成立していないのか",
       "card": "２つの「わからない」",
@@ -406,7 +560,8 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "哲学の問いを広げられるんだね。"
     },
     {
       "role": "B",
@@ -424,7 +579,8 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "でも、\nアニメの特殊能力の話でしょ？"
     },
     {
       "role": "A",
@@ -442,7 +598,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "じゃあ、\nあなたが大学を落ちたとする。"
     },
     {
       "role": "A",
@@ -460,7 +617,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "そのせいで別の大学へ行き、\nそこで人生の相手に出会う。"
     },
     {
       "role": "B",
@@ -478,11 +636,31 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "あの不合格がなかったら、\n今の幸せはない。"
     },
     {
       "role": "A",
-      "text": "ところが、そこで最悪の経験をしたら、同じ不合格を呪うかもしれない。",
+      "text": "ところが、そこで最悪の経験をしたら、",
+      "chapter": 2,
+      "chapterTitle": "正解が見えないのか、まだ成立していないのか",
+      "card": "あなたの人生も同じ？",
+      "visual": "opening",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "ところが、\nそこで最悪の経験をしたら、"
+    },
+    {
+      "role": "A",
+      "text": "同じ不合格を呪うかもしれない。",
       "chapter": 2,
       "chapterTitle": "正解が見えないのか、まだ成立していないのか",
       "card": "あなたの人生も同じ？",
@@ -495,8 +673,9 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "同じ不合格を呪うかもしれない。"
     },
     {
       "role": "B",
@@ -514,7 +693,8 @@
       "revealCount": 3,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "起きたことは同じなのに、\n意味が反対になるのか。"
     },
     {
       "role": "A",
@@ -532,7 +712,8 @@
       "revealCount": 3,
       "priorCount": 3,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "今日は、過去の意味、決断の正し\nさ、そして自由を順番に考える。"
     },
     {
       "role": "A",
@@ -550,7 +731,8 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "まず、友人から絶対に忘れ\nないと言われたとしよう。"
     },
     {
       "role": "B",
@@ -568,7 +750,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "感謝されたのか、恨まれたのか、\nまだ分からないね。"
     },
     {
       "role": "A",
@@ -586,7 +769,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "その直後に、\n貸した金を返せ、と続いたら？"
     },
     {
       "role": "B",
@@ -604,7 +788,8 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "急に怖い言葉になったな。"
     },
     {
       "role": "A",
@@ -622,7 +807,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "最後の言葉が、前の言葉の意\n味を決め直してしまった。"
     },
     {
       "role": "A",
@@ -640,7 +826,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ラカンは、言葉の意味がこうして\n遡及的に定まることを考えた。"
     },
     {
       "role": "B",
@@ -658,11 +845,31 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "じゃあ、過去に戻って何か\nを変えたわけじゃない。"
     },
     {
       "role": "A",
-      "text": "そう。フロイトの事後性にも、後の経験から過去を捉え直す構造がある。",
+      "text": "そう。フロイトの事後性にも、",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は後から生まれる",
+      "card": "事後性と縫い止め点",
+      "visual": "lacan",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "そう。フロイトの事後性にも、"
+    },
+    {
+      "role": "A",
+      "text": "後の経験から過去を捉え直す構造がある。",
       "chapter": 3,
       "chapterTitle": "過去の意味は後から生まれる",
       "card": "事後性と縫い止め点",
@@ -675,12 +882,32 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "後の経験から過去を捉\nえ直す構造がある。"
     },
     {
       "role": "A",
-      "text": "当時は理解できなかった体験が、後の出来事で違う意味を持つことがある。",
+      "text": "当時は理解できなかった体験が、",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は後から生まれる",
+      "card": "事後性と縫い止め点",
+      "visual": "lacan",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": true,
+      "layout": "speaker",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "当時は理解できなかった体験が、"
+    },
+    {
+      "role": "A",
+      "text": "後の出来事で違う意味を持つことがある。",
       "chapter": 3,
       "chapterTitle": "過去の意味は後から生まれる",
       "card": "事後性と縫い止め点",
@@ -693,8 +920,9 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "後の出来事で違う意味\nを持つことがある。"
     },
     {
       "role": "B",
@@ -712,11 +940,31 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "写真の画素は変わらないけど、\n写真を見る目が変わる感じか。"
     },
     {
       "role": "A",
-      "text": "それだけじゃない。意味が変われば、その人が今後どう生きるかも変わる。",
+      "text": "それだけじゃない。意味が変われば、",
+      "chapter": 3,
+      "chapterTitle": "過去の意味は後から生まれる",
+      "card": "事後性と縫い止め点",
+      "visual": "lacan",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "それだけじゃない。\n意味が変われば、"
+    },
+    {
+      "role": "A",
+      "text": "その人が今後どう生きるかも変わる。",
       "chapter": 3,
       "chapterTitle": "過去の意味は後から生まれる",
       "card": "事後性と縫い止め点",
@@ -729,8 +977,9 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "その人が今後どう生\nきるかも変わる。"
     },
     {
       "role": "B",
@@ -748,7 +997,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "過去が変わらないことと、過去の働\nきが変わらないことは別なんだ。"
     },
     {
       "role": "A",
@@ -766,7 +1016,8 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ここで、歴史を考える哲学\n者ヘーゲルが登場する。"
     },
     {
       "role": "B",
@@ -784,7 +1035,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ラカンの話だったのに、\nなんで歴史が出てくるんだ？"
     },
     {
       "role": "A",
@@ -802,7 +1054,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ジジェクは、精神分析の遡及性\nをヘーゲルの読み方に重ねる。"
     },
     {
       "role": "A",
@@ -820,7 +1073,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "目的が先にあるという考え方を、\n仮に事前目的論と呼ぼう。"
     },
     {
       "role": "A",
@@ -838,7 +1092,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ドングリが樫の木に成長する。\n種には、成長の方向がある。"
     },
     {
       "role": "B",
@@ -856,7 +1111,8 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "最初からある設計図を、\n時間をかけて実現するわけね。"
     },
     {
       "role": "A",
@@ -874,7 +1130,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "もう一方は、結果が出て初めて、\nそこまでの道が目的に見えてくる。"
     },
     {
       "role": "B",
@@ -892,7 +1149,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "これを事後目的論と呼ぶと、\n確かに違いが見える。"
     },
     {
       "role": "A",
@@ -910,11 +1168,31 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ただしこれは番組での造語。\n哲学の正式な分類ではないよ。"
     },
     {
       "role": "A",
-      "text": "ジジェクは講演で、偶然の出来事が後から必然性を生むと説明している。",
+      "text": "ジジェクは講演で、偶然の出来事が後",
+      "chapter": 4,
+      "chapterTitle": "事前目的論と事後目的論",
+      "card": "偶然から必然へ",
+      "visual": "necessity",
+      "purpose": "新しい問い・事例",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・具体例",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.15,
+      "holdCaption": false,
+      "caption": "ジジェクは講演で、\n偶然の出来事が後"
+    },
+    {
+      "role": "A",
+      "text": "から必然性を生むと説明している。",
       "chapter": 4,
       "chapterTitle": "事前目的論と事後目的論",
       "card": "偶然から必然へ",
@@ -926,9 +1204,10 @@
       "beatLabel": "問い・具体例",
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 1,
-      "priorCount": 0,
-      "revealAt": 0.15,
-      "holdCaption": false
+      "priorCount": 1,
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "から必然性を生むと説明している。"
     },
     {
       "role": "B",
@@ -946,11 +1225,31 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "恋愛でよくある運命\nの出会いみたいな？"
     },
     {
       "role": "A",
-      "text": "例えば偶然出会った二人が結婚する。別の電車に乗っていれば出会わなかった。",
+      "text": "例えば偶然出会った二人が結婚する。",
+      "chapter": 4,
+      "chapterTitle": "事前目的論と事後目的論",
+      "card": "偶然から必然へ",
+      "visual": "necessity",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": true,
+      "layout": "speaker",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "例えば偶然出会った\n二人が結婚する。"
+    },
+    {
+      "role": "A",
+      "text": "別の電車に乗っていれば出会わなかった。",
       "chapter": 4,
       "chapterTitle": "事前目的論と事後目的論",
       "card": "偶然から必然へ",
@@ -962,9 +1261,10 @@
       "beatLabel": "展開",
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 2,
-      "priorCount": 1,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "priorCount": 2,
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "別の電車に乗っていれ\nば出会わなかった。"
     },
     {
       "role": "A",
@@ -982,7 +1282,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "それでも、結婚した今の二人にとっ\nて、その出会いは代えられない。"
     },
     {
       "role": "B",
@@ -1000,7 +1301,8 @@
       "revealCount": 3,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "偶然だったことは否定してないの\nに、必要だったと言えるのか。"
     },
     {
       "role": "A",
@@ -1018,7 +1320,8 @@
       "revealCount": 3,
       "priorCount": 3,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "そう。最初から決まっていた\nという主張とは違うんだ。"
     },
     {
       "role": "B",
@@ -1036,11 +1339,31 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ヘーゲルの有名な、ミネルヴァの\nフクロウって、それと関係ある？"
     },
     {
       "role": "A",
-      "text": "ある。法の哲学の序文で、哲学は黄昏になってようやく飛び立つという。",
+      "text": "ある。法の哲学の序文で、哲学は黄昏",
+      "chapter": 5,
+      "chapterTitle": "黄昏に飛ぶフクロウ",
+      "card": "ミネルヴァのフクロウ",
+      "visual": "owl",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "ある。法の哲学の序文で、\n哲学は黄昏"
+    },
+    {
+      "role": "A",
+      "text": "になってようやく飛び立つという。",
       "chapter": 5,
       "chapterTitle": "黄昏に飛ぶフクロウ",
       "card": "ミネルヴァのフクロウ",
@@ -1053,12 +1376,32 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "になってようやく飛び立つという。"
     },
     {
       "role": "A",
-      "text": "一つの社会の形が成熟してから、それを概念として理解できるという話。",
+      "text": "一つの社会の形が成熟してから、",
+      "chapter": 5,
+      "chapterTitle": "黄昏に飛ぶフクロウ",
+      "card": "ミネルヴァのフクロウ",
+      "visual": "owl",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": true,
+      "layout": "speaker",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "一つの社会の形が成熟してから、"
+    },
+    {
+      "role": "A",
+      "text": "それを概念として理解できるという話。",
       "chapter": 5,
       "chapterTitle": "黄昏に飛ぶフクロウ",
       "card": "ミネルヴァのフクロウ",
@@ -1071,8 +1414,9 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "それを概念として理\n解できるという話。"
     },
     {
       "role": "B",
@@ -1090,7 +1434,8 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "映画の結末を見たあとで、\n前半の意味が分かるような感じか。"
     },
     {
       "role": "A",
@@ -1108,7 +1453,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "その比喩で、\n二つの読み方の差を考えてみよう。"
     },
     {
       "role": "B",
@@ -1126,11 +1472,31 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "脚本が最初からあったなら、\n最後に伏線の意味を発見する。"
     },
     {
       "role": "A",
-      "text": "でも、役者がアドリブで作る芝居なら、最後の一言がそれまでの意味を作る。",
+      "text": "でも、役者がアドリブで作る芝居なら、",
+      "chapter": 5,
+      "chapterTitle": "黄昏に飛ぶフクロウ",
+      "card": "発見か、生成か",
+      "visual": "discovery",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "でも、\n役者がアドリブで作る芝居なら、"
+    },
+    {
+      "role": "A",
+      "text": "最後の一言がそれまでの意味を作る。",
       "chapter": 5,
       "chapterTitle": "黄昏に飛ぶフクロウ",
       "card": "発見か、生成か",
@@ -1143,8 +1509,9 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "最後の一言がそれま\nでの意味を作る。"
     },
     {
       "role": "B",
@@ -1162,7 +1529,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "同じフクロウでも、前者は答え合\nわせ、後者は物語の成立だね。"
     },
     {
       "role": "A",
@@ -1180,7 +1548,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ここは大事。ヘーゲル本人が単純な\n運命論者だったと断言はできない。"
     },
     {
       "role": "A",
@@ -1198,7 +1567,8 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "むしろジジェクは、ヘーゲルの\n中に後者の論理があると読む。"
     },
     {
       "role": "B",
@@ -1216,7 +1586,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "二人が正反対というより、ヘーゲ\nルをどう読むかの争いなのか。"
     },
     {
       "role": "A",
@@ -1234,7 +1605,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "そう。で、\nこれが自分の選択にも関わる。"
     },
     {
       "role": "B",
@@ -1252,7 +1624,8 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "会社を辞めて事業を始め\nた人がいたとしよう。"
     },
     {
       "role": "A",
@@ -1270,7 +1643,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "成功したら、\n会社を辞めた勇気が称賛される。"
     },
     {
       "role": "B",
@@ -1288,7 +1662,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "失敗したら、\n計画性がないって言われる。"
     },
     {
       "role": "A",
@@ -1306,7 +1681,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "しかも成功者は、昔から起業家の\n素質があったと言われ始める。"
     },
     {
       "role": "B",
@@ -1324,7 +1700,8 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "同じ飽きっぽさが、\n失敗者なら忍耐力不足。"
     },
     {
       "role": "A",
@@ -1342,7 +1719,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "成功者なら好奇心旺盛。事実の並\nびは同じでも、物語が変わる。"
     },
     {
       "role": "B",
@@ -1360,7 +1738,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "じゃあ、成功すれば何をや\nっても正しいことになる？"
     },
     {
       "role": "A",
@@ -1378,7 +1757,8 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "そこは違う。結果が良くても、\n無謀な判断は無謀かもしれない。"
     },
     {
       "role": "A",
@@ -1396,7 +1776,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "逆に十分考えた判断でも、\n予想外のことが起きて失敗する。"
     },
     {
       "role": "B",
@@ -1414,11 +1795,31 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "選択が合理的だったかと、選択の\n結果がよかったかは別なのね。"
     },
     {
       "role": "A",
-      "text": "遡及性は、歴史がどう理解されるかの問題で、何でも正当化する免罪符じゃない。",
+      "text": "遡及性は、歴史がどう理解されるかの問題で、",
+      "chapter": 6,
+      "chapterTitle": "選択を裁くのは結果だけか",
+      "card": "結果と正しさは別",
+      "visual": "judgment",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "遡及性は、\n歴史がどう理解されるかの問題で、"
+    },
+    {
+      "role": "A",
+      "text": "何でも正当化する免罪符じゃない。",
       "chapter": 6,
       "chapterTitle": "選択を裁くのは結果だけか",
       "card": "結果と正しさは別",
@@ -1431,8 +1832,9 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "何でも正当化する免罪符じゃない。"
     },
     {
       "role": "B",
@@ -1450,7 +1852,8 @@
       "revealCount": 3,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "でも、正解が保証されないなら、\nいざ決める時はどうする？"
     },
     {
       "role": "A",
@@ -1468,7 +1871,8 @@
       "revealCount": 3,
       "priorCount": 3,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "そこで思い出すのが、\nリヴァイの選択の話なんだ。"
     },
     {
       "role": "B",
@@ -1486,11 +1890,31 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.1
+      "revealAt": 0.1,
+      "caption": "じゃああの場面で仲間を信じた選択\nは、結局、間違いだったのかな。"
     },
     {
       "role": "A",
-      "text": "作中では仲間たちが犠牲になった。でも別の道を選べば全員が助かったとは確認できない。",
+      "text": "作中では仲間たちが犠牲になった。",
+      "chapter": 7,
+      "chapterTitle": "リヴァイの決断論を読み直す",
+      "card": "見えなかったもう一つの未来",
+      "visual": "outcome",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "caption": "作中では仲間たちが犠牲になった。"
+    },
+    {
+      "role": "A",
+      "text": "でも別の道を選べば全員が助かったとは確認できない。",
       "chapter": 7,
       "chapterTitle": "リヴァイの決断論を読み直す",
       "card": "見えなかったもう一つの未来",
@@ -1504,7 +1928,8 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "でも別の道を選べば全員が助\nかったとは確認できない。"
     },
     {
       "role": "B",
@@ -1522,11 +1947,31 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "結果を知っている視聴者も、\nもう一つの未来は知らないのか。"
     },
     {
       "role": "A",
-      "text": "そう。結果を受けて過去の意味は変わる。でも選ばなかった道の結果までは分からない。",
+      "text": "そう。結果を受けて過去の意味は変わる。",
+      "chapter": 7,
+      "chapterTitle": "リヴァイの決断論を読み直す",
+      "card": "見えなかったもう一つの未来",
+      "visual": "outcome",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0.3,
+      "caption": "そう。\n結果を受けて過去の意味は変わる。"
+    },
+    {
+      "role": "A",
+      "text": "でも選ばなかった道の結果までは分からない。",
       "chapter": 7,
       "chapterTitle": "リヴァイの決断論を読み直す",
       "card": "見えなかったもう一つの未来",
@@ -1540,7 +1985,8 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "でも選ばなかった道の結\n果までは分からない。"
     },
     {
       "role": "B",
@@ -1558,11 +2004,31 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 2,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "後から振り返っても、\n全知にはなれないんだね。"
     },
     {
       "role": "A",
-      "text": "だからリヴァイのわからないは、単なる優柔不断ではない。選択に絶対の保証を求めない態度として読める。",
+      "text": "だからリヴァイのわからないは、単なる優柔不断ではない。",
+      "chapter": 7,
+      "chapterTitle": "リヴァイの決断論を読み直す",
+      "card": "見えなかったもう一つの未来",
+      "visual": "outcome",
+      "purpose": "回収",
+      "gap": 0.09,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "理解更新",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0.3,
+      "caption": "だからリヴァイのわからないは、\n単なる優柔不断ではない。"
+    },
+    {
+      "role": "A",
+      "text": "選択に絶対の保証を求めない態度として読める。",
       "chapter": 7,
       "chapterTitle": "リヴァイの決断論を読み直す",
       "card": "見えなかったもう一つの未来",
@@ -1576,7 +2042,8 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "選択に絶対の保証を求め\nない態度として読める。"
     },
     {
       "role": "A",
@@ -1594,7 +2061,8 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "誰かが正しい答えを知っているは\nずだ、という期待があるよね。"
     },
     {
       "role": "B",
@@ -1612,11 +2080,31 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "先輩、親、専門家、世間。\n正解を言ってくれる何か。"
     },
     {
       "role": "A",
-      "text": "その保証がないまま決断することを、ここではジジェク的な問題として考えたい。",
+      "text": "その保証がないまま決断することを、",
+      "chapter": 7,
+      "chapterTitle": "リヴァイの決断論を読み直す",
+      "card": "選択の前に保証はない",
+      "visual": "act",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": true,
+      "layout": "speaker",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "その保証がないまま\n決断することを、"
+    },
+    {
+      "role": "A",
+      "text": "ここではジジェク的な問題として考えたい。",
       "chapter": 7,
       "chapterTitle": "リヴァイの決断論を読み直す",
       "card": "選択の前に保証はない",
@@ -1629,8 +2117,9 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "ここではジジェク的な\n問題として考えたい。"
     },
     {
       "role": "B",
@@ -1648,7 +2137,8 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "何も考えずに賭けろ、\nというわけではないんだな。"
     },
     {
       "role": "A",
@@ -1666,7 +2156,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "考え抜いても、答えが確定し\nない場面があるということ。"
     },
     {
       "role": "B",
@@ -1684,7 +2175,8 @@
       "revealCount": 3,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "でもエレンは、後半になる\nと未来の記憶を持つよね。"
     },
     {
       "role": "A",
@@ -1702,7 +2194,8 @@
       "revealCount": 3,
       "priorCount": 3,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "そう。ここで最初の問題が、\n逆向きになる。"
     },
     {
       "role": "B",
@@ -1720,11 +2213,31 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "過去から未来へ進むはずが、進撃の\n巨人では未来の記憶が過去に届く。"
     },
     {
       "role": "A",
-      "text": "未来のエレンが父グリシャの選択に関わり、その過去が今のエレンを生んでいる。",
+      "text": "未来のエレンが父グリシャの選択に関わり、",
+      "chapter": 8,
+      "chapterTitle": "対照：未来を知るエレン",
+      "card": "二種類の時間",
+      "visual": "time",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "未来のエレンが父グリ\nシャの選択に関わり、"
+    },
+    {
+      "role": "A",
+      "text": "その過去が今のエレンを生んでいる。",
       "chapter": 8,
       "chapterTitle": "対照：未来を知るエレン",
       "card": "二種類の時間",
@@ -1737,8 +2250,9 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "その過去が今のエレ\nンを生んでいる。"
     },
     {
       "role": "B",
@@ -1756,7 +2270,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "原因と結果が輪にな\nっているみたいだ。"
     },
     {
       "role": "A",
@@ -1774,7 +2289,8 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ただし、現実の遡及性はタ\nイムトラベルじゃない。"
     },
     {
       "role": "A",
@@ -1792,7 +2308,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "作品が超自然的に描く因果の輪と、\n哲学上の意味の生成を区別しよう。"
     },
     {
       "role": "B",
@@ -1810,7 +2327,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "それでも、結果が自分の前提を\n作るという構造は似ているね。"
     },
     {
       "role": "A",
@@ -1828,7 +2346,8 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "例えば、もう夜中にスマホを\n見ないと決めた人がいる。"
     },
     {
       "role": "B",
@@ -1846,7 +2365,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "俺か。"
     },
     {
       "role": "A",
@@ -1864,7 +2384,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "ベッドで動画を開いた。誰かに\n脅されて開いたわけではない。"
     },
     {
       "role": "B",
@@ -1882,7 +2403,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "自分が見たかったから、\n自分で開いた。"
     },
     {
       "role": "A",
@@ -1900,7 +2422,8 @@
       "revealCount": 2,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "でも、開きたいという欲望\nを自分で自由に消せる？"
     },
     {
       "role": "B",
@@ -1918,7 +2441,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "それができるなら苦労してないよ。"
     },
     {
       "role": "A",
@@ -1936,7 +2460,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "自分で選んだことと、自分の欲望\nに縛られていることは両立する。"
     },
     {
       "role": "B",
@@ -1954,11 +2479,31 @@
       "revealCount": 1,
       "priorCount": 0,
       "revealAt": 0.15,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "それがエレンの自由なのか。"
     },
     {
       "role": "A",
-      "text": "彼は、仲間や島を守る理由を語る一方で、自分自身の破壊への欲望も告白する。",
+      "text": "彼は、仲間や島を守る理由を語る一方で、",
+      "chapter": 8,
+      "chapterTitle": "対照：未来を知るエレン",
+      "card": "選択した／させられた",
+      "visual": "eren",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "彼は、\n仲間や島を守る理由を語る一方で、"
+    },
+    {
+      "role": "A",
+      "text": "自分自身の破壊への欲望も告白する。",
       "chapter": 8,
       "chapterTitle": "対照：未来を知るエレン",
       "card": "選択した／させられた",
@@ -1971,8 +2516,9 @@
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "自分自身の破壊への\n欲望も告白する。"
     },
     {
       "role": "B",
@@ -1990,7 +2536,8 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "正しい目的のために、\n仕方なくやっただけじゃないのか。"
     },
     {
       "role": "A",
@@ -2008,11 +2555,31 @@
       "revealCount": 1,
       "priorCount": 1,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "作品はそれだけでは説明で\nきない部分を残している。"
     },
     {
       "role": "A",
-      "text": "自由を求めること自体が、自分を縛る。だから自由の奴隷という逆説が生まれる。",
+      "text": "自由を求めること自体が、自分を縛る。",
+      "chapter": 8,
+      "chapterTitle": "対照：未来を知るエレン",
+      "card": "選択した／させられた",
+      "visual": "eren",
+      "purpose": "説明・反例・反応",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "holdCaption": false,
+      "caption": "自由を求めること自体が、\n自分を縛る。"
+    },
+    {
+      "role": "A",
+      "text": "だから自由の奴隷という逆説が生まれる。",
       "chapter": 8,
       "chapterTitle": "対照：未来を知るエレン",
       "card": "選択した／させられた",
@@ -2024,9 +2591,10 @@
       "beatLabel": "展開",
       "delivery": "自然で知的な会話。説明は相手の反応を受けて、重要な語に抑揚。",
       "revealCount": 2,
-      "priorCount": 1,
-      "revealAt": 0.3,
-      "holdCaption": false
+      "priorCount": 2,
+      "revealAt": 0,
+      "holdCaption": false,
+      "caption": "だから自由の奴隷とい\nう逆説が生まれる。"
     },
     {
       "role": "B",
@@ -2044,7 +2612,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "選ぶ主体がいることと、その主体\nが自由であることは違うんだね。"
     },
     {
       "role": "A",
@@ -2062,7 +2631,8 @@
       "revealCount": 2,
       "priorCount": 2,
       "revealAt": 0.3,
-      "holdCaption": false
+      "holdCaption": false,
+      "caption": "そう。ただ、欲望を認めるだけで本\n当に自由になるかは、別の問題。"
     },
     {
       "role": "B",
@@ -2080,11 +2650,31 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 0,
-      "revealAt": 0.1
+      "revealAt": 0.1,
+      "caption": "リヴァイとエレンって、\n正反対の場所にいるみたいだ。"
     },
     {
       "role": "A",
-      "text": "リヴァイは結果を知らずに選ぶ。エレンは未来の記憶に縛られながら選ぶ。",
+      "text": "リヴァイは結果を知らずに選ぶ。",
+      "chapter": 9,
+      "chapterTitle": "まだ結末を知らない私たち",
+      "card": "決断するとは何か",
+      "visual": "levi_final",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "caption": "リヴァイは結果を知らずに選ぶ。"
+    },
+    {
+      "role": "A",
+      "text": "エレンは未来の記憶に縛られながら選ぶ。",
       "chapter": 9,
       "chapterTitle": "まだ結末を知らない私たち",
       "card": "決断するとは何か",
@@ -2098,7 +2688,8 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "エレンは未来の記憶に\n縛られながら選ぶ。"
     },
     {
       "role": "B",
@@ -2116,11 +2707,31 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "俺たちは普通、正しい答えさえ分か\nれば、自由に選べると思っている。"
     },
     {
       "role": "A",
-      "text": "でも、正しい答えが誰かから与えられるなら、自分で選ぶことは何を意味するのかな。",
+      "text": "でも、正しい答えが誰かから与えられるなら、",
+      "chapter": 9,
+      "chapterTitle": "まだ結末を知らない私たち",
+      "card": "決断するとは何か",
+      "visual": "levi_final",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.3,
+      "caption": "でも、正しい答えが誰か\nから与えられるなら、"
+    },
+    {
+      "role": "A",
+      "text": "自分で選ぶことは何を意味するのかな。",
       "chapter": 9,
       "chapterTitle": "まだ結末を知らない私たち",
       "card": "決断するとは何か",
@@ -2134,7 +2745,8 @@
       "holdCaption": false,
       "revealCount": 1,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "自分で選ぶことは何\nを意味するのかな。"
     },
     {
       "role": "B",
@@ -2152,11 +2764,31 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 1,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "かといって、何も考えずに\n飛び込めって話じゃない。"
     },
     {
       "role": "A",
-      "text": "できる限り考える。それでも判断を保証する何かがないとき、自分で選ぶしかない。",
+      "text": "できる限り考える。それでも判断を保証する何かがないとき、",
+      "chapter": 9,
+      "chapterTitle": "まだ結末を知らない私たち",
+      "card": "決断するとは何か",
+      "visual": "levi_final",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0.3,
+      "caption": "できる限り考える。それでも判\n断を保証する何かがないとき、"
+    },
+    {
+      "role": "A",
+      "text": "自分で選ぶしかない。",
       "chapter": 9,
       "chapterTitle": "まだ結末を知らない私たち",
       "card": "決断するとは何か",
@@ -2170,7 +2802,8 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "自分で選ぶしかない。"
     },
     {
       "role": "B",
@@ -2188,11 +2821,31 @@
       "holdCaption": false,
       "revealCount": 2,
       "priorCount": 2,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "選んだ後も、何をしたか、その結果\nが何を意味するかは問い直せる。"
     },
     {
       "role": "A",
-      "text": "事後目的論という言葉で考えていたのは、過去の意味は未来にも開かれている、ということだったね。",
+      "text": "事後目的論という言葉で考えていたのは、",
+      "chapter": 9,
+      "chapterTitle": "まだ結末を知らない私たち",
+      "card": "決断するとは何か",
+      "visual": "levi_final",
+      "purpose": "展開・反論",
+      "gap": 0.09,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "展開",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 2,
+      "revealAt": 0.3,
+      "caption": "事後目的論という言葉\nで考えていたのは、"
+    },
+    {
+      "role": "A",
+      "text": "過去の意味は未来にも開かれている、ということだったね。",
       "chapter": 9,
       "chapterTitle": "まだ結末を知らない私たち",
       "card": "決断するとは何か",
@@ -2205,8 +2858,9 @@
       "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
       "holdCaption": false,
       "revealCount": 3,
-      "priorCount": 2,
-      "revealAt": 0.3
+      "priorCount": 3,
+      "revealAt": 0,
+      "caption": "過去の意味は未来にも開かれて\nいる、ということだったね。"
     },
     {
       "role": "B",
@@ -2224,11 +2878,31 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0.3
+      "revealAt": 0.3,
+      "caption": "未来の答えが分からない今、\n俺たちはまだ物語の途中にいる。"
     },
     {
       "role": "A",
-      "text": "リヴァイのわからないは、その途中にいる人間の言葉なのかもしれない。",
+      "text": "リヴァイのわからないは、その途中に",
+      "chapter": 9,
+      "chapterTitle": "まだ結末を知らない私たち",
+      "card": "決断するとは何か",
+      "visual": "levi_final",
+      "purpose": "回収",
+      "gap": 0.09,
+      "close": false,
+      "layout": "duo",
+      "beatLabel": "理解更新",
+      "delivery": "落ち着いた知性派。相手の反応を受けて自然な抑揚。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0.3,
+      "caption": "リヴァイのわからないは、\nその途中に"
+    },
+    {
+      "role": "A",
+      "text": "いる人間の言葉なのかもしれない。",
       "chapter": 9,
       "chapterTitle": "まだ結末を知らない私たち",
       "card": "決断するとは何か",
@@ -2242,7 +2916,8 @@
       "holdCaption": false,
       "revealCount": 3,
       "priorCount": 3,
-      "revealAt": 0.3
+      "revealAt": 0,
+      "caption": "いる人間の言葉なのかもしれない。"
     }
   ],
   "cues": [
@@ -2269,125 +2944,90 @@
     },
     {
       "id": "a24",
-      "line": 4,
+      "line": 6,
       "fraction": 0.4,
       "length": 0.4,
       "db": -20
     },
     {
       "id": "a22",
-      "line": 7,
-      "fraction": 0.4,
+      "line": 9,
+      "fraction": 0.6956521739130435,
       "length": 0.4,
       "db": -20
     },
     {
       "id": "white",
-      "line": 8,
+      "line": 11,
       "fraction": 0,
       "length": 0.6,
       "db": -18
     },
     {
       "id": "a118",
-      "line": 8,
+      "line": 11,
       "fraction": 0,
       "length": 0.45,
       "db": -17
     },
     {
       "id": "a53",
-      "line": 10,
+      "line": 13,
       "fraction": 0.45,
       "length": 0.35,
       "db": -19
     },
     {
       "id": "a22",
-      "line": 12,
+      "line": 15,
       "fraction": 0.45,
       "length": 0.35,
       "db": -19
     },
     {
       "id": "a26",
-      "line": 14,
+      "line": 17,
       "fraction": 0.55,
       "length": 0.45,
       "db": -21
     },
     {
       "id": "white",
-      "line": 15,
+      "line": 18,
       "fraction": 0,
       "length": 0.62,
       "db": -17
     },
     {
       "id": "a0",
-      "line": 15,
+      "line": 18,
       "fraction": 0,
       "length": 0.45,
       "db": -19
     },
     {
       "id": "a22",
-      "line": 16,
-      "fraction": 0.4,
-      "length": 0.4,
-      "db": -20
-    },
-    {
-      "id": "a24",
       "line": 19,
       "fraction": 0.4,
       "length": 0.4,
       "db": -20
     },
     {
+      "id": "a24",
+      "line": 23,
+      "fraction": 0.7789473684210527,
+      "length": 0.4,
+      "db": -20
+    },
+    {
       "id": "a26",
-      "line": 21,
-      "fraction": 0.55,
+      "line": 27,
+      "fraction": 0.9428571428571428,
       "length": 0.45,
       "db": -20
     },
     {
       "id": "blue",
-      "line": 22,
-      "fraction": 0,
-      "length": 0.6,
-      "db": -18
-    },
-    {
-      "id": "a24",
-      "line": 22,
-      "fraction": 0,
-      "length": 0.45,
-      "db": -17
-    },
-    {
-      "id": "a26",
-      "line": 24,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
-      "id": "a118",
-      "line": 26,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
-      "id": "a26",
-      "line": 28,
-      "fraction": 0.55,
-      "length": 0.45,
-      "db": -21
-    },
-    {
-      "id": "white",
       "line": 29,
       "fraction": 0,
       "length": 0.6,
@@ -2403,146 +3043,118 @@
     {
       "id": "a26",
       "line": 31,
-      "fraction": 0.45,
+      "fraction": 0.45000000000000007,
       "length": 0.35,
       "db": -19
     },
     {
       "id": "a118",
       "line": 33,
-      "fraction": 0.45,
+      "fraction": 0.825,
       "length": 0.35,
       "db": -19
     },
     {
       "id": "a26",
-      "line": 34,
+      "line": 36,
       "fraction": 0.55,
       "length": 0.45,
       "db": -21
     },
     {
-      "id": "blue",
-      "line": 35,
+      "id": "white",
+      "line": 37,
       "fraction": 0,
       "length": 0.6,
       "db": -18
     },
     {
-      "id": "a94",
-      "line": 35,
+      "id": "a24",
+      "line": 37,
       "fraction": 0,
       "length": 0.45,
       "db": -17
     },
     {
-      "id": "a107",
-      "line": 37,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
-      "id": "a130",
+      "id": "a26",
       "line": 39,
       "fraction": 0.45,
       "length": 0.35,
       "db": -19
     },
     {
-      "id": "a26",
-      "line": 40,
-      "fraction": 0.55,
-      "length": 0.45,
-      "db": -21
-    },
-    {
-      "id": "white",
+      "id": "a118",
       "line": 41,
-      "fraction": 0,
-      "length": 0.6,
-      "db": -18
-    },
-    {
-      "id": "a94",
-      "line": 41,
-      "fraction": 0,
-      "length": 0.45,
-      "db": -17
-    },
-    {
-      "id": "a107",
-      "line": 43,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
-      "id": "a130",
-      "line": 45,
       "fraction": 0.45,
       "length": 0.35,
       "db": -19
     },
     {
       "id": "a26",
-      "line": 49,
+      "line": 42,
       "fraction": 0.55,
       "length": 0.45,
       "db": -21
     },
     {
       "id": "blue",
-      "line": 50,
+      "line": 43,
       "fraction": 0,
       "length": 0.6,
       "db": -18
     },
     {
-      "id": "a26",
-      "line": 50,
+      "id": "a94",
+      "line": 43,
       "fraction": 0,
       "length": 0.45,
       "db": -17
     },
     {
-      "id": "a118",
-      "line": 52,
-      "fraction": 0.45,
+      "id": "a107",
+      "line": 47,
+      "fraction": 0.015789473684210565,
       "length": 0.35,
       "db": -19
     },
     {
-      "id": "a53",
-      "line": 54,
-      "fraction": 0.45,
+      "id": "a130",
+      "line": 49,
+      "fraction": 0.9,
       "length": 0.35,
       "db": -19
     },
     {
       "id": "a26",
-      "line": 55,
+      "line": 51,
       "fraction": 0.55,
       "length": 0.45,
       "db": -21
     },
     {
       "id": "white",
-      "line": 56,
+      "line": 52,
       "fraction": 0,
       "length": 0.6,
       "db": -18
     },
     {
-      "id": "a26",
-      "line": 56,
+      "id": "a94",
+      "line": 52,
       "fraction": 0,
       "length": 0.45,
       "db": -17
     },
     {
-      "id": "a118",
-      "line": 58,
+      "id": "a107",
+      "line": 54,
+      "fraction": 0.45,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "a130",
+      "line": 56,
       "fraction": 0.45,
       "length": 0.35,
       "db": -19
@@ -2562,270 +3174,214 @@
       "db": -18
     },
     {
-      "id": "a107",
+      "id": "a26",
       "line": 61,
       "fraction": 0,
       "length": 0.45,
       "db": -17
     },
     {
-      "id": "a130",
-      "line": 63,
-      "fraction": 0.45,
+      "id": "a118",
+      "line": 64,
+      "fraction": 0.9529411764705882,
       "length": 0.35,
       "db": -19
     },
     {
-      "id": "a96",
-      "line": 65,
+      "id": "a53",
+      "line": 67,
       "fraction": 0.45,
       "length": 0.35,
       "db": -19
     },
     {
       "id": "a26",
-      "line": 67,
+      "line": 68,
       "fraction": 0.55,
       "length": 0.45,
       "db": -21
     },
     {
       "id": "white",
-      "line": 68,
+      "line": 69,
+      "fraction": 0,
+      "length": 0.6,
+      "db": -18
+    },
+    {
+      "id": "a26",
+      "line": 69,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -17
+    },
+    {
+      "id": "a118",
+      "line": 72,
+      "fraction": 0.99,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "a26",
+      "line": 75,
+      "fraction": 0.55,
+      "length": 0.45,
+      "db": -21
+    },
+    {
+      "id": "blue",
+      "line": 76,
       "fraction": 0,
       "length": 0.6,
       "db": -18
     },
     {
       "id": "a107",
-      "line": 68,
+      "line": 76,
       "fraction": 0,
       "length": 0.45,
       "db": -17
     },
     {
       "id": "a130",
-      "line": 70,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
-      "id": "a96",
-      "line": 72,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
-      "id": "a26",
-      "line": 74,
-      "fraction": 0.55,
-      "length": 0.45,
-      "db": -21
-    },
-    {
-      "id": "blue",
-      "line": 75,
-      "fraction": 0,
-      "length": 0.6,
-      "db": -18
-    },
-    {
-      "id": "a118",
-      "line": 75,
-      "fraction": 0,
-      "length": 0.45,
-      "db": -17
-    },
-    {
-      "id": "black",
-      "line": 75,
-      "fraction": 0.4,
-      "length": 0.6,
-      "db": -18
-    },
-    {
-      "id": "a53",
-      "line": 75,
-      "fraction": 0.4,
-      "length": 0.4,
-      "db": -18
-    },
-    {
-      "id": "a53",
-      "line": 77,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
-      "id": "a22",
       "line": 79,
       "fraction": 0.45,
       "length": 0.35,
       "db": -19
     },
     {
+      "id": "a96",
+      "line": 81,
+      "fraction": 0.45,
+      "length": 0.35,
+      "db": -19
+    },
+    {
       "id": "a26",
-      "line": 80,
+      "line": 83,
       "fraction": 0.55,
       "length": 0.45,
       "db": -21
     },
     {
       "id": "white",
-      "line": 81,
+      "line": 84,
       "fraction": 0,
-      "length": 0.62,
+      "length": 0.6,
+      "db": -18
+    },
+    {
+      "id": "a107",
+      "line": 84,
+      "fraction": 0,
+      "length": 0.45,
       "db": -17
     },
     {
-      "id": "a0",
-      "line": 81,
+      "id": "a130",
+      "line": 86,
+      "fraction": 0.45,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "a96",
+      "line": 88,
+      "fraction": 0.45,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "a26",
+      "line": 90,
+      "fraction": 0.55,
+      "length": 0.45,
+      "db": -21
+    },
+    {
+      "id": "blue",
+      "line": 91,
+      "fraction": 0,
+      "length": 0.6,
+      "db": -18
+    },
+    {
+      "id": "a118",
+      "line": 91,
       "fraction": 0,
       "length": 0.45,
+      "db": -17
+    },
+    {
+      "id": "black",
+      "line": 91,
+      "fraction": 0.4,
+      "length": 0.6,
+      "db": -18
+    },
+    {
+      "id": "a53",
+      "line": 91,
+      "fraction": 0.4,
+      "length": 0.4,
+      "db": -18
+    },
+    {
+      "id": "a53",
+      "line": 93,
+      "fraction": 0.45,
+      "length": 0.35,
       "db": -19
     },
     {
       "id": "a22",
-      "line": 82,
-      "fraction": 0.4,
-      "length": 0.4,
-      "db": -20
-    },
-    {
-      "id": "a24",
-      "line": 85,
-      "fraction": 0.4,
-      "length": 0.4,
-      "db": -20
-    },
-    {
-      "id": "a26",
-      "line": 86,
-      "fraction": 0.55,
-      "length": 0.45,
-      "db": -20
-    },
-    {
-      "id": "blue",
-      "line": 87,
-      "fraction": 0,
-      "length": 0.6,
-      "db": -18
-    },
-    {
-      "id": "a130",
-      "line": 87,
-      "fraction": 0,
-      "length": 0.45,
-      "db": -17
-    },
-    {
-      "id": "a96",
-      "line": 89,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
-      "id": "a24",
-      "line": 91,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
-      "id": "a26",
-      "line": 93,
-      "fraction": 0.55,
-      "length": 0.45,
-      "db": -21
-    },
-    {
-      "id": "white",
-      "line": 94,
-      "fraction": 0,
-      "length": 0.6,
-      "db": -18
-    },
-    {
-      "id": "a130",
-      "line": 94,
-      "fraction": 0,
-      "length": 0.45,
-      "db": -17
-    },
-    {
-      "id": "a96",
       "line": 96,
       "fraction": 0.45,
       "length": 0.35,
       "db": -19
     },
     {
-      "id": "a24",
-      "line": 98,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
       "id": "a26",
-      "line": 99,
+      "line": 97,
       "fraction": 0.55,
       "length": 0.45,
       "db": -21
     },
     {
       "id": "white",
-      "line": 100,
+      "line": 98,
       "fraction": 0,
-      "length": 0.6,
-      "db": -18
-    },
-    {
-      "id": "a53",
-      "line": 100,
-      "fraction": 0,
-      "length": 0.45,
+      "length": 0.62,
       "db": -17
     },
     {
-      "id": "a22",
-      "line": 102,
-      "fraction": 0.45,
-      "length": 0.35,
+      "id": "a0",
+      "line": 98,
+      "fraction": 0,
+      "length": 0.45,
       "db": -19
     },
     {
-      "id": "black",
-      "line": 103,
-      "fraction": 0.4,
-      "length": 0.6,
-      "db": -18
+      "id": "a22",
+      "line": 100,
+      "fraction": 0.016000000000000084,
+      "length": 0.4,
+      "db": -20
     },
     {
-      "id": "a53",
-      "line": 103,
+      "id": "a24",
+      "line": 104,
       "fraction": 0.4,
       "length": 0.4,
-      "db": -18
-    },
-    {
-      "id": "a94",
-      "line": 104,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
+      "db": -20
     },
     {
       "id": "a26",
-      "line": 106,
-      "fraction": 0.55,
+      "line": 105,
+      "fraction": 0.99,
       "length": 0.45,
-      "db": -21
+      "db": -20
     },
     {
       "id": "blue",
@@ -2835,72 +3391,191 @@
       "db": -18
     },
     {
-      "id": "a96",
+      "id": "a130",
       "line": 107,
       "fraction": 0,
       "length": 0.45,
       "db": -17
     },
     {
-      "id": "a24",
+      "id": "a96",
       "line": 109,
-      "fraction": 0.45,
+      "fraction": 0.9794117647058824,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "a24",
+      "line": 112,
+      "fraction": 0.45000000000000007,
       "length": 0.35,
       "db": -19
     },
     {
       "id": "a26",
-      "line": 111,
-      "fraction": 0.45,
-      "length": 0.35,
-      "db": -19
-    },
-    {
-      "id": "a26",
-      "line": 113,
+      "line": 114,
       "fraction": 0.55,
       "length": 0.45,
       "db": -21
     },
     {
       "id": "white",
-      "line": 114,
+      "line": 115,
+      "fraction": 0,
+      "length": 0.6,
+      "db": -18
+    },
+    {
+      "id": "a130",
+      "line": 115,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -17
+    },
+    {
+      "id": "a96",
+      "line": 118,
+      "fraction": 0.44999999999999996,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "a24",
+      "line": 120,
+      "fraction": 0.45,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "a26",
+      "line": 121,
+      "fraction": 0.55,
+      "length": 0.45,
+      "db": -21
+    },
+    {
+      "id": "white",
+      "line": 122,
+      "fraction": 0,
+      "length": 0.6,
+      "db": -18
+    },
+    {
+      "id": "a53",
+      "line": 122,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -17
+    },
+    {
+      "id": "a22",
+      "line": 124,
+      "fraction": 0.45,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "black",
+      "line": 125,
+      "fraction": 0.4,
+      "length": 0.6,
+      "db": -18
+    },
+    {
+      "id": "a53",
+      "line": 125,
+      "fraction": 0.4,
+      "length": 0.4,
+      "db": -18
+    },
+    {
+      "id": "a94",
+      "line": 126,
+      "fraction": 0.45,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "a26",
+      "line": 128,
+      "fraction": 0.55,
+      "length": 0.45,
+      "db": -21
+    },
+    {
+      "id": "blue",
+      "line": 129,
+      "fraction": 0,
+      "length": 0.6,
+      "db": -18
+    },
+    {
+      "id": "a96",
+      "line": 129,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -17
+    },
+    {
+      "id": "a24",
+      "line": 132,
+      "fraction": 0.45000000000000007,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "a26",
+      "line": 134,
+      "fraction": 0.9250000000000002,
+      "length": 0.35,
+      "db": -19
+    },
+    {
+      "id": "a26",
+      "line": 137,
+      "fraction": 0.55,
+      "length": 0.45,
+      "db": -21
+    },
+    {
+      "id": "white",
+      "line": 138,
       "fraction": 0,
       "length": 0.62,
       "db": -17
     },
     {
       "id": "a0",
-      "line": 114,
+      "line": 138,
       "fraction": 0,
       "length": 0.45,
       "db": -19
     },
     {
       "id": "a22",
-      "line": 115,
-      "fraction": 0.4,
+      "line": 139,
+      "fraction": 0.9066666666666667,
       "length": 0.4,
       "db": -20
     },
     {
       "id": "a24",
-      "line": 118,
-      "fraction": 0.4,
+      "line": 144,
+      "fraction": 0.4000000000000001,
       "length": 0.4,
       "db": -20
     },
     {
       "id": "a22",
-      "line": 121,
-      "fraction": 0.4,
+      "line": 148,
+      "fraction": 0.9684210526315791,
       "length": 0.4,
       "db": -20
     },
     {
       "id": "a26",
-      "line": 123,
-      "fraction": 0.55,
+      "line": 152,
+      "fraction": 0.07187500000000013,
       "length": 0.45,
       "db": -20
     }
@@ -2989,11 +3664,11 @@
       "items": [
         [
           "A",
-          "事後性：後の経験が以前の意味を変える"
+          "事後性：／後の経験が以前の意味を変える"
         ],
         [
           "B",
-          "縫い止め点：意味の連鎖を一時的に固定"
+          "縫い止め点：／意味の連鎖を一時的に固定"
         ]
       ],
       "note": "Freud / Lacan の概念を簡略化"
@@ -3113,7 +3788,7 @@
         ],
         [
           "B",
-          "作中の因果：未来の記憶が過去に届く"
+          "作中の因果：／未来の記憶が過去に届く"
         ]
       ],
       "note": "作品の超自然的設定と哲学を区別"
