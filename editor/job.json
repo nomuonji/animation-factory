@@ -778,12 +778,12 @@
     },
     {
       "role": "A",
-      "text": "そして、もっと不思議なことがある。",
-      "caption": "そして、\nもっと不思議なことがある。",
+      "text": "そこで、ジジェクという思想家を紹介したい。",
+      "caption": "そこで、ジジェクという\n思想家を紹介したい。",
       "chapter": 2,
       "chapterTitle": "正解を知らないのか、存在しないのか",
-      "card": "同じ「わからない」でも違う",
-      "visual": "exam",
+      "card": "ジジェクの問い：過去の意味はいつ決まる？",
+      "visual": "zizek_intro",
       "purpose": "対話",
       "gap": 0.16,
       "close": false,
@@ -791,20 +791,95 @@
       "beatLabel": "",
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
-      "revealCount": 2,
-      "priorCount": 2,
+      "revealCount": 0,
+      "priorCount": 0,
       "revealAt": 0,
       "questionShort": "二つのわからないとは？",
-      "takeaway": "選ばなかった未来は不明"
+      "takeaway": "選ばなかった未来は不明",
+      "illustration": "zizek",
+      "illustrationText": [
+        "現代の思想家"
+      ]
     },
     {
       "role": "A",
-      "text": "結末が出ると、過去の意味まで変わるんだ。",
-      "caption": "結末が出ると、\n過去の意味まで変わるんだ。",
+      "text": "スラヴォイ・ジジェク。スロベニアの思想家。",
+      "caption": "スラヴォイ・ジジェク。\nスロベニアの思想家。",
       "chapter": 2,
       "chapterTitle": "正解を知らないのか、存在しないのか",
-      "card": "同じ「わからない」でも違う",
-      "visual": "exam",
+      "card": "ジジェクの問い：過去の意味はいつ決まる？",
+      "visual": "zizek_intro",
+      "purpose": "前提の明示",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0.1,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "",
+      "illustration": "zizek",
+      "illustrationText": [
+        "ヘーゲルとラカン"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "ヘーゲルとラカンを結びつけて読む人だよ。",
+      "caption": "ヘーゲルとラカンを結\nびつけて読む人だよ。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "ジジェクの問い：過去の意味はいつ決まる？",
+      "visual": "zizek_intro",
+      "purpose": "前提の明示",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0.1,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "",
+      "illustration": "zizek",
+      "illustrationText": [
+        "思想の接続"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "未来を知らないこととは、別の問題を考える。",
+      "caption": "未来を知らないこととは、\n別の問題を考える。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "ジジェクの問い：過去の意味はいつ決まる？",
+      "visual": "zizek_intro",
+      "purpose": "前提の明示",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.1,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": ""
+    },
+    {
+      "role": "A",
+      "text": "後の出来事が、過去の意味を変えるという考え。",
+      "caption": "後の出来事が、\n過去の意味を変えるという考え。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "ジジェクの問い：過去の意味はいつ決まる？",
+      "visual": "zizek_intro",
       "purpose": "理解の反転",
       "gap": 0.52,
       "close": true,
@@ -813,19 +888,19 @@
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
       "revealCount": 2,
-      "priorCount": 2,
+      "priorCount": 1,
       "revealAt": 0,
       "questionShort": "二つのわからないとは？",
       "takeaway": "選ばなかった未来は不明"
     },
     {
       "role": "A",
-      "text": "予測の問題だけではない、ということ。",
-      "caption": "予測の問題だけではない、\nということ。",
+      "text": "遡及性という考え方を、ここでは取り上げる。",
+      "caption": "遡及性という考え方を、\nここでは取り上げる。",
       "chapter": 2,
       "chapterTitle": "正解を知らないのか、存在しないのか",
-      "card": "同じ「わからない」でも違う",
-      "visual": "exam",
+      "card": "ジジェクの問い：過去の意味はいつ決まる？",
+      "visual": "zizek_intro",
       "purpose": "補足・理解の定着",
       "gap": 0.18,
       "close": false,
@@ -833,20 +908,20 @@
       "beatLabel": "",
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
-      "revealCount": 2,
+      "revealCount": 3,
       "priorCount": 2,
       "revealAt": 0,
       "questionShort": "二つのわからないとは？",
-      "takeaway": "選ばなかった未来は不明"
+      "takeaway": ""
     },
     {
       "role": "B",
-      "text": "未来の話なのに、過去が変わる？",
-      "caption": "未来の話なのに、過去が変わる？",
+      "text": "過去の意味が変わるって、どういうこと？",
+      "caption": "過去の意味が変わるって、\nどういうこと？",
       "chapter": 2,
       "chapterTitle": "正解を知らないのか、存在しないのか",
-      "card": "同じ「わからない」でも違う",
-      "visual": "exam",
+      "card": "ジジェクの問い：過去の意味はいつ決まる？",
+      "visual": "zizek_intro",
       "purpose": "回収",
       "gap": 0.65,
       "close": false,
@@ -854,16 +929,16 @@
       "beatLabel": "次の問い",
       "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
       "holdCaption": false,
-      "revealCount": 2,
-      "priorCount": 2,
+      "revealCount": 3,
+      "priorCount": 3,
       "revealAt": 0,
       "questionShort": "二つのわからないとは？",
-      "takeaway": "予測と意味は別"
+      "takeaway": ""
     },
     {
       "role": "A",
-      "text": "友達からメッセージが来たとしよう。",
-      "caption": "友達からメッセージ\nが来たとしよう。",
+      "text": "まず言葉の意味で、遡及性を体験してみよう。",
+      "caption": "まず言葉の意味で、\n遡及性を体験してみよう。",
       "chapter": 2,
       "chapterTitle": "正解を知らないのか、存在しないのか",
       "card": "意味が逆転する一言",
@@ -880,6 +955,31 @@
       "revealAt": 0,
       "questionShort": "二つのわからないとは？",
       "takeaway": "予測と意味は別",
+      "illustration": "message",
+      "illustrationText": [
+        "絶対に忘れない"
+      ]
+    },
+    {
+      "role": "A",
+      "text": "友達からメッセージが来たとしよう。",
+      "caption": "友達からメッセージ\nが来たとしよう。",
+      "chapter": 2,
+      "chapterTitle": "正解を知らないのか、存在しないのか",
+      "card": "意味が逆転する一言",
+      "visual": "letter",
+      "purpose": "前提の明示",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0.1,
+      "questionShort": "二つのわからないとは？",
+      "takeaway": "",
       "illustration": "message",
       "illustrationText": [
         "絶対に忘れない"
@@ -1175,8 +1275,8 @@
     },
     {
       "role": "A",
-      "text": "これを、人生の時間に広げてみよう。",
-      "caption": "これを、\n人生の時間に広げてみよう。",
+      "text": "次は、ジジェクの話を人生の選択に広げよう。",
+      "caption": "次は、ジジェクの話を人\n生の選択に広げよう。",
       "chapter": 3,
       "chapterTitle": "過去の意味は未来で変わる",
       "card": "同じ不合格、二つの未来",
@@ -1488,8 +1588,8 @@
     },
     {
       "role": "A",
-      "text": "こうした構造を、遡及性と呼ぶ。",
-      "caption": "こうした構造を、遡及性と呼ぶ。",
+      "text": "これが、さっき紹介した遡及性の一例だよ。",
+      "caption": "これが、\nさっき紹介した遡及性の一例だよ。",
       "chapter": 3,
       "chapterTitle": "過去の意味は未来で変わる",
       "card": "遡及性：未来から過去へ",
@@ -1509,8 +1609,8 @@
     },
     {
       "role": "B",
-      "text": "そきゅう、って後からさかのぼること？",
-      "caption": "そきゅう、\nって後からさかのぼること？",
+      "text": "言葉でも人生でも、後から意味が変わるんだ。",
+      "caption": "言葉でも人生でも、\n後から意味が変わるんだ。",
       "chapter": 3,
       "chapterTitle": "過去の意味は未来で変わる",
       "card": "遡及性：未来から過去へ",
@@ -1793,8 +1893,8 @@
     },
     {
       "role": "A",
-      "text": "その前に、ジジェクの話をしよう。",
-      "caption": "その前に、ジジェクの話をしよう。",
+      "text": "次は、ジジェクのいう必然性を考えてみよう。",
+      "caption": "次は、ジジェクのいう必\n然性を考えてみよう。",
       "chapter": 3,
       "chapterTitle": "過去の意味は未来で変わる",
       "card": "遡及性：未来から過去へ",
@@ -1818,8 +1918,8 @@
     },
     {
       "role": "B",
-      "text": "恋人に出会った日を、運命って呼ぶよね。",
-      "caption": "恋人に出会った日を、\n運命って呼ぶよね。",
+      "text": "恋人との出会いを、後から運命と呼ぶよね。",
+      "caption": "恋人との出会いを、\n後から運命と呼ぶよね。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
       "card": "運命はいつ生まれた？",
@@ -1843,8 +1943,8 @@
     },
     {
       "role": "A",
-      "text": "ここから登場するのが、スラヴォイ・ジジェク。",
-      "caption": "ここから登場するのが、\nスラヴォイ・ジジェク。",
+      "text": "ジジェクの考えは、単なる意味の変化に留まらない。",
+      "caption": "ジジェクの考えは、\n単なる意味の変化に留まらない。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
       "card": "運命はいつ生まれた？",
@@ -1868,8 +1968,8 @@
     },
     {
       "role": "A",
-      "text": "ヘーゲルとラカンを結びつけて読む現代の思想家。",
-      "caption": "ヘーゲルとラカンを結びつ\nけて読む現代の思想家。",
+      "text": "偶然だったものが、後から必要になるという話。",
+      "caption": "偶然だったものが、\n後から必要になるという話。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
       "card": "運命はいつ生まれた？",
@@ -2156,11 +2256,95 @@
     },
     {
       "role": "A",
-      "text": "最初から運命が決まっていた、と考える。",
-      "caption": "最初から運命が決まっていた、\nと考える。",
+      "text": "ここからは、番組独自の整理に切り替えるね。",
+      "caption": "ここからは、\n番組独自の整理に切り替えるね。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "番組独自の整理",
+      "visual": "telos_intro",
+      "purpose": "前提の明示",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 0,
+      "revealAt": 0.1,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
+    },
+    {
+      "role": "A",
+      "text": "次の二つは正式な哲学用語ではないよ。",
+      "caption": "次の二つは正式な哲\n学用語ではないよ。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "番組独自の整理",
+      "visual": "telos_intro",
+      "purpose": "前提の明示",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0.1,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
+    },
+    {
+      "role": "A",
+      "text": "ジジェク本人の命名でも、哲学史の分類でもない。",
+      "caption": "ジジェク本人の命名でも、\n哲学史の分類でもない。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "番組独自の整理",
+      "visual": "telos_intro",
+      "purpose": "前提の明示",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.1,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
+    },
+    {
+      "role": "B",
+      "text": "違いを考えるために、仮の名前を付けるのか。",
+      "caption": "違いを考えるために、\n仮の名前を付けるのか。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "番組独自の整理",
+      "visual": "telos_intro",
+      "purpose": "前提の明示",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "",
+      "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0.1,
+      "questionShort": "偶然は運命になる？",
+      "takeaway": "偶然が後から必然になる"
+    },
+    {
+      "role": "A",
+      "text": "まず、目的が先に決まっているという見方。",
+      "caption": "まず、目的が先に決ま\nっているという見方。",
+      "chapter": 4,
+      "chapterTitle": "偶然が運命に変わる",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
       "purpose": "問い・転換",
       "gap": 0.16,
@@ -2177,11 +2361,11 @@
     },
     {
       "role": "A",
-      "text": "これを仮に、事前目的論と呼ぼう。",
-      "caption": "これを仮に、事前目的論と呼ぼう。",
+      "text": "便宜上、こちらを事前目的論と呼ぼう。",
+      "caption": "便宜上、\nこちらを事前目的論と呼ぼう。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
       "purpose": "対話",
       "gap": 0.16,
@@ -2202,7 +2386,7 @@
       "caption": "ドングリが樫の木にな\nるようなイメージだ。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
       "purpose": "補足・理解の定着",
       "gap": 0.18,
@@ -2223,7 +2407,7 @@
       "caption": "設計図があって、\nその通りに進む感じ。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
       "purpose": "対話",
       "gap": 0.16,
@@ -2244,7 +2428,7 @@
       "caption": "目指すべきものが、\n先にあるわけね。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
       "purpose": "補足・理解の定着",
       "gap": 0.18,
@@ -2261,11 +2445,11 @@
     },
     {
       "role": "A",
-      "text": "逆に、結末が過去を運命にする。",
-      "caption": "逆に、結末が過去を運命にする。",
+      "text": "逆に、結果が出て過去の意味が定まるという見方。",
+      "caption": "逆に、結果が出て過去の意\n味が定まるという見方。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
       "purpose": "具体的な情報の開示",
       "gap": 0.16,
@@ -2282,17 +2466,17 @@
     },
     {
       "role": "A",
-      "text": "これを、事後目的論と呼ぶ。",
-      "caption": "これを、事後目的論と呼ぶ。",
+      "text": "こちらを、仮に事後目的論と呼ぼう。",
+      "caption": "こちらを、\n仮に事後目的論と呼ぼう。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
-      "purpose": "理解の反転",
-      "gap": 0.52,
-      "close": true,
-      "layout": "speaker",
-      "beatLabel": "ここがポイント",
+      "purpose": "比較のための命名",
+      "gap": 0.18,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "番組独自の仮称",
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
       "revealCount": 2,
@@ -2307,7 +2491,7 @@
       "caption": "偶然だった出来事が、\n後から必然に見える。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
       "purpose": "補足・理解の定着",
       "gap": 0.18,
@@ -2328,13 +2512,13 @@
       "caption": "運命を発見するのか、\n運命が生まれるのか。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
-      "purpose": "対話",
-      "gap": 0.16,
-      "close": false,
-      "layout": "board",
-      "beatLabel": "",
+      "purpose": "理解の反転",
+      "gap": 0.52,
+      "close": true,
+      "layout": "speaker",
+      "beatLabel": "ここがポイント",
       "delivery": "自然な会話。疑問、反論、驚き、納得を率直に。",
       "holdCaption": false,
       "revealCount": 2,
@@ -2349,7 +2533,7 @@
       "caption": "ここでの必然は、\n成立した結果から見た必然。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
       "purpose": "補足・理解の定着",
       "gap": 0.18,
@@ -2366,17 +2550,17 @@
     },
     {
       "role": "A",
-      "text": "正式な哲学用語ではなく、今日の整理だよ。",
-      "caption": "正式な哲学用語ではなく、\n今日の整理だよ。",
+      "text": "大事なのは呼び名より、二つの考え方の違い。",
+      "caption": "大事なのは呼び名より、\n二つの考え方の違い。",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
       "purpose": "回収",
       "gap": 0.48,
       "close": false,
       "layout": "duo",
-      "beatLabel": "次の問い",
+      "beatLabel": "回収",
       "delivery": "自然な会話。短く明瞭に、理解の反応を待つ。",
       "holdCaption": false,
       "revealCount": 2,
@@ -2391,7 +2575,7 @@
       "caption": "じゃあ、\n歴史についても同じことが言える？",
       "chapter": 4,
       "chapterTitle": "偶然が運命に変わる",
-      "card": "二つの時間の見方",
+      "card": "二つの見方（番組独自の仮称）",
       "visual": "telos",
       "purpose": "補足・理解の定着",
       "gap": 0.65,
@@ -4659,252 +4843,210 @@
     },
     {
       "id": "black",
-      "line": 33,
+      "line": 36,
       "fraction": 0.08,
       "length": 0.68,
       "db": -20
     },
     {
       "id": "a53",
-      "line": 33,
+      "line": 36,
       "fraction": 0.18,
       "length": 0.55,
       "db": -18
     },
     {
       "id": "a24",
-      "line": 35,
+      "line": 38,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
       "id": "a26",
-      "line": 36,
+      "line": 39,
       "fraction": 0,
       "length": 0.5,
       "db": -21
     },
     {
       "id": "blue",
-      "line": 36,
+      "line": 39,
       "fraction": 0,
       "length": 0.65,
       "db": -18
     },
     {
       "id": "a22",
-      "line": 36,
+      "line": 39,
       "fraction": 0.05,
       "length": 0.34,
       "db": -26
     },
     {
       "id": "a22",
-      "line": 37,
+      "line": 41,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
       "id": "a22",
-      "line": 40,
+      "line": 44,
       "fraction": 0.05,
       "length": 0.34,
       "db": -26
     },
     {
       "id": "a130",
-      "line": 40,
+      "line": 44,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
       "id": "a22",
-      "line": 42,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "a22",
-      "line": 43,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "black",
-      "line": 43,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
-      "id": "a53",
-      "line": 43,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "a24",
       "line": 46,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
-    },
-    {
-      "id": "a26",
-      "line": 49,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "white",
-      "line": 49,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 49,
       "fraction": 0.05,
       "length": 0.34,
       "db": -26
     },
     {
       "id": "a22",
-      "line": 53,
+      "line": 47,
       "fraction": 0.05,
       "length": 0.34,
       "db": -26
-    },
-    {
-      "id": "a130",
-      "line": 53,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 56,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a24",
-      "line": 59,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
     },
     {
       "id": "black",
-      "line": 60,
+      "line": 47,
       "fraction": 0.08,
       "length": 0.68,
       "db": -20
     },
     {
       "id": "a53",
-      "line": 60,
+      "line": 47,
       "fraction": 0.18,
       "length": 0.55,
       "db": -18
     },
     {
+      "id": "a24",
+      "line": 50,
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
+    },
+    {
       "id": "a26",
-      "line": 62,
+      "line": 53,
       "fraction": 0,
       "length": 0.5,
       "db": -21
     },
     {
       "id": "white",
-      "line": 62,
+      "line": 53,
       "fraction": 0,
       "length": 0.65,
       "db": -18
     },
     {
       "id": "a22",
-      "line": 62,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 64,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 67,
+      "line": 53,
       "fraction": 0.05,
       "length": 0.34,
       "db": -26
     },
     {
+      "id": "a22",
+      "line": 57,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a130",
+      "line": 57,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 60,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
       "id": "a24",
-      "line": 67,
+      "line": 63,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
+    },
+    {
+      "id": "black",
+      "line": 64,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 64,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a26",
+      "line": 66,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "white",
+      "line": 66,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 66,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 68,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
     },
     {
       "id": "a22",
       "line": 71,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 73,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "a22",
-      "line": 75,
       "fraction": 0.05,
       "length": 0.34,
       "db": -26
     },
     {
       "id": "a24",
-      "line": 75,
+      "line": 71,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
-      "id": "a26",
-      "line": 76,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "blue",
-      "line": 76,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
       "id": "a22",
-      "line": 76,
+      "line": 75,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
@@ -4924,151 +5066,151 @@
       "db": -26
     },
     {
-      "id": "a22",
-      "line": 82,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 83,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "black",
-      "line": 85,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
-      "id": "a53",
-      "line": 85,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 86,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
       "id": "a24",
-      "line": 88,
+      "line": 79,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
       "id": "a26",
-      "line": 90,
+      "line": 80,
       "fraction": 0,
       "length": 0.5,
       "db": -21
     },
     {
       "id": "blue",
-      "line": 90,
+      "line": 80,
       "fraction": 0,
       "length": 0.65,
       "db": -18
     },
     {
       "id": "a22",
-      "line": 90,
+      "line": 80,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
       "id": "a22",
-      "line": 95,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "black",
-      "line": 96,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
-      "id": "a53",
-      "line": 96,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "a26",
-      "line": 102,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "white",
-      "line": 102,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 102,
+      "line": 81,
       "fraction": 0.05,
       "length": 0.34,
       "db": -26
     },
     {
       "id": "a22",
-      "line": 105,
+      "line": 83,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 86,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
       "id": "a22",
-      "line": 106,
+      "line": 87,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
+      "id": "black",
+      "line": 89,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 89,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 90,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
       "id": "a24",
-      "line": 108,
+      "line": 92,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
+      "id": "a26",
+      "line": 98,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "blue",
+      "line": 98,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
       "id": "a22",
-      "line": 109,
+      "line": 98,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
+      "id": "a22",
+      "line": 103,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "black",
+      "line": 106,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 106,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
       "id": "a26",
-      "line": 112,
+      "line": 110,
       "fraction": 0,
       "length": 0.5,
       "db": -21
     },
     {
       "id": "white",
-      "line": 112,
+      "line": 110,
       "fraction": 0,
       "length": 0.65,
       "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 110,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
       "id": "a22",
@@ -5079,147 +5221,147 @@
     },
     {
       "id": "a22",
+      "line": 114,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a24",
       "line": 116,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "black",
-      "line": 120,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
-      "id": "a53",
-      "line": 120,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 121,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "a22",
-      "line": 122,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "a24",
-      "line": 122,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
       "id": "a22",
-      "line": 123,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "a22",
-      "line": 125,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
+      "line": 117,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
     },
     {
       "id": "a26",
-      "line": 126,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "blue",
-      "line": 126,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
-      "id": "black",
-      "line": 126,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
-      "id": "a53",
-      "line": 126,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 127,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "a22",
-      "line": 128,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 131,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a22",
-      "line": 135,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a24",
-      "line": 138,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
-    },
-    {
-      "id": "a26",
-      "line": 140,
+      "line": 120,
       "fraction": 0,
       "length": 0.5,
       "db": -21
     },
     {
       "id": "white",
-      "line": 140,
+      "line": 120,
       "fraction": 0,
       "length": 0.65,
       "db": -18
     },
     {
       "id": "a22",
-      "line": 140,
+      "line": 121,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 124,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "black",
+      "line": 128,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 128,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 129,
       "fraction": 0.05,
       "length": 0.34,
       "db": -26
     },
     {
       "id": "a22",
-      "line": 141,
+      "line": 130,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a24",
+      "line": 130,
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
+    },
+    {
+      "id": "a22",
+      "line": 131,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 133,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a26",
+      "line": 134,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "blue",
+      "line": 134,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
+      "id": "black",
+      "line": 134,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 134,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 135,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 136,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 139,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
@@ -5232,25 +5374,25 @@
       "db": -23
     },
     {
-      "id": "black",
+      "id": "a24",
       "line": 146,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
     },
     {
-      "id": "a53",
-      "line": 146,
-      "fraction": 0.18,
-      "length": 0.55,
+      "id": "a26",
+      "line": 148,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "white",
+      "line": 148,
+      "fraction": 0,
+      "length": 0.65,
       "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 147,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
     },
     {
       "id": "a22",
@@ -5260,15 +5402,15 @@
       "db": -26
     },
     {
-      "id": "a24",
-      "line": 150,
-      "fraction": 0.1,
+      "id": "a22",
+      "line": 149,
+      "fraction": 0.24,
       "length": 0.4,
-      "db": -24
+      "db": -23
     },
     {
       "id": "a22",
-      "line": 152,
+      "line": 151,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
@@ -5289,38 +5431,24 @@
     },
     {
       "id": "a22",
+      "line": 155,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
       "line": 156,
       "fraction": 0.05,
       "length": 0.34,
       "db": -26
     },
     {
-      "id": "a26",
+      "id": "a24",
       "line": 158,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "white",
-      "line": 158,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 158,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "a22",
-      "line": 159,
-      "fraction": 0.24,
+      "fraction": 0.1,
       "length": 0.4,
-      "db": -23
+      "db": -24
     },
     {
       "id": "a22",
@@ -5330,6 +5458,20 @@
       "db": -23
     },
     {
+      "id": "black",
+      "line": 162,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 162,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
       "id": "a22",
       "line": 164,
       "fraction": 0.05,
@@ -5337,11 +5479,18 @@
       "db": -26
     },
     {
-      "id": "a24",
-      "line": 164,
-      "fraction": 0.1,
-      "length": 0.4,
-      "db": -24
+      "id": "a26",
+      "line": 166,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "white",
+      "line": 166,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
     },
     {
       "id": "a22",
@@ -5352,91 +5501,126 @@
     },
     {
       "id": "a22",
-      "line": 171,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "a22",
-      "line": 173,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "a26",
-      "line": 174,
-      "fraction": 0,
-      "length": 0.5,
-      "db": -21
-    },
-    {
-      "id": "blue",
-      "line": 174,
-      "fraction": 0,
-      "length": 0.65,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 174,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "a22",
-      "line": 176,
-      "fraction": 0.24,
-      "length": 0.4,
-      "db": -23
-    },
-    {
-      "id": "a130",
-      "line": 178,
+      "line": 167,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
     },
     {
       "id": "a22",
-      "line": 179,
-      "fraction": 0.05,
-      "length": 0.34,
-      "db": -26
-    },
-    {
-      "id": "black",
-      "line": 179,
-      "fraction": 0.08,
-      "length": 0.68,
-      "db": -20
-    },
-    {
-      "id": "a53",
-      "line": 179,
-      "fraction": 0.18,
-      "length": 0.55,
-      "db": -18
-    },
-    {
-      "id": "a22",
-      "line": 183,
+      "line": 168,
       "fraction": 0.24,
       "length": 0.4,
       "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 172,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
     },
     {
       "id": "a24",
-      "line": 184,
+      "line": 172,
       "fraction": 0.1,
       "length": 0.4,
       "db": -24
     },
     {
       "id": "a22",
+      "line": 174,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 179,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 181,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a26",
+      "line": 182,
+      "fraction": 0,
+      "length": 0.5,
+      "db": -21
+    },
+    {
+      "id": "blue",
+      "line": 182,
+      "fraction": 0,
+      "length": 0.65,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 182,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "a22",
+      "line": 184,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a130",
       "line": 186,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a22",
+      "line": 187,
+      "fraction": 0.05,
+      "length": 0.34,
+      "db": -26
+    },
+    {
+      "id": "black",
+      "line": 187,
+      "fraction": 0.08,
+      "length": 0.68,
+      "db": -20
+    },
+    {
+      "id": "a53",
+      "line": 187,
+      "fraction": 0.18,
+      "length": 0.55,
+      "db": -18
+    },
+    {
+      "id": "a22",
+      "line": 191,
+      "fraction": 0.24,
+      "length": 0.4,
+      "db": -23
+    },
+    {
+      "id": "a24",
+      "line": 192,
+      "fraction": 0.1,
+      "length": 0.4,
+      "db": -24
+    },
+    {
+      "id": "a22",
+      "line": 194,
       "fraction": 0.05,
       "length": 0.34,
       "db": -26
@@ -5582,7 +5766,7 @@
     },
     "telos": {
       "kind": "compare",
-      "title": "二つの時間の見方",
+      "title": "二つの見方（番組独自の仮称）",
       "items": [
         [
           "事前目的論",
@@ -5593,7 +5777,7 @@
           "結果 → 過去の意味"
         ]
       ],
-      "note": "この二つの呼称は番組独自の整理"
+      "note": "両方とも番組独自の造語・哲学史の正式な分類ではない"
     },
     "owl": {
       "kind": "text",
@@ -5664,18 +5848,38 @@
         "それでも自分で選ぶ"
       ],
       "note": "リヴァイの台詞を哲学的に読み直す"
+    },
+    "zizek_intro": {
+      "kind": "text",
+      "title": "ジジェクの問い：過去の意味はいつ決まる？",
+      "lines": [
+        "過去の事実は変わらない",
+        "後の出来事が意味を変える",
+        "遡及性"
+      ],
+      "note": "ジジェクのヘーゲル読解への導入・番組による整理"
+    },
+    "telos_intro": {
+      "kind": "text",
+      "title": "番組独自の整理",
+      "lines": [
+        "正式な哲学用語ではない",
+        "二つの考え方を比較するための仮称"
+      ],
+      "note": "ジジェク本人の命名ではない"
     }
   },
   "credits": [
     "音声：Irodori-TTS v5-Small-MF",
     "話者：オリジナル合成音声（固定参照）"
   ],
-  "publicationGate": "Private editorial review; preserve approved Ganbaru V4.1 base, additive SVG and navigator. No publication.",
+  "publicationGate": "Private revision of accepted Run #33; retain the Ganbaru V4.1 template, original SVGs, navigation, voices and depth. No publication.",
   "cognitiveLayout": true,
   "editorialRules": [
     "Concrete before abstract. Resolve one question per scene, return to Levi, explicit narrative payoff. Caption at most 16 code points per line, 2 lines. No mid-word TTS splits.",
     "Preserve depth: expand explanations instead of deleting conceptual distinctions. Original SVG editorial portraits and narrative illustrations replace documentary photography. Persistent chapter, question, and earned takeaway. Fictional portraits are schematic, not official art.",
-    "Keep approved Ganbaru V4.1 base design, header/brand, both cast assets, voices, existing shot geometry, subtitle band, and speaker animation. SVGs only inside original evidence card, chapter strip in header and earned takeaway in footer. Do not replace the base template."
+    "Keep approved Ganbaru V4.1 base design, header/brand, both cast assets, voices, existing shot geometry, subtitle band, and speaker animation. SVGs only inside original evidence card, chapter strip in header and earned takeaway in footer. Do not replace the base template.",
+    "Introduce the thinker and the concept before extended examples; name the explanatory target of each example. Clearly label coined terminology before first spoken or visual appearance; no impact effects on coinage itself. Emphasize the actual conceptual distinction."
   ],
   "essayNav": {
     "steps": [
