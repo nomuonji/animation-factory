@@ -311,15 +311,18 @@ class CastEdit:
         # Constant orientation cue, not a second headline competing with the evidence.
         d.rectangle((0,0,1280,61),fill=header)
         if self.job.get('essayNav'):
+            # Preserve the original brand/chapter header; add a compact chapter strip
+            # inside its existing band, not a new full-width screen design.
+            fit(27,17,self.job.get('brandLabel','GANBARU')+'  /  '+str(chapter).zfill(2),22,260,'#ffdc85','lm')
+            fit(1250,17,row['chapterTitle'],23,920,'#fff4e4','rm')
             steps=self.job['essayNav']['steps']
-            w=1280/len(steps)
+            w=1226/len(steps)
             for k,step in enumerate(steps):
-                x=round(k*w);right_edge=round((k+1)*w)
+                x=27+round(k*w);right_edge=27+round((k+1)*w)
                 active=k+1==chapter
                 done=k+1<chapter
-                d.rounded_rectangle((x+3,5,right_edge-3,56),8,fill='#ead19a' if active else '#53645d' if done else '#433c39')
-                fit((x+right_edge)//2,19,('✓ ' if done else '')+str(k+1).zfill(2),17,w-15,'#302a26' if active else '#f6e7ca',minimum=15)
-                fit((x+right_edge)//2,41,step,20,w-15,'#302a26' if active else '#f6e7ca',minimum=15)
+                d.rounded_rectangle((x+2,33,right_edge-2,57),5,fill='#ead19a' if active else '#53645d' if done else '#433c39')
+                fit((x+right_edge)//2,45,str(k+1)+' '+step,16,w-12,'#302a26' if active else '#f6e7ca',minimum=14)
         else:
             fit(27,30,self.job.get('brandLabel','GANBARU')+'  /  '+str(chapter).zfill(2),23,260,'#ffdc85','lm')
             fit(1250,30,row['chapterTitle'],26,700,'#fff4e4','rm')
@@ -367,10 +370,26 @@ class CastEdit:
             labels=LABELS[key].split('｜')
             notes=row.get('illustrationText',[])
             d.line((text_left-12,174,text_left-12,421),fill='#cdbb99',width=2)
+            def wrap(txt,size):
+                lines=['']
+                for c in txt:
+                    if lines[-1] and self.font(size).getlength(lines[-1]+c)>text_width:
+                        lines.append('')
+                    lines[-1]+=c
+                return lines
+            yy=187
             for i,label in enumerate(labels):
-                fit(tx,199+i*38,label,30 if i==0 else 23,text_width,accent if i==0 else muted,minimum=16)
-            for i,line in enumerate(notes):
-                fit(tx,300+i*36,line,27,text_width,ink,minimum=16)
+                size=25 if i==0 else 20
+                for line in wrap(label,size):
+                    fit(tx,yy,line,size,text_width,accent if i==0 else muted,minimum=16)
+                    yy+=size+7
+                yy+=6
+            yy=max(285,yy+12)
+            for note in notes:
+                for line in wrap(note,23):
+                    fit(tx,yy,line,23,text_width,ink,minimum=16)
+                    yy+=30
+            if yy>438:raise ValueError('illustration labels exceed panel '+key)
             fit(cx,444,'自作SVG・模式イラスト',18,width-35,muted,minimum=16)
         elif mode=='quote':
             # Full original passage first, with later focus added only when narrated.
