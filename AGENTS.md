@@ -78,3 +78,7 @@ To match a reference short's look and pacing, read `docs/reference-replication.m
 ## YouTube dialogue edits (MY-58 / MY-50)
 
 Choose from human editing references in .claude/skills/youtube-duo-edit/references/editors.md. Prefer editor demonstrations, real cuts, reaction timing and native YMM4, Premiere Pro or Resolve resources. Do not recommend, import or fall back to code-oriented effects packs. Keep old generated examples archived. Read .claude/skills/youtube-duo-edit/SKILL.md for context and keep the short and long audience evaluations separate.
+
+## Ganbaru approved reference
+
+For evidence-led dialogue with stable original Irodori voices, consult `editor/ganbaru-approved.md`. Use archived voice references, visible foreground effects, active-speaker motion, and short probes before full render. Keep prototype jobs out of the default job.json.

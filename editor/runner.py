@@ -55,7 +55,12 @@ def fetch(job):
         report[key]=x
         save(out/'sources.json',report)
     if not report:raise ValueError('no real assets')
-    with open(os.environ['GITHUB_ENV'],'a') as f:print('NARRATE='+('no' if 'video' in job else 'yes'),file=f)
+    with open(os.environ['GITHUB_ENV'],'a') as f:
+        print('NARRATE='+('no' if 'video' in job else 'yes'),file=f)
+        print('FIXED_CAST='+('yes' if job.get('cast') else 'no'),file=f)
+        if job.get('cast'):
+            bank=job['voice']['bankId']
+            print('BANK_ARCHIVED='+('yes' if (Path('editor/voice-banks')/bank/'bank.json').is_file() else 'no'),file=f)
 def render(job):
     sources=load(out/'sources.json')
     if 'video' in job:
@@ -64,10 +69,29 @@ def render(job):
         times=dur=[]
     else:
         save(work/'dialogue.json',job['dialogue'])
-        run(sys.executable,home/'scripts/duo.py',work/'dialogue.json',work/'base',*(['--vertical'] if job.get('vertical') else []))
+        extra=[]
+        if job.get('cast'):
+            if job.get('vertical'):raise ValueError('custom cast currently landscape only')
+            save(work/'cast-job.json',job)
+            extra=['--cast-job',str((work/'cast-job.json').resolve())]
+        run(sys.executable,home/'scripts/duo.py',work/'dialogue.json',work/'base',*(['--vertical'] if job.get('vertical') else []),*extra)
         src=work/'base/duo.mp4'
         for filename in ('dialogue.srt','YMM4.csv'):
             shutil.copyfile(work/'base'/filename,out/filename)
+        if job.get('cast'):
+            manifest=load(work/'base/voices.json')
+            if manifest.get('engine')!='Irodori-TTS':raise ValueError('unexpected TTS engine')
+            bank=manifest['bank']
+            if bank['config']['bank_id']!=job['voice']['bankId']:raise ValueError('wrong bank')
+            if len(manifest['utterances'])!=len(job['dialogue']):raise ValueError('missing voice manifest rows')
+            for i,(u,row) in enumerate(zip(manifest['utterances'],job['dialogue'],strict=True)):
+                role=row['role']
+                if (u['line'],u['role'],u['voice'],u['reference_sha256'])!=(i,role,role,bank['roles'][role]['sha256']):raise ValueError('speaker drift at '+str(i))
+                if sha(work/'base'/f'{i}.wav')!=u['sha256']:raise ValueError('voice take mismatch')
+            shutil.copytree(Path('editor-voice-bank')/job['voice']['bankId'],out/'voice-bank')
+            save(out/'voices.json',manifest)
+            if job.get('voiceProbe'):
+                shutil.copyfile(work/'base/dialogue.wav',out/'voice-probe.wav')
         lines,times,dur=load(work/'base/timeline.json')
         save(out/'timeline.json',dict(lines=lines,start=times,duration=dur))
     meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',src]))
@@ -84,6 +108,31 @@ def render(job):
                               question=job.get('promise','構成要確認'),change=lines[j],picture=row.get('headline') or row.get('caption') or lines[j],
                               sound=row['role'],payoff=row.get('purpose','要試写')))
     if not beats:raise ValueError('provide beats for existing video')
+    if job.get('cast'):
+        rendered=load(work/'base/cast-cues.json')
+        cues=[]
+        if len(rendered['cues'])!=len(job['cues']):raise ValueError('missing applied cues')
+        for record,c in zip(rendered['cues'],job['cues'],strict=True):
+            k=c['id'];x=sources[k];p=work/('asset-'+k)
+            if record['id']!=k or sha(p)!=x['sha256']:raise ValueError('cue identity')
+            cues.append(dict(x,**record))
+        for record in rendered['music']:
+            cues.append(record)
+            sources[record['id']]={k:v for k,v in record.items() if k not in ('start','end','method')}
+        if not any(c['track']=='picture' for c in cues) or not any(c['track']=='sound' for c in cues):raise ValueError('missing media tracks')
+        save(out/'sources.json',sources)
+        final=out/'final.mp4'
+        shutil.copyfile(src,final)
+        sizes={k:float(next(x for x in meta['streams'] if x['codec_type']==k).get('duration',length)) for k in ('audio','video')}
+        if abs(sizes['audio']-sizes['video'])>.09:raise ValueError('rendered A/V drift')
+        save(out/'duration.json',dict(input_seconds=length,rendered_seconds=sizes))
+        (out/'reviews').mkdir(exist_ok=True)
+        save(out/'cut.json',dict(promise=job['promise'],beats=beats,cues=cues,expected_sha256=sha(final),cast=job['cast']['source']))
+        run(sys.executable,home/'scripts/retention.py','review',out,final)
+        report=load(next((out/'reviews').glob(sha(final)[:12]+'-*.json')))
+        if report['unplanned']:raise ValueError('unplanned spans: '+str(report['unplanned']))
+        run('ffmpeg','-loglevel','error','-i',final,'-vf',f'fps=9/{length},scale=320:-2,tile=3x3','-frames:v','1',out/'preview.jpg')
+        return
     args=['ffmpeg','-y','-v','error','-filter_complex_threads','2','-i',src]
     filters=[]; picture='0:v'; sounds=['[0:a]']; cues=[];index=0
     for i,c in enumerate(job['cues']):
@@ -135,4 +184,19 @@ if __name__=='__main__':
     action,name=sys.argv[1:]
     if not re.fullmatch(r'[\w-]+\.json',name):raise ValueError('job filename')
     work.mkdir(exist_ok=True);out.mkdir(exist_ok=True)
-    {'fetch':fetch,'render':render}[action](load(Path('editor')/name))
+    job=load(Path('editor')/name)
+    if job.get('cast'):
+        voice=job.get('voice',{})
+        if voice.get('engine')!='irodori' or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,100}',voice.get('bankId','')) or set(voice.get('roles',{}))!={'A','B'}:
+            raise ValueError('cast requires explicit valid Irodori A/B voice bank')
+    if job.get('prototype'):
+        proto=job['prototype']
+        if proto.get('mode')!='representative_scene' or not 0<proto.get('maxSeconds',0)<=60:
+            raise ValueError('prototype must specify a representative scene and <=60 seconds')
+        rows=job['dialogue']
+        if not 0<len(rows)<=18 or sum(len(r['text']) for r in rows)>350:
+            raise ValueError('prototype exceeds pre-synthesis text budget; select a smaller excerpt')
+        if any(not 0<=c['line']<len(rows) for c in job['cues']+job.get('music',[])):
+            raise ValueError('prototype cue outside selected excerpt')
+        save(out/'prototype.json',dict(proto,utterances=len(rows),characters=sum(len(r['text']) for r in rows)))
+    {'fetch':fetch,'render':render}[action](job)

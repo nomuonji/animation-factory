@@ -1,0 +1,747 @@
+{
+  "vertical": false,
+  "cast": {
+    "A": "editor/cast/ganbaru-A.webp.b64",
+    "B": "editor/cast/ganbaru-B.webp.b64",
+    "source": {
+      "A": "a9329bc033c62cc04fe42344c057937d99ce661a",
+      "B": "acca2f39dd35c7cc0c23a50202e805f8987d98e0"
+    }
+  },
+  "title": "V4.1短尺検証：前景エフェクトと発話モーション",
+  "promise": "実際の研究を通じて、相対的な順位・公平性・嫉妬・集団間の差・SNS反応という別々の報酬を見分ける。",
+  "channel": "ganbaru",
+  "dialogue": [
+    {
+      "role": "B",
+      "text": "同僚の給料が、自分より高いとします。",
+      "caption": "同僚の給料が、\n自分より高いとします。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "実験：あなたなら？",
+      "visual": "hook",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": true,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。 オリジナルアニメの会話劇らしい生きた抑揚。過剰な叫びや朗読調は避ける。",
+      "holdCaption": false,
+      "revealCount": 1,
+      "priorCount": 1,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "千円払うと、同僚は五千円失う。あなたなら払いますか。",
+      "caption": "千円払うと、同僚は五千円失う。\nあなたなら払いますか。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "実験：あなたなら？",
+      "visual": "hook",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 1.2,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "問い・選択",
+      "delivery": "聞き手に問いかける。短く間を取る。自然な会話。 オリジナルアニメの会話劇らしい生きた抑揚。過剰な叫びや朗読調は避ける。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 1,
+      "revealAt": 0.38
+    },
+    {
+      "role": "B",
+      "text": "実際のお金で、似た選択を試した経済学の研究があります。",
+      "caption": "実際のお金で、似た選択を\n試した経済学の研究があります。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "現金を使う実験",
+      "visual": "burn",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "board",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。 オリジナルアニメの会話劇らしい生きた抑揚。過剰な叫びや朗読調は避ける。",
+      "holdCaption": false,
+      "revealCount": 2,
+      "priorCount": 2,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "結果は、六十二パーセントが他人の金を減らしました。",
+      "caption": "結果は、六十二パーセントが\n他人の金を減らしました。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "実際に選んだ人",
+      "visual": "sixty",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.45,
+      "close": true,
+      "layout": "hero",
+      "beatLabel": "研究結果",
+      "delivery": "重要な結論を明瞭に伝える。強調は自然に。 オリジナルアニメの会話劇らしい生きた抑揚。過剰な叫びや朗読調は避ける。",
+      "holdCaption": true,
+      "revealCount": 2,
+      "priorCount": 0,
+      "revealAt": 0.33,
+      "before": "実験の結果は…",
+      "reveal": 0.33
+    },
+    {
+      "role": "B",
+      "text": "しかも、そのお金は自分に入らない。",
+      "caption": "しかも、\nそのお金は自分に入らない。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "実際に選んだ人",
+      "visual": "sixty",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": false,
+      "layout": "hero",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。 オリジナルアニメの会話劇らしい生きた抑揚。過剰な叫びや朗読調は避ける。",
+      "holdCaption": false,
+      "revealCount": 3,
+      "priorCount": 3,
+      "revealAt": 0
+    },
+    {
+      "role": "A",
+      "text": "ただし、六割が悪人という意味ではありません。",
+      "caption": "ただし、六割が\n悪人という意味ではありません。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "同じ行為、別の理由",
+      "visual": "fair",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。 オリジナルアニメの会話劇らしい生きた抑揚。過剰な叫びや朗読調は避ける。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "自分も損をする。でも、相手との差は縮まる。",
+      "caption": "自分も損をする。でも、\n相手との差は縮まる。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.15,
+      "close": true,
+      "layout": "duo",
+      "beatLabel": "実験条件・事例",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。 オリジナルアニメの会話劇らしい生きた抑揚。過剰な叫びや朗読調は避ける。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "A",
+      "text": "豊かになることと、上に立つことは違うんです。",
+      "caption": "豊かになることと、\n上に立つことは違うんです。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "得をする方法は２つ？",
+      "visual": "rank",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。 オリジナルアニメの会話劇らしい生きた抑揚。過剰な叫びや朗読調は避ける。",
+      "holdCaption": false,
+      "revealCount": 99
+    },
+    {
+      "role": "B",
+      "text": "それを確かめるため、二つの世界を比べてみます。",
+      "caption": "それを確かめるため、\n二つの世界を比べてみます。",
+      "chapter": 1,
+      "chapterTitle": "他人を損させるために払う",
+      "card": "どちらに住みたい？",
+      "visual": "income",
+      "purpose": "実験条件・結果・限界を区別して提示",
+      "gap": 0.25,
+      "close": false,
+      "layout": "speaker",
+      "beatLabel": "解釈・限界",
+      "delivery": "落ち着いた自然な会話。明瞭に話す。 オリジナルアニメの会話劇らしい生きた抑揚。過剰な叫びや朗読調は避ける。",
+      "holdCaption": false,
+      "revealCount": 0,
+      "priorCount": 0,
+      "revealAt": 0
+    }
+  ],
+  "cues": [
+    {
+      "id": "white",
+      "line": 0,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a0",
+      "line": 0,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a94",
+      "line": 1,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a22",
+      "line": 2,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 2,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 3,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 3,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a130",
+      "line": 3,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a118",
+      "line": 4,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a24",
+      "line": 5,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "white",
+      "line": 5,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "black",
+      "line": 6,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a53",
+      "line": 6,
+      "fraction": 0.38,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "a107",
+      "line": 7,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    },
+    {
+      "id": "blue",
+      "line": 8,
+      "fraction": 0,
+      "length": 0.62,
+      "db": -15
+    },
+    {
+      "id": "a26",
+      "line": 8,
+      "fraction": 0,
+      "length": 0.45,
+      "db": -15
+    }
+  ],
+  "music": [
+    {
+      "id": "strange-music",
+      "line": 0,
+      "db": -25
+    }
+  ],
+  "fiction": false,
+  "audienceModel": {
+    "refs": [
+      {
+        "id": "daishu-consumer",
+        "version": "1.7",
+        "revision": 8
+      },
+      {
+        "id": "gomi-consumer",
+        "version": "0.17",
+        "revision": 16
+      },
+      {
+        "id": "reply-crowd-consumer",
+        "version": "0.3",
+        "revision": 3
+      }
+    ],
+    "role": "仮説レンズ。研究結果や視聴者実測と区別"
+  },
+  "voice": {
+    "engine": "irodori",
+    "bankId": "ganbaru-original-duo-anime-v2-short-reference",
+    "roles": {
+      "A": {
+        "caption": "日本語のオリジナル女性アニメキャラクター。凛とした若い知性派。明るい中高音、透明感と芯があり、少し小悪魔的な余裕、子音が明瞭。感情の起伏が豊かで、相手への軽いツッコミも生き生き。ナレーター調ではなくアニメの会話劇。特定の人物や既存キャラの模倣ではない。",
+        "seed": 42,
+        "referenceText": "えっ、本気？ ふふ、面白いじゃない。"
+      },
+      "B": {
+        "caption": "日本語のオリジナル男性アニメキャラクター。若い反骨的な主人公。張りのある中音、少しざらつくが明るく抜ける声、いたずらっぽい軽快さ、驚きと皮肉の振れ幅がある。ナレーター調ではなくアニメの会話劇。特定の人物や既存キャラの模倣ではない。",
+        "seed": 17,
+        "referenceText": "え、マジか！ なるほど、そういうことか。"
+      }
+    },
+    "designSteps": 12
+  },
+  "voiceProbe": true,
+  "sources": [
+    {
+      "id": "solnick",
+      "url": "https://doi.org/10.1016/S0167-2681(98)00089-4",
+      "fulltext": "https://studylib.net/doc/18244695/is-more-always-better%3F--a-survey-on-positional-concerns",
+      "limits": "257 faculty/staff/students; hypothetical; sample not population"
+    },
+    {
+      "id": "zizzo",
+      "url": "https://ideas.repec.org/a/adr/anecst/y2001i63-64p39-65.html",
+      "resultSource": "https://www.eurekalert.org/news-releases/649129",
+      "limits": "62% per university release; fairness/deservingness not all envy"
+    },
+    {
+      "id": "card",
+      "url": "https://doi.org/10.1257/aer.102.6.2981",
+      "resultSource": "https://www.nber.org/digest/mar11/peer-salaries-and-job-satisfaction",
+      "limits": "randomized information, asymmetric satisfaction response; not salary manipulation"
+    },
+    {
+      "id": "luttmer",
+      "url": "https://doi.org/10.1093/qje/120.3.963",
+      "limits": "observational association; no universal causal claim"
+    },
+    {
+      "id": "envy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19485619/",
+      "limits": "experiential studies, not diagnosis"
+    },
+    {
+      "id": "takahashi",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19213918/",
+      "limits": "fMRI association; no individual mind reading"
+    },
+    {
+      "id": "tajfel",
+      "url": "https://doi.org/10.1002/ejsp.2420010202",
+      "limits": "historical laboratory context; examples marked illustrative"
+    },
+    {
+      "id": "brady",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34389534/",
+      "limits": "expression not inner emotion; observations and experiments distinct"
+    }
+  ],
+  "visuals": {
+    "hook": {
+      "kind": "compare",
+      "title": "あなたなら、お金を払う？",
+      "items": [
+        [
+          "何もしない",
+          "自分も相手も維持"
+        ],
+        [
+          "自腹で１千円払う",
+          "相手は５千円失う"
+        ]
+      ],
+      "note": "理解用の仮想例・実験の実額ではない"
+    },
+    "sixty": {
+      "kind": "number",
+      "title": "実際に選んだ人",
+      "number": "62%",
+      "lines": [
+        "自分の金を使い",
+        "他人の取り分を減らした"
+      ],
+      "note": "Warwick 大学発表 (2002)"
+    },
+    "rank": {
+      "kind": "text",
+      "title": "得をする方法は２つ？",
+      "lines": [
+        "自分が上がる",
+        "相手が下がる",
+        "順位は同じでも結果が違う"
+      ],
+      "note": "概念図"
+    },
+    "income": {
+      "kind": "compare",
+      "title": "どちらに住みたい？",
+      "items": [
+        [
+          "世界A",
+          "自分５万／周囲２.５万"
+        ],
+        [
+          "世界B",
+          "自分10万／周囲20万"
+        ]
+      ],
+      "note": "ドル・物価は同じ／Solnick & Hemenway"
+    },
+    "income2": {
+      "kind": "bars",
+      "title": "自分の年収（ドル）",
+      "labels": [
+        "世界A",
+        "世界B"
+      ],
+      "values": [
+        5,
+        10
+      ],
+      "display": [
+        "５万",
+        "10万"
+      ],
+      "scale": 10,
+      "note": "元調査の金額"
+    },
+    "half": {
+      "kind": "number",
+      "title": "相対的な順位を選ぶ",
+      "number": "約50%",
+      "lines": [
+        "所得が半分でも",
+        "周囲より高い順位を選択"
+      ],
+      "note": "Solnick & Hemenway (1998)"
+    },
+    "holiday": {
+      "kind": "compare",
+      "title": "休暇ならどうする？",
+      "items": [
+        [
+          "世界A",
+          "自分２週／周囲１週"
+        ],
+        [
+          "世界B",
+          "自分４週／周囲８週"
+        ]
+      ],
+      "note": "同じ調査の別設問"
+    },
+    "holiday2": {
+      "kind": "text",
+      "title": "休暇は違う",
+      "lines": [
+        "所得：順位への関心が強い",
+        "休暇：自分の量を重視",
+        "比較の強さは対象による"
+      ],
+      "note": "Solnick & Hemenway (1998)"
+    },
+    "salary": {
+      "kind": "text",
+      "title": "職場の給与公開",
+      "lines": [
+        "給料そのものは変わらない",
+        "同僚の給料を知る",
+        "満足度はどうなる？"
+      ],
+      "note": "Card et al. (2012)"
+    },
+    "salary2": {
+      "kind": "compare",
+      "title": "給与中央値と満足度",
+      "items": [
+        [
+          "中央値より下",
+          "不満が増える"
+        ],
+        [
+          "中央値より上",
+          "満足度の上昇なし"
+        ]
+      ],
+      "note": "Card et al. (2012)"
+    },
+    "neighbor": {
+      "kind": "text",
+      "title": "近所の人の所得",
+      "lines": [
+        "自分の所得を統計的に調整",
+        "近隣の所得が高い",
+        "幸福度が低い傾向"
+      ],
+      "note": "Luttmer (2005)・観察研究"
+    },
+    "burn": {
+      "kind": "compare",
+      "title": "現金を使う実験",
+      "items": [
+        [
+          "自分",
+          "支払いで残金が減る"
+        ],
+        [
+          "他人",
+          "取り分を消される"
+        ]
+      ],
+      "note": "Zizzo & Oswald (2001)"
+    },
+    "burn2": {
+      "kind": "bars",
+      "title": "他人の金を減らした割合",
+      "labels": [
+        "選択した",
+        "それ以外"
+      ],
+      "values": [
+        62,
+        38
+      ],
+      "display": [
+        "62%",
+        "38%"
+      ],
+      "scale": 100,
+      "note": "大学発表・単一実験の結果"
+    },
+    "fair": {
+      "kind": "compare",
+      "title": "同じ行為、別の理由",
+      "items": [
+        [
+          "嫉妬",
+          "相手が上なのが嫌"
+        ],
+        [
+          "公平性",
+          "不当な取り分だと思う"
+        ]
+      ],
+      "note": "動機の区別を示す概念図"
+    },
+    "envy": {
+      "kind": "compare",
+      "title": "羨ましさの２方向",
+      "items": [
+        [
+          "上がりたい",
+          "自分の位置を改善"
+        ],
+        [
+          "下げたい",
+          "他人の位置を悪化"
+        ]
+      ],
+      "note": "van de Ven et al. (2009)"
+    },
+    "near": {
+      "kind": "text",
+      "title": "比較相手の距離",
+      "lines": [
+        "自分に重要な領域",
+        "自分に関係の深い相手",
+        "嫉妬が強まり得る"
+      ],
+      "note": "Takahashi et al. (2009)"
+    },
+    "brain": {
+      "kind": "compare",
+      "title": "２つの反応",
+      "items": [
+        [
+          "他人の成功",
+          "嫉妬との関連"
+        ],
+        [
+          "その人の不運",
+          "快の反応との関連"
+        ]
+      ],
+      "note": "Takahashi et al. (2009)・fMRI"
+    },
+    "group": {
+      "kind": "text",
+      "title": "集団に分けるだけ",
+      "lines": [
+        "些細な分類で２集団",
+        "本物の報酬を配分",
+        "自分側を優遇する傾向"
+      ],
+      "note": "Tajfel et al. (1971)"
+    },
+    "group2": {
+      "kind": "compare",
+      "title": "配分のジレンマ",
+      "items": [
+        [
+          "案１",
+          "味方10／相手８"
+        ],
+        [
+          "案２",
+          "味方７／相手１"
+        ]
+      ],
+      "note": "理解用の例・原論文の配分表ではない"
+    },
+    "group3": {
+      "kind": "bars",
+      "title": "差だけ見ると？（模式）",
+      "labels": [
+        "案１の差",
+        "案２の差"
+      ],
+      "values": [
+        2,
+        6
+      ],
+      "display": [
+        "２",
+        "６"
+      ],
+      "scale": 6,
+      "note": "理解用の数値例"
+    },
+    "outrage": {
+      "kind": "number",
+      "title": "SNSの研究規模",
+      "number": "1270万",
+      "lines": [
+        "ツイートを分析",
+        "7331人・観察研究２件"
+      ],
+      "note": "Brady et al. (2021)"
+    },
+    "outrage2": {
+      "kind": "number",
+      "title": "追加の行動実験",
+      "number": "240人",
+      "lines": [
+        "実験２件",
+        "反応と表明の関係を調査"
+      ],
+      "note": "Brady et al. (2021)"
+    },
+    "outrage3": {
+      "kind": "text",
+      "title": "反応が次の言葉を変える",
+      "lines": [
+        "怒りを表明",
+        "肯定的な反応が返る",
+        "次の表明が増えやすい"
+      ],
+      "note": "Brady et al. (2021)"
+    },
+    "norm": {
+      "kind": "text",
+      "title": "周囲の空気も影響する",
+      "lines": [
+        "何を怒るべきか",
+        "どう表現すべきか",
+        "仲間の規範から学ぶ"
+      ],
+      "note": "Brady et al. (2021)"
+    },
+    "end": {
+      "kind": "compare",
+      "title": "最後の問い",
+      "items": [
+        [
+          "相手の失敗",
+          "自分の生活は変わった？"
+        ],
+        [
+          "自分の前進",
+          "何を得た？"
+        ]
+      ],
+      "note": "番組からの問い"
+    },
+    "credits": {
+      "kind": "text",
+      "title": "出典・音声",
+      "lines": [
+        "研究出典は概要欄",
+        "音声：Irodori-TTS",
+        "オリジナル合成話者"
+      ],
+      "note": "音声の参照はオリジナル合成音声"
+    }
+  },
+  "credits": [
+    "音声：Irodori-TTS v5-Small-MF",
+    "話者：オリジナル合成音声（固定参照）"
+  ],
+  "publicationGate": "Prototype only. Not a full episode. Compare readability, delivery and voice identity; do not publish.",
+  "cognitiveLayout": true,
+  "editorialRules": {
+    "format": "one question > concrete conditions > choice/prediction > observed result > meaning & limits > next question",
+    "captions": "word-boundary weighted wrapping; intentional thinking pauses; same color for main subtitle; fixed role color strip",
+    "visual": "question comparison full frame, numeric result hero, data bars, host explanation, duo connective shots; result reveal linked to spoken beat; actual sources remain legible",
+    "verification": "render and inspect screen/layout, listen against references, viewer retention is unmeasured"
+  },
+  "prototype": {
+    "mode": "representative_scene",
+    "source": "PR #104 v3",
+    "sourceLines": [
+      0,
+      8
+    ],
+    "sourceLineCount": 139,
+    "maxSeconds": 60,
+    "reason": "V4本人好評。前景合成と発話動作の2点のみ修正。同じ9台詞と承認済み音声バンクを使用。"
+  }
+}

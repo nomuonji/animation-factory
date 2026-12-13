@@ -16,3 +16,7 @@ Chat は台本と演出指定を GitHub に書き、GitHub Actions の Editor re
 - 映像IDは blue（あおもや四隅PNG）、white / black（みりんの集中線MP4）、shake（あおもや .ymmt の揺れ幅を部分移植）。映像と音を両方指定する。YMM4やPremiereのネイティブ実行はしない。素材帳の全テンプレートが動作するわけではない。新しい形式は runner.py に対応を加えて実ファイルで検証する。
 - 音IDは .claude/skills/youtube-duo-edit/references/SoundStock.json。例 a0 和太鼓、a22 ピコッ、a96 正解、a134 ツッコミ、m78 電話。効果音ラボの配布ページで名称からダウンロード先を解決する。音源単体の再配布、学習、Content ID登録を避ける。規約・利用範囲を制作ごとに再確認。
 - promise と beats は retention.md の構成記録。試写時の観測と実視聴者の評価は区別する。
+
+## 固定キャラ・研究ベース長編の再利用
+
+[Ganbaru V4基準と資産](ganbaru-approved.md)、[短尺job見本](ganbaru-v4-reference.json) を参照。従来の非castジョブは互換経路を残すが、新しい固定キャラは voice.engine=irodori のバンク指定が必須。アーカイブ済みのvoice.ggufは設計モデルを再取得せず使用。試作は prototype を指定し、最大60秒・18台詞・350文字の上限を先に検査する。全尺は完成工程に限る。

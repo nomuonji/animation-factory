@@ -1,0 +1,37 @@
+{
+  "config": {
+    "runtime": "0.1.1",
+    "design_model": "irodori-tts-v5",
+    "model": "irodori-tts-v5-mf",
+    "roles": {
+      "A": {
+        "caption": "日本語のオリジナル女性アニメキャラクター。凛とした若い知性派。明るい中高音、透明感と芯があり、少し小悪魔的な余裕、子音が明瞭。感情の起伏が豊かで、相手への軽いツッコミも生き生き。ナレーター調ではなくアニメの会話劇。特定の人物や既存キャラの模倣ではない。",
+        "seed": 42,
+        "referenceText": "えっ、本気？ ふふ、面白いじゃない。"
+      },
+      "B": {
+        "caption": "日本語のオリジナル男性アニメキャラクター。若い反骨的な主人公。張りのある中音、少しざらつくが明るく抜ける声、いたずらっぽい軽快さ、驚きと皮肉の振れ幅がある。ナレーター調ではなくアニメの会話劇。特定の人物や既存キャラの模倣ではない。",
+        "seed": 17,
+        "referenceText": "え、マジか！ なるほど、そういうことか。"
+      }
+    },
+    "bank_id": "ganbaru-original-duo-anime-v2-short-reference",
+    "design_steps": 12
+  },
+  "roles": {
+    "A": {
+      "file": "A.voice.gguf",
+      "sha256": "1dcf248862d63d65f1840903cd6f8f23193a5dce2492feb98903ae1e6e018abb",
+      "reference": "A.wav",
+      "reference_sha256": "41849cd877fec86fe0c47def8f85c49098f79ec26d466903474bc11e3936e5c0",
+      "origin": "synthetic Irodori voice design; no person imitated"
+    },
+    "B": {
+      "file": "B.voice.gguf",
+      "sha256": "25338b7dd6cb7de10b3fac40fb271763a94f4cf04ff8d62abff0d2927f54e323",
+      "reference": "B.wav",
+      "reference_sha256": "f5e5197fa94a7d49aef3356244bb2235d807915a1d4000e9b43dfb59672c9f96",
+      "origin": "synthetic Irodori voice design; no person imitated"
+    }
+  }
+}
