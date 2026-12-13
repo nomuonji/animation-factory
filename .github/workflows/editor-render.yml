@@ -26,8 +26,8 @@ jobs:
           persist-credentials: false
       - name: Install media tools
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk python3-pil python3-numpy python3-venv espeak-ng
+          sudo apt-get -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+          sudo apt-get -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ffmpeg fonts-noto-cjk python3-pil python3-numpy python3-venv espeak-ng
           /usr/bin/python3 editor/runner.py fetch "$JOB"
       - name: Install verified Irodori speech runtime
         if: env.NARRATE == 'yes'
