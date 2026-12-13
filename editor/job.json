@@ -8,8 +8,8 @@
       "B": "22d7caad0d7c7981113dce126fb08a42bd63d3bb"
     },
     "labels": {
-      "A": "ヒロインB",
-      "B": "ヒロインC"
+      "A": "リゼ",
+      "B": "モモ"
     },
     "mouthCenters": {
       "A": [
@@ -28,8 +28,8 @@
   "dialogue": [
     {
       "role": "B",
-      "text": "この英語、直訳したら全部ハズレかも。",
-      "caption": "この英語、直訳したら\n全部ハズレかも。",
+      "text": "リゼ！この程度の英語なら余裕っしょ！",
+      "caption": "リゼ！ この程度の英語\n余裕っしょ！",
       "visual": "buyQ",
       "gap": 0.15,
       "focusItem": -1,
@@ -37,7 +37,7 @@
       "chapter": 1,
       "chapterTitle": "直訳トラップ３選",
       "purpose": "英文を聴き、文脈で意味を予測し回収",
-      "delivery": "採用済みの甘く気だるいアニメ少女。好奇心で弾む。",
+      "delivery": "甘く気だるいアニメ声。自信満々の早とちり、急な困惑、納得すると楽しそうに弾む。",
       "holdCaption": false,
       "revealCount": 99,
       "close": false
@@ -80,8 +80,8 @@
     },
     {
       "role": "B",
-      "text": "買わない？ 何を？",
-      "caption": "買わない？ 何を？",
+      "text": "買わないって。何の話？",
+      "caption": "買わないって。\n何の話？",
       "visual": "buyQ",
       "gap": 0.05,
       "focusItem": 1,
@@ -89,15 +89,15 @@
       "chapter": 1,
       "chapterTitle": "直訳トラップ３選",
       "purpose": "英文を聴き、文脈で意味を予測し回収",
-      "delivery": "採用済みの甘く気だるいアニメ少女。好奇心で弾む。",
+      "delivery": "甘く気だるいアニメ声。自信満々の早とちり、急な困惑、納得すると楽しそうに弾む。",
       "holdCaption": false,
       "revealCount": 99,
       "close": false
     },
     {
       "role": "A",
-      "text": "その言い訳、信じない。買うだけじゃないよ。",
-      "caption": "その言い訳、信じない。\n買うだけじゃないよ。",
+      "text": "ふふ、モモ。その言い訳、信じないってことだよ。",
+      "caption": "ふふ、モモ。\n言い訳を信じないってこと。",
       "visual": "buyA",
       "gap": 0.18,
       "focusItem": 1,
@@ -105,7 +105,7 @@
       "chapter": 1,
       "chapterTitle": "直訳トラップ３選",
       "purpose": "英文を聴き、文脈で意味を予測し回収",
-      "delivery": "採用済みのクールなアニメ少女。短く明瞭に、得意げな笑み。",
+      "delivery": "知的で涼しい声。友達とのくだけた会話。モモの珍回答に少し笑い、答えは聞き取りやすく。",
       "holdCaption": false,
       "revealCount": 99,
       "close": false
@@ -148,8 +148,8 @@
     },
     {
       "role": "A",
-      "text": "わかる、私も同じ。共感してるんだよ。",
-      "caption": "わかる、私も同じ！\n共感してるんだよ。",
+      "text": "これ、私もわかる！って共感してるんだよ。",
+      "caption": "これ、私もわかる！\nって共感してるんだよ。",
       "visual": "tellA",
       "gap": 0.18,
       "focusItem": 1,
@@ -157,7 +157,7 @@
       "chapter": 1,
       "chapterTitle": "直訳トラップ３選",
       "purpose": "英文を聴き、文脈で意味を予測し回収",
-      "delivery": "採用済みのクールなアニメ少女。短く明瞭に、得意げな笑み。",
+      "delivery": "知的で涼しい声。友達とのくだけた会話。モモの珍回答に少し笑い、答えは聞き取りやすく。",
       "holdCaption": false,
       "revealCount": 99,
       "close": false
@@ -200,8 +200,8 @@
     },
     {
       "role": "B",
-      "text": "休憩ちょうだい？",
-      "caption": "休憩ちょうだい？",
+      "text": "あ、休憩！あたしもしたい！",
+      "caption": "あ、休憩！\nあたしもしたい！",
       "visual": "breakQ",
       "gap": 0.08,
       "focusItem": 1,
@@ -209,15 +209,15 @@
       "chapter": 1,
       "chapterTitle": "直訳トラップ３選",
       "purpose": "英文を聴き、文脈で意味を予測し回収",
-      "delivery": "採用済みの甘く気だるいアニメ少女。好奇心で弾む。",
+      "delivery": "甘く気だるいアニメ声。自信満々の早とちり、急な困惑、納得すると楽しそうに弾む。",
       "holdCaption": false,
       "revealCount": 99,
       "close": false
     },
     {
       "role": "A",
-      "text": "もう勘弁してよ！責めるのをやめて、って意味。",
-      "caption": "もう勘弁してよ！\n責めるのをやめて。",
+      "text": "違う違う。もう勘弁して、って意味ね。",
+      "caption": "違う違う。\nもう勘弁して、って意味ね。",
       "visual": "breakA",
       "gap": 0.18,
       "focusItem": 1,
@@ -225,15 +225,15 @@
       "chapter": 1,
       "chapterTitle": "直訳トラップ３選",
       "purpose": "英文を聴き、文脈で意味を予測し回収",
-      "delivery": "採用済みのクールなアニメ少女。短く明瞭に、得意げな笑み。",
+      "delivery": "知的で涼しい声。友達とのくだけた会話。モモの珍回答に少し笑い、答えは聞き取りやすく。",
       "holdCaption": false,
       "revealCount": 99,
       "close": false
     },
     {
       "role": "B",
-      "text": "知ってる単語なのに、意味が全然違った。",
-      "caption": "知ってる単語なのに\n意味が全然違った。",
+      "text": "え、知ってる単語しかないのに全滅じゃん。",
+      "caption": "知ってる単語しかないのに\n全滅じゃん。",
       "visual": "recall",
       "gap": 0.12,
       "focusItem": 1,
@@ -241,15 +241,15 @@
       "chapter": 1,
       "chapterTitle": "直訳トラップ３選",
       "purpose": "英文を聴き、文脈で意味を予測し回収",
-      "delivery": "採用済みの甘く気だるいアニメ少女。好奇心で弾む。",
+      "delivery": "甘く気だるいアニメ声。自信満々の早とちり、急な困惑、納得すると楽しそうに弾む。",
       "holdCaption": false,
       "revealCount": 99,
       "close": false
     },
     {
       "role": "A",
-      "text": "三つとも覚えられた？",
-      "caption": "３つとも覚えられた？",
+      "text": "じゃ、次は全問正解しよっか。",
+      "caption": "じゃ、次は\n全問正解しよっか。",
       "visual": "recall",
       "gap": 0.8,
       "focusItem": 2,
@@ -257,7 +257,7 @@
       "chapter": 1,
       "chapterTitle": "直訳トラップ３選",
       "purpose": "英文を聴き、文脈で意味を予測し回収",
-      "delivery": "採用済みのクールなアニメ少女。短く明瞭に、得意げな笑み。",
+      "delivery": "知的で涼しい声。友達とのくだけた会話。モモの珍回答に少し笑い、答えは聞き取りやすく。",
       "holdCaption": true,
       "revealCount": 99,
       "close": false
@@ -489,7 +489,7 @@
     ],
     "sourceLineCount": 14,
     "maxSeconds": 60,
-    "reason": "Shorts縦画面・英文朗読・発話者アップ・BGM変更"
+    "reason": "Shorts縦画面・英文朗読・発話者アップ・BGM変更。リゼ・モモの名前、対等な友人関係、語尾と早とちり→ツッコミを反映。"
   },
   "brandLabel": "ドパ英語",
   "motionMode": "smooth-bob",
@@ -500,5 +500,54 @@
     "language": "en-US",
     "modelRevision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
   },
-  "shortLayout": true
+  "shortLayout": true,
+  "characterProfile": {
+    "version": "1.0",
+    "roles": {
+      "A": {
+        "id": "lead-duo-heroine-b",
+        "name": "リゼ",
+        "role": "モモの友人。趣味やノリは合うが勉強もできる。気取らず、軽くツッコんでから教えてあげる。",
+        "speech": {
+          "firstPerson": "私",
+          "addressOther": "モモ",
+          "endings": [
+            "〜じゃん",
+            "〜でしょ",
+            "〜だよ",
+            "〜ね"
+          ],
+          "avoid": [
+            "講師口調",
+            "敬語の連続",
+            "人格を見下す言い方"
+          ]
+        },
+        "delivery": "知的で涼しい声。友達とのくだけた会話。モモの珍回答に少し笑い、答えは聞き取りやすく。"
+      },
+      "B": {
+        "id": "lead-duo-heroine-c",
+        "name": "モモ",
+        "role": "リゼと気が合う友人。勉強はちょっと苦手で、単語を知っていると自信満々に早とちりする。ノリと好奇心が良く、間違いも笑える。",
+        "speech": {
+          "firstPerson": "あたし",
+          "addressOther": "リゼ",
+          "endings": [
+            "〜じゃん！",
+            "〜っしょ？",
+            "え、待って",
+            "〜ってこと？",
+            "マジ？"
+          ],
+          "avoid": [
+            "幼児語",
+            "毎回同じ驚き方",
+            "意味のない語尾"
+          ]
+        },
+        "delivery": "甘く気だるいアニメ声。自信満々の早とちり、急な困惑、納得すると楽しそうに弾む。"
+      }
+    },
+    "relationship": "同年代の仲良し。勉強以外は対等。モモが早とちりし、リゼが軽くいじって分かりやすく教える。笑いの対象は直訳のズレ。モモ自身を侮辱しない。外見と採用済み音声は変更しない。"
+  }
 }
