@@ -29,15 +29,27 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-cjk python3-pil python3-numpy
           /usr/bin/python3 editor/runner.py fetch "$JOB"
-      - name: Start fixed-speaker VOICEVOX runtime
+      - name: Install verified Irodori speech runtime
         if: env.NARRATE == 'yes'
         run: |
-          docker run -d --rm --name editor-voicevox -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest
-          mkdir -p editor-output
-          docker inspect --format '{{.Image}}' editor-voicevox > editor-output/voice-engine-image.txt
-          for i in $(seq 1 120); do curl -fsS http://127.0.0.1:50021/version && exit 0; sleep 2; done
-          docker logs editor-voicevox
-          exit 1
+          mkdir -p "$RUNNER_TEMP/irodori"
+          cd "$RUNNER_TEMP/irodori"
+          curl --fail --location --retry 2 --max-time 120 -o release.tar.gz https://github.com/nyosegawa/irodori-cpu/releases/download/v0.1.1/irodori-cpu-0.1.1-linux-x64.tar.gz
+          echo '377581697237f0f77edda516b5fba6587613813e34fae9b9560eff474e348d03  release.tar.gz' | sha256sum -c -
+          tar -xzf release.tar.gz
+          echo "$RUNNER_TEMP/irodori/irodori-cpu-0.1.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Voice bank cache identity
+        if: env.NARRATE == 'yes'
+        id: bank
+        run: |
+          /usr/bin/python3 -c 'import json,hashlib,os; v=json.load(open("editor/"+os.environ["JOB"]))["voice"]; print("key="+hashlib.sha256(json.dumps(v,sort_keys=True).encode()).hexdigest())' >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: env.NARRATE == 'yes'
+        with:
+          path: editor-voice-bank
+          key: irodori-voice-bank-v1-${{ runner.os }}-${{ steps.bank.outputs.key }}
+      - if: env.NARRATE == 'yes'
+        run: irodori-cpu pull irodori-tts-v5 irodori-tts-v5-mf
       - run: /usr/bin/python3 editor/runner.py render "$JOB"
       - uses: actions/upload-artifact@v4
         if: always()
