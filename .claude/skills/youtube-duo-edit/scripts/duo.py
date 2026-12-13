@@ -84,6 +84,8 @@ for j, l in enumerate(lines):
 if voice_manifest:
     voice_worker.close()
     Path('voices.json').write_text(json.dumps(voice_manifest,ensure_ascii=False,indent=2))
+if cast and cast.job.get('prototype') and n/sr>cast.job['prototype']['maxSeconds']:
+    raise ValueError(f'prototype duration {n/sr:.2f}s exceeds cap; shorten the excerpt before encoding')
 z = np.zeros(n + sr * 2)
 for start, a in zip(times, parts):
     k = round(start * sr)
@@ -270,7 +272,7 @@ for frame in range(math.ceil(n / sr * 30)):
         previous = scene
         d = ImageDraw.Draw(im)
     d.rectangle((0, 820 if V else 535, W, 827 if V else 542), Y if g else B)
-    words(('' if t < times[j] or (q >= 1 and not row.get('holdCaption')) else row.get('before', '') if early else row.get('caption', lines[j])), x, 931 if V else 622, 596 if V else 1190, 56 if V else 54, F if cast else Y if g else B)
+    words(('' if t < times[j] or (q >= 1 and not row.get('holdCaption')) else row.get('before', '') if early else row.get('caption', lines[j])), x, 931 if V else 622, 596 if V else 1190, 56 if V else 62, Y if g else B)
     encoder.stdin.write(im.tobytes())
 encoder.stdin.close()
 if encoder.wait():

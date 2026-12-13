@@ -178,4 +178,15 @@ if __name__=='__main__':
     action,name=sys.argv[1:]
     if not re.fullmatch(r'[\w-]+\.json',name):raise ValueError('job filename')
     work.mkdir(exist_ok=True);out.mkdir(exist_ok=True)
-    {'fetch':fetch,'render':render}[action](load(Path('editor')/name))
+    job=load(Path('editor')/name)
+    if job.get('prototype'):
+        proto=job['prototype']
+        if proto.get('mode')!='representative_scene' or not 0<proto.get('maxSeconds',0)<=60:
+            raise ValueError('prototype must specify a representative scene and <=60 seconds')
+        rows=job['dialogue']
+        if not 0<len(rows)<=18 or sum(len(r['text']) for r in rows)>350:
+            raise ValueError('prototype exceeds pre-synthesis text budget; select a smaller excerpt')
+        if any(not 0<=c['line']<len(rows) for c in job['cues']+job.get('music',[])):
+            raise ValueError('prototype cue outside selected excerpt')
+        save(out/'prototype.json',dict(proto,utterances=len(rows),characters=sum(len(r['text']) for r in rows)))
+    {'fetch':fetch,'render':render}[action](job)
