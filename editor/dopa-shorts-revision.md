@@ -6,3 +6,6 @@ Keep same three semantic examples, consumer-model rationale and B/C voice bank. 
 リゼ=ヒロインB=A、モモ=ヒロインC=B。本人指定：ベースは現状のまま、Cがちょっとおバカ、BはCと気が合い勉強もできるので教える。Bが教師にならない。名前・一人称・語尾の具体案は制作者が選択。採用済みbank不変。各台詞はeditor/job.json、再利用するキャラ正本はeditor/dopa-character-profile.json。
 ## V2 owner feedback (50/100, first Rize voice differs)
 Actual voice-probe.wav + timeline and voice manifest: first A Japanese line 4 median F0 ~256.7 Hz; later A lines 7/11/13 ~480/421/461.5 Hz; accepted A audition ~470.6 Hz. English line 2 is separate Kokoro, not Rize. Proxy pitch estimates only, not speaker embeddings or listening approval. Keep bank hashes, use same audition seed/delivery per role; detect large median pitch outliers, retry at most twice, fail closed. No claim F0 alone identifies character. Shorts: opening quiz first, large example-only screens clearly labelled, comic wrong answer and reward-specific answer cards, bigger active portrait, no redundant English subtitle. Keep BGM and safe-area. Re-evaluate actual artifact.
+
+## V3 owner feedback: layout and audio comprehension
+本人「よくなってる。全体が左上に寄ってるのと、読み上げられるテキストだけで内容が理解できないので、視覚だけじゃなくて音でもちゃんと視聴者の理解を辿って欲しい」。元の25..610カードは中心317.5、キャンバス中心360との差42.5px。V3は42..678のカード、中心360、余白・下方重心・発話者の左右位置を調整。重要テキストは概ね左右80px以上、字幕はy1023付近まで、装飾のみ下部。実機UI重畳は別確認。台本では各問の日本語の状況、英語例文/返答、モモの予想、リゼの意味・理由をすべて発話。字幕だけの重要前提を禁止。以前の採用済み声・F0検査、BGM、キャラ設定は維持。

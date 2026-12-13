@@ -89,7 +89,22 @@ def fetch(job):
         if job.get('cast'):
             bank=job['voice']['bankId']
             print('BANK_ARCHIVED='+('yes' if (Path('editor/voice-banks')/bank/'bank.json').is_file() else 'no'),file=f)
+def check_audio_understanding(job):
+    contract=job.get('audioUnderstanding')
+    if not contract or not contract.get('required'):return
+    rows=job['dialogue']
+    last=-1
+    for q in contract['questions']:
+        indices=[q['setupLine'],*q['exampleLines'],q['wrongLine'],q['answerLine']]
+        if indices!=sorted(set(indices)) or indices[0]<=last or indices[-1]>=len(rows):raise ValueError('audio comprehension sequence')
+        if not all(rows[i].get('readout') for i in q['exampleLines']):raise ValueError('missing spoken English example')
+        if any(rows[i].get('readout') for i in (q['setupLine'],q['wrongLine'],q['answerLine'])):raise ValueError('missing Japanese context/answer')
+        if not all(rows[i]['text'].strip() for i in indices):raise ValueError('empty spoken beat')
+        last=indices[-1]
+    save(out/'audio-understanding.json',dict(contract=contract,spoken_lines=[r['text'] for r in rows],note='Structural check only; not ASR or human listening comprehension.'))
+
 def render(job):
+    check_audio_understanding(job)
     sources=load(out/'sources.json')
     if 'video' in job:
         src=Path(job['video']).resolve()
