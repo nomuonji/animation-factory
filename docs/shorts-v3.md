@@ -1,5 +1,7 @@
 # Shorts v3 — ネタを差し替えても「受ける」動画を作る仕組み
 
+市場モデルを利用するときは [非公開の編集比較記録](market-model-handoff.md) を参照する。
+
 このリポジトリの Shorts 制作は v3 に一本化した。ピクセルアニメ（Phaser エンジン）は別系統として残る。
 
 編集の考え方の正本は My Portal chatSkills `short-form-video-direction`。このファイルは道具と手順の説明。

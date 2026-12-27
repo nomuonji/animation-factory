@@ -1,0 +1,25 @@
+name: Market handoff checks
+on:
+  pull_request:
+    paths:
+      - "tools/market-handoff/**"
+      - "tools/shorts/brief.py"
+      - ".github/workflows/market-handoff-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/market-handoff/**"
+      - "tools/shorts/brief.py"
+      - ".github/workflows/market-handoff-checks.yml"
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tools/market-handoff -v
