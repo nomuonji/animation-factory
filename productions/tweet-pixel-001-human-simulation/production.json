@@ -175,7 +175,7 @@
     }
   ],
   "audio": {
-    "masterVolume": 1.15,
+    "masterVolume": 1.9,
     "tts": {
       "provider": "none"
     },
@@ -185,7 +185,7 @@
         "preset": "retro-drone",
         "at": 0,
         "duration": 16,
-        "volume": 0.18,
+        "volume": 0.5,
         "fadeIn": 0.4,
         "fadeOut": 0.6
       }
@@ -195,19 +195,19 @@
         "id": "ai-arrival",
         "preset": "alert",
         "at": 4.45,
-        "volume": 0.55
+        "volume": 1.1
       },
       {
         "id": "outsourced",
         "preset": "coin",
         "at": 7.1,
-        "volume": 0.6
+        "volume": 1.25
       },
       {
         "id": "role-drop",
         "preset": "heal",
         "at": 13.05,
-        "volume": 0.62
+        "volume": 1.25
       }
     ]
   },
