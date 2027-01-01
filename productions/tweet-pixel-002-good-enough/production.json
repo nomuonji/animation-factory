@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "id": "tweet-pixel-002-good-enough",
+    "title": "Tweet Pixel Theater #002 — 良くなくてもよい",
+    "description": "『良くない』という判定を認めつつ、良くなくてもよいという本人の基準を選ぶ16秒の制度劇。元投稿 https://x.com/wDRcJA5LUYlsjL4/status/2093652383385702587",
+    "duration": 16
+  },
+  "canvas": {
+    "width": 270,
+    "height": 480,
+    "fps": 24,
+    "outputScale": 4
+  },
+  "environment": "office-night",
+  "actors": [
+    {
+      "id": "person",
+      "archetype": "salaryman",
+      "x": 72,
+      "y": 380,
+      "scale": 3.5,
+      "facing": "right",
+      "pose": "idle"
+    },
+    {
+      "id": "judge",
+      "archetype": "boss",
+      "x": 198,
+      "y": 380,
+      "scale": 3.5,
+      "facing": "left",
+      "pose": "idle"
+    }
+  ],
+  "events": [
+    {
+      "kind": "transition.fade",
+      "at": 0,
+      "mode": "in",
+      "duration": 0.3
+    },
+    {
+      "kind": "ui.caption",
+      "at": 0.35,
+      "duration": 1.4,
+      "text": "品質審査"
+    },
+    {
+      "kind": "ui.speech",
+      "at": 1.8,
+      "actor": "judge",
+      "duration": 1.5,
+      "text": "良くない。"
+    },
+    {
+      "kind": "ui.speech",
+      "at": 3.5,
+      "actor": "person",
+      "duration": 2,
+      "text": "そこは争いません。"
+    },
+    {
+      "kind": "actor.pose",
+      "at": 5.6,
+      "actor": "judge",
+      "pose": "surprised"
+    },
+    {
+      "kind": "effect.exclamation",
+      "at": 5.6,
+      "actor": "judge",
+      "duration": 0.5
+    },
+    {
+      "kind": "ui.speech",
+      "at": 6.2,
+      "actor": "judge",
+      "duration": 1.8,
+      "text": "では、失格です。"
+    },
+    {
+      "kind": "actor.pose",
+      "at": 8.05,
+      "actor": "judge",
+      "pose": "idle"
+    },
+    {
+      "kind": "actor.move",
+      "at": 8.1,
+      "actor": "person",
+      "x": 105,
+      "y": 380,
+      "duration": 0.7
+    },
+    {
+      "kind": "ui.caption",
+      "at": 8.95,
+      "duration": 1.5,
+      "text": "本人の基準"
+    },
+    {
+      "kind": "ui.speech",
+      "at": 10.6,
+      "actor": "person",
+      "duration": 2.1,
+      "text": "良くなくてもよい。"
+    },
+    {
+      "kind": "effect.screenFlash",
+      "at": 12.75,
+      "duration": 0.2,
+      "color": "#fff3b0",
+      "strength": 0.35
+    },
+    {
+      "kind": "effect.particles",
+      "at": 12.8,
+      "actor": "person",
+      "particle": "spark",
+      "duration": 0.7
+    },
+    {
+      "kind": "ui.caption",
+      "at": 13,
+      "duration": 1.6,
+      "text": "良さは任意"
+    },
+    {
+      "kind": "actor.move",
+      "at": 14.7,
+      "actor": "person",
+      "x": -50,
+      "y": 380,
+      "duration": 1.1
+    },
+    {
+      "kind": "effect.particles",
+      "at": 14.75,
+      "actor": "person",
+      "particle": "dust",
+      "duration": 0.55
+    },
+    {
+      "kind": "transition.fade",
+      "at": 15.8,
+      "mode": "out",
+      "duration": 0.2
+    }
+  ],
+  "audio": {
+    "masterVolume": 1.9,
+    "tts": {
+      "provider": "none"
+    },
+    "bgm": [
+      {
+        "id": "assessment-bed",
+        "preset": "retro-drone",
+        "at": 0,
+        "duration": 16,
+        "volume": 0.5,
+        "fadeIn": 0.4,
+        "fadeOut": 0.6
+      }
+    ],
+    "sfx": [
+      {
+        "id": "verdict",
+        "preset": "alert",
+        "at": 1.8,
+        "volume": 1.1
+      },
+      {
+        "id": "own-rule",
+        "preset": "coin",
+        "at": 12.75,
+        "volume": 1.25
+      },
+      {
+        "id": "exit",
+        "preset": "heal",
+        "at": 14.7,
+        "volume": 1.1
+      }
+    ]
+  },
+  "attention": {
+    "maxReadingCharsPerSecond": 8,
+    "maxTextLayers": 1,
+    "beats": [
+      {
+        "id": "verdict",
+        "at": 0.35,
+        "duration": 2.95
+      },
+      {
+        "id": "accept",
+        "at": 3.5,
+        "duration": 4.5
+      },
+      {
+        "id": "own-rule",
+        "at": 8.1,
+        "duration": 7.9
+      }
+    ]
+  }
+}
