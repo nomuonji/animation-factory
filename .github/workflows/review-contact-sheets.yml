@@ -28,7 +28,7 @@ jobs:
       - name: Retrieve rendered sheets for visual review
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_IDS: ${{ inputs.run_ids || '53200590695,53200743095' }}
+          RUN_IDS: ${{ inputs.run_ids || '53201680511,53201808855' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -45,7 +45,7 @@ jobs:
             mapfile -t videos < <(find "sheets/$run" -name video.mp4 -type f)
             (( ${#videos[@]} == 1 )) || { echo "Expected one video"; exit 2; }
             frame_time=13.4
-            if [[ "$run" == "53200743095" ]]; then frame_time=11.2; fi
+            if [[ "$run" == "53201808855" ]]; then frame_time=11.2; fi
             ffmpeg -hide_banner -loglevel error -y -ss "$frame_time" -threads 1 -i "${videos[0]}" -frames:v 1 -q:v 5 "sheets/$run/frame.jpg"
             python3 - "$run" "sheets/$run/preview.jpg" "sheets/$run/frame.jpg" <<'PY'
           import base64, pathlib, sys
