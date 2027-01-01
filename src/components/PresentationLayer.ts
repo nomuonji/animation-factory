@@ -67,7 +67,7 @@ export class PresentationLayer {
 
   constructor(
     private readonly scene: Phaser.Scene,
-    width: number,
+    private readonly width: number,
     height: number
   ) {
     this.speech = scene.add.container(0, 0).setDepth(90).setVisible(false);
@@ -172,8 +172,12 @@ export class PresentationLayer {
       return;
     }
 
+    // Keep the bubble above the sprite at every actor scale and inside the frame.
+    const inset = Math.min(66, this.width / 2);
+    const x = Math.max(inset, Math.min(this.width - inset, state.actor.x));
+    const y = Math.max(26, state.actor.y - Math.abs(state.actor.scaleY) * state.actor.height - 28);
     this.speech
-      .setPosition(state.actor.x, state.actor.y - 72)
+      .setPosition(x, y)
       .setVisible(true);
     this.speechText.setText(state.text);
   }

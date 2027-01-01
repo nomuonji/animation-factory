@@ -16,18 +16,18 @@
     {
       "id": "human",
       "archetype": "salaryman",
-      "x": 78,
-      "y": 390,
-      "scale": 2,
+      "x": 72,
+      "y": 380,
+      "scale": 3.5,
       "facing": "right",
       "pose": "dead-inside"
     },
     {
       "id": "ai",
       "archetype": "robot",
-      "x": 252,
-      "y": 390,
-      "scale": 2,
+      "x": 260,
+      "y": 380,
+      "scale": 3.5,
       "facing": "left",
       "pose": "idle"
     }
@@ -56,8 +56,8 @@
       "kind": "actor.move",
       "at": 3.7,
       "actor": "ai",
-      "x": 184,
-      "y": 390,
+      "x": 198,
+      "y": 380,
       "duration": 0.85
     },
     {
@@ -126,14 +126,14 @@
     },
     {
       "kind": "ui.speech",
-      "at": 11.0,
+      "at": 11,
       "actor": "human",
       "duration": 1.9,
       "text": "来てくれたんだから、"
     },
     {
       "kind": "ui.speech",
-      "at": 13.0,
+      "at": 13,
       "actor": "human",
       "duration": 2.65,
       "text": "もう人間ごっこしなくて良いのだ！"
@@ -156,8 +156,8 @@
       "kind": "actor.move",
       "at": 15.05,
       "actor": "human",
-      "x": -26,
-      "y": 390,
+      "x": -50,
+      "y": 380,
       "duration": 0.65
     },
     {
