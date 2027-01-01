@@ -79,8 +79,8 @@ export class FactoryScene extends Phaser.Scene {
     this.deterministicDirector.renderAt(seconds);
   }
 
-  actorPosition(id: string): { x: number; y: number } | null {
+  actorPosition(id: string): { x: number; y: number; visualHeight: number } | null {
     const actor = this.actors.get(id);
-    return actor ? { x: actor.x, y: actor.y } : null;
+    return actor ? { x: actor.x, y: actor.y, visualHeight: actor.getVisualHeight() } : null;
   }
 }
