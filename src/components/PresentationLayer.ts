@@ -175,7 +175,7 @@ export class PresentationLayer {
     // Keep the bubble above the sprite at every actor scale and inside the frame.
     const inset = Math.min(66, this.width / 2);
     const x = Math.max(inset, Math.min(this.width - inset, state.actor.x));
-    const y = Math.max(26, state.actor.y - Math.abs(state.actor.scaleY) * state.actor.height - 28);
+    const y = Math.max(26, state.actor.y - state.actor.getVisualHeight() - 28);
     this.speech
       .setPosition(x, y)
       .setVisible(true);

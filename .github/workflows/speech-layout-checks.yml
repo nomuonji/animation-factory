@@ -1,0 +1,29 @@
+name: Speech layout checks
+
+on:
+  pull_request:
+    paths:
+      - "src/components/PixelActor.ts"
+      - "src/components/PresentationLayer.ts"
+      - "productions/tweet-pixel-*/production.json"
+      - ".github/workflows/speech-layout-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node tools/validate-production.mjs productions/tweet-pixel-001-human-simulation/production.json
+      - run: node tools/validate-attention.mjs productions/tweet-pixel-001-human-simulation/production.json
+      - run: node tools/validate-production.mjs productions/tweet-pixel-002-good-enough/production.json
+      - run: node tools/validate-attention.mjs productions/tweet-pixel-002-good-enough/production.json
