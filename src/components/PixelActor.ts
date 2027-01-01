@@ -57,6 +57,11 @@ export class PixelActor extends Phaser.GameObjects.Container {
     return this;
   }
 
+  /** Height of the drawn frame in scene coordinates, including the current scale. */
+  getVisualHeight(): number {
+    return PIXEL_FRAMES[this.pose].length * this.unit * Math.abs(this.scaleY);
+  }
+
   setFacing(facing: Facing): this {
     this.facing = facing;
     this.applyFacing();
