@@ -46,11 +46,11 @@ jobs:
             (( ${#videos[@]} == 1 )) || { echo "Expected one video"; exit 2; }
             frame_time=13.4
             if [[ "$run" == "53201808855" ]]; then frame_time=11.2; fi
-            ffmpeg -hide_banner -loglevel error -y -ss "$frame_time" -threads 1 -i "${videos[0]}" -frames:v 1 -q:v 5 "sheets/$run/frame.jpg"
+            ffmpeg -hide_banner -loglevel error -y -ss "$frame_time" -threads 1 -i "${videos[0]}" -frames:v 1 -vf scale=360:-1 -q:v 8 "sheets/$run/frame.jpg"
             python3 - "$run" "sheets/$run/preview.jpg" "sheets/$run/frame.jpg" <<'PY'
           import base64, pathlib, sys
           run, sheet, frame = sys.argv[1:]
-          for label, path in (("SHEET", sheet), ("FRAME", frame)):
+          for label, path in (("FRAME", frame),):
               data = base64.b64encode(pathlib.Path(path).read_bytes()).decode()
               for offset in range(0, len(data), 2000):
                   print(f"{label}|{run}|{offset:07d}|{data[offset:offset+2000]}")
