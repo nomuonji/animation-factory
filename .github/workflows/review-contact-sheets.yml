@@ -1,12 +1,6 @@
-name: Review rendered contact sheets
+name: Review EP003 rendered frames
 
 on:
-  workflow_dispatch:
-    inputs:
-      run_ids:
-        description: Comma-separated successful Render production run IDs, up to three
-        required: true
-        type: string
   pull_request:
     paths:
       - ".github/workflows/review-contact-sheets.yml"
@@ -16,43 +10,30 @@ permissions:
   contents: read
 
 jobs:
-  contact-sheets:
+  review:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Install FFmpeg
-        timeout-minutes: 5
-        run: |
-          sudo apt-get -o Acquire::Retries=2 update
-          sudo apt-get -o Acquire::Retries=2 install -y ffmpeg
-      - name: Retrieve rendered sheets for visual review
+      - name: Inspect rendered frames
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_IDS: ${{ inputs.run_ids || '53204281540' }}
         shell: bash
         run: |
           set -euo pipefail
-          IFS=',' read -ra runs <<< "$RUN_IDS"
-          (( ${#runs[@]} >= 1 && ${#runs[@]} <= 3 ))
-          command -v ffmpeg
-          for run in "${runs[@]}"; do
-            [[ "$run" =~ ^[0-9]+$ ]] || exit 2
-            mkdir -p "sheets/$run"
-            gh run download "$run" --repo "$GITHUB_REPOSITORY" --pattern 'animation-*' --dir "sheets/$run"
-            mapfile -t found < <(find "sheets/$run" -name contact-sheet.jpg -type f)
-            (( ${#found[@]} == 1 )) || { echo "Expected one contact sheet"; exit 2; }
-            ffmpeg -hide_banner -loglevel error -y -threads 1 -i "${found[0]}" -vf scale=600:-1 -q:v 9 "sheets/$run/preview.jpg"
-            mapfile -t videos < <(find "sheets/$run" -name video.mp4 -type f)
-            (( ${#videos[@]} == 1 )) || { echo "Expected one video"; exit 2; }
-            frame_time=10.8
-            if [[ "$run" == "53201808855" ]]; then frame_time=11.2; fi
-            ffmpeg -hide_banner -loglevel error -y -ss "$frame_time" -threads 1 -i "${videos[0]}" -frames:v 1 -vf scale=360:-1 -q:v 8 "sheets/$run/frame.jpg"
-            python3 - "$run" "sheets/$run/preview.jpg" "sheets/$run/frame.jpg" <<'PY'
-          import base64, pathlib, sys
-          run, sheet, frame = sys.argv[1:]
-          for label, path in (("FRAME", frame),):
-              data = base64.b64encode(pathlib.Path(path).read_bytes()).decode()
-              for offset in range(0, len(data), 2000):
-                  print(f"{label}|{run}|{offset:07d}|{data[offset:offset+2000]}")
-          PY
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 update -qq
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 install -y -qq ffmpeg
+          mkdir -p /tmp/ep003
+          gh run download 53204281540 --repo "$GITHUB_REPOSITORY" --pattern 'animation-*' --dir /tmp/ep003
+          mapfile -t videos < <(find /tmp/ep003 -name video.mp4 -type f)
+          (( ${#videos[@]} == 1 )) || exit 2
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 "${videos[0]}"
+          for t in 0.8 3.5 6.2 8.3 10.8 14.0 16.5 18.7 20.5; do
+            ffmpeg -hide_banner -loglevel error -y -ss "$t" -threads 1 -i "${videos[0]}" -frames:v 1 -vf scale=360:-1 -q:v 8 "/tmp/ep003/$t.jpg"
           done
+          python3 - <<'PY'
+          import base64, pathlib
+          for p in sorted(pathlib.Path('/tmp/ep003').glob('*.jpg')):
+              data=base64.b64encode(p.read_bytes()).decode()
+              for i in range(0,len(data),2000):
+                  print(f"FRAME|{p.stem}|{i:07d}|{data[i:i+2000]}")
+          PY
