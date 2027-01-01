@@ -66,7 +66,7 @@ async function main(provider, root) {
   if (provider !== "irodori") {
     version = await (await request(new URL("/version", baseUrl))).json();
     const speakers = await (await request(new URL("/speakers", baseUrl))).json();
-    style = selectStyle(speakers, provider === "voicevox" ? "ずんだもん" : "女性1");
+    style = selectStyle(speakers, provider === "voicevox" ? "ずんだもん" : "女声1");
   }
   const results = [];
   for (const [index, sample] of samples.entries()) {
@@ -76,7 +76,7 @@ async function main(provider, root) {
       : await renderEngineSample({ baseUrl, styleId: style.id, text: sample.text, output });
     results.push({ ...sample, ...result, realtimeFactor: result.duration / result.elapsedSeconds });
   }
-  const credit = provider === "voicevox" ? "VOICEVOX:ずんだもん" : provider === "nemo" ? "VOICEVOX Nemo:女性1 (CV:ぬっぴぃ)" : "Irodori-TTS via irodori-cpu";
+  const credit = provider === "voicevox" ? "VOICEVOX:ずんだもん" : provider === "nemo" ? "VOICEVOX Nemo:女声1" : "Irodori-TTS via irodori-cpu";
   const report = { provider, version: version ?? "irodori-cpu 0.1.1", style, credit, samples: results,
     method: "Same plain text. Query and synthesis time for VOICEVOX; process startup included for Irodori. Different voices and sample rates. No subjective quality rating." };
   await writeFile(join(dir, "report.json"), JSON.stringify(report, null, 2));

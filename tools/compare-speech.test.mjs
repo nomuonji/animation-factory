@@ -18,7 +18,7 @@ test("duration and peak use PCM data, reject silence and truncation", () => {
   assert.throws(() => inspectPcmWave(wave([100]).subarray(0, 44)), /Truncated/);
 });
 test("selects the named speaker and normal style, fails on missing voice", () => {
-  const speakers = [{ name: "女性1", styles: [{ id: 3, name: "別" }, { id: 4, name: "ノーマル" }] }];
-  assert.equal(selectStyle(speakers, "女性1").id, 4);
+  const speakers = [{ name: "女声1", styles: [{ id: 3, name: "別" }, { id: 4, name: "ノーマル" }] }];
+  assert.equal(selectStyle(speakers, "女声1").id, 4);
   assert.throws(() => selectStyle(speakers, "ずんだもん"), /Missing speaker/);
 });
