@@ -193,8 +193,8 @@ function renderDomText(time: number, scene: FactoryScene): void {
     const position = scene.actorPosition(speech.actor);
     if (position) {
       const bubble = block("speech-bubble-dom", speech.text);
-      bubble.style.left = `${(position.x / production.canvas.width) * 100}%`;
-      bubble.style.top = `${(position.y / production.canvas.height) * 100}%`;
+      bubble.style.left = `clamp(19%, ${(position.x / production.canvas.width) * 100}%, 81%)`;
+      bubble.style.top = `${((position.y - position.visualHeight) / production.canvas.height) * 100}%`;
       textOverlay.append(bubble);
     }
   }
