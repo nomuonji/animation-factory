@@ -133,45 +133,45 @@
     },
     {
       "kind": "ui.speech",
-      "at": 13,
+      "at": 12.9,
       "actor": "human",
-      "duration": 2.65,
+      "duration": 2.6,
       "text": "もう人間ごっこしなくて良いのだ！"
     },
     {
       "kind": "effect.screenFlash",
-      "at": 13.05,
+      "at": 12.95,
       "duration": 0.2,
       "color": "#fff3b0",
       "strength": 0.45
     },
     {
       "kind": "effect.particles",
-      "at": 13.1,
+      "at": 13,
       "actor": "human",
       "particle": "spark",
       "duration": 0.7
     },
     {
       "kind": "actor.move",
-      "at": 15.05,
+      "at": 15.5,
       "actor": "human",
       "x": -50,
       "y": 380,
-      "duration": 0.65
+      "duration": 0.35
     },
     {
       "kind": "effect.particles",
-      "at": 15.1,
+      "at": 15.52,
       "actor": "human",
       "particle": "dust",
-      "duration": 0.55
+      "duration": 0.3
     },
     {
       "kind": "transition.fade",
-      "at": 15.7,
+      "at": 15.85,
       "mode": "out",
-      "duration": 0.3
+      "duration": 0.15
     }
   ],
   "audio": {
