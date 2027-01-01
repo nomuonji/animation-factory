@@ -25,7 +25,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: node tools/validate-production.mjs productions/tweet-pixel-001-human-simulation/production.json
-      - run: node tools/validate-attention.mjs productions/tweet-pixel-001-human-simulation/production.json
-      - run: node tools/validate-production.mjs productions/tweet-pixel-002-good-enough/production.json
-      - run: node tools/validate-attention.mjs productions/tweet-pixel-002-good-enough/production.json
+      - name: Validate every Tweet Pixel production
+        shell: bash
+        run: |
+          set -euo pipefail
+          for production in productions/tweet-pixel-*/production.json; do
+            node tools/validate-production.mjs "$production"
+            node tools/validate-attention.mjs "$production"
+          done

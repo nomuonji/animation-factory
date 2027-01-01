@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "id": "tweet-pixel-003-happiness-meter",
+    "title": "Tweet Pixel Theater #003 — 幸福と笑いの上限",
+    "description": "幸福度が高いほど笑いの最大出力が下がる架空の計測室。元投稿 https://x.com/wDRcJA5LUYlsjL4/status/2093616116862259507",
+    "duration": 22
+  },
+  "canvas": {
+    "width": 270,
+    "height": 480,
+    "fps": 24,
+    "outputScale": 4
+  },
+  "environment": "office-night",
+  "actors": [
+    {
+      "id": "person",
+      "archetype": "salaryman",
+      "x": 72,
+      "y": 380,
+      "scale": 3.5,
+      "facing": "right",
+      "pose": "idle"
+    },
+    {
+      "id": "operator",
+      "archetype": "boss",
+      "x": 198,
+      "y": 380,
+      "scale": 3.5,
+      "facing": "left",
+      "pose": "idle"
+    }
+  ],
+  "events": [
+    {
+      "kind": "transition.fade",
+      "at": 0,
+      "mode": "in",
+      "duration": 0.3
+    },
+    {
+      "kind": "ui.caption",
+      "at": 0.35,
+      "duration": 1.6,
+      "text": "幸福計測室"
+    },
+    {
+      "kind": "actor.move",
+      "at": 1.95,
+      "actor": "person",
+      "x": 85,
+      "y": 380,
+      "duration": 0.65
+    },
+    {
+      "kind": "ui.rpgStatus",
+      "at": 2.05,
+      "duration": 3.05,
+      "title": "幸福度",
+      "lines": [
+        "90 / 100",
+        "████▌"
+      ]
+    },
+    {
+      "kind": "effect.particles",
+      "at": 2.15,
+      "actor": "person",
+      "particle": "spark",
+      "duration": 0.7
+    },
+    {
+      "kind": "ui.speech",
+      "at": 5.25,
+      "duration": 2.15,
+      "actor": "person",
+      "text": "幸福度は九十です。"
+    },
+    {
+      "kind": "actor.pose",
+      "at": 7.45,
+      "actor": "operator",
+      "pose": "surprised"
+    },
+    {
+      "kind": "ui.speech",
+      "at": 7.55,
+      "duration": 1.9,
+      "actor": "operator",
+      "text": "大笑いしてみて。"
+    },
+    {
+      "kind": "ui.rpgStatus",
+      "at": 9.6,
+      "duration": 3.1,
+      "title": "笑いの上限",
+      "lines": [
+        "10 / 100",
+        "▌□□□□"
+      ]
+    },
+    {
+      "kind": "effect.exclamation",
+      "at": 9.65,
+      "actor": "person",
+      "duration": 0.55
+    },
+    {
+      "kind": "actor.pose",
+      "at": 12.75,
+      "actor": "operator",
+      "pose": "idle"
+    },
+    {
+      "kind": "ui.speech",
+      "at": 12.85,
+      "duration": 2.35,
+      "actor": "person",
+      "text": "笑いは十が上限です。"
+    },
+    {
+      "kind": "ui.speech",
+      "at": 15.35,
+      "duration": 2.35,
+      "actor": "operator",
+      "text": "幸福を下げてください。"
+    },
+    {
+      "kind": "actor.move",
+      "at": 15.75,
+      "actor": "operator",
+      "x": 169,
+      "y": 380,
+      "duration": 0.65
+    },
+    {
+      "kind": "actor.pose",
+      "at": 17.8,
+      "actor": "person",
+      "pose": "surprised"
+    },
+    {
+      "kind": "effect.exclamation",
+      "at": 17.8,
+      "actor": "person",
+      "duration": 0.55
+    },
+    {
+      "kind": "ui.speech",
+      "at": 17.85,
+      "duration": 1.8,
+      "actor": "person",
+      "text": "幸せなのに？"
+    },
+    {
+      "kind": "actor.move",
+      "at": 19.8,
+      "actor": "person",
+      "x": 35,
+      "y": 380,
+      "duration": 1.4
+    },
+    {
+      "kind": "effect.particles",
+      "at": 19.85,
+      "actor": "person",
+      "particle": "dust",
+      "duration": 0.6
+    },
+    {
+      "kind": "transition.fade",
+      "at": 21.7,
+      "mode": "out",
+      "duration": 0.3
+    }
+  ],
+  "audio": {
+    "masterVolume": 1.6,
+    "tts": {
+      "provider": "none"
+    },
+    "bgm": [
+      {
+        "id": "measurement-bed",
+        "preset": "retro-drone",
+        "at": 0,
+        "duration": 22,
+        "volume": 0.45,
+        "fadeIn": 0.4,
+        "fadeOut": 0.6
+      }
+    ],
+    "sfx": [
+      {
+        "id": "reading-high",
+        "preset": "coin",
+        "at": 2.05,
+        "volume": 1
+      },
+      {
+        "id": "test",
+        "preset": "alert",
+        "at": 7.55,
+        "volume": 1
+      },
+      {
+        "id": "limit",
+        "preset": "alert",
+        "at": 9.6,
+        "volume": 1.1
+      },
+      {
+        "id": "request",
+        "preset": "impact",
+        "at": 15.35,
+        "volume": 0.9
+      },
+      {
+        "id": "retreat",
+        "preset": "heal",
+        "at": 19.8,
+        "volume": 0.95
+      }
+    ]
+  },
+  "attention": {
+    "maxReadingCharsPerSecond": 8,
+    "maxTextLayers": 1,
+    "beats": [
+      {
+        "id": "measure",
+        "at": 0,
+        "duration": 5.25,
+        "focus": "status"
+      },
+      {
+        "id": "test",
+        "at": 5.25,
+        "duration": 4.35,
+        "focus": "character"
+      },
+      {
+        "id": "limit",
+        "at": 9.6,
+        "duration": 5.6,
+        "focus": "status"
+      },
+      {
+        "id": "request",
+        "at": 15.35,
+        "duration": 4.3,
+        "focus": "character"
+      },
+      {
+        "id": "retreat",
+        "at": 19.8,
+        "duration": 2.2,
+        "focus": "silence"
+      }
+    ]
+  }
+}
