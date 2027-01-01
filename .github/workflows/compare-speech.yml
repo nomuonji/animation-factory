@@ -1,0 +1,61 @@
+name: Compare Japanese speech engines
+on:
+  pull_request:
+    paths:
+      - 'tools/compare-speech*'
+      - '.github/workflows/compare-speech.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tools/compare-speech.test.mjs
+      - name: Install pinned Irodori runtime
+        run: |
+          mkdir -p "$RUNNER_TEMP/irodori"
+          cd "$RUNNER_TEMP/irodori"
+          curl --fail --location --retry 2 --max-time 120 -o release.tar.gz https://github.com/nyosegawa/irodori-cpu/releases/download/v0.1.1/irodori-cpu-0.1.1-linux-x64.tar.gz
+          echo '377581697237f0f77edda516b5fba6587613813e34fae9b9560eff474e348d03  release.tar.gz' | sha256sum -c -
+          tar -xzf release.tar.gz
+          echo "$RUNNER_TEMP/irodori/irodori-cpu-0.1.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Compare on one runner
+        env:
+          IRODORI_CPU_THREADS: '2'
+          IRODORI_CPU_PRECISION: f32
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f speech-compare >/dev/null 2>&1 || true' EXIT
+          mkdir -p outputs/speech-compare
+          irodori-cpu pull irodori-tts-v5-mf
+          node tools/compare-speech.mjs irodori
+          for provider in voicevox nemo; do
+            if [ "$provider" = voicevox ]; then
+              image=voicevox/voicevox_engine:cpu-ubuntu24.04-0.24.0
+            else
+              image=voicevox/voicevox_nemo_engine:cpu-ubuntu24.04-0.26.0
+            fi
+            docker pull "$image"
+            docker image inspect --format '{{index .RepoDigests 0}}' "$image" >> outputs/speech-compare/images.txt
+            docker run -d --name speech-compare -p 127.0.0.1:50021:50021 "$image"
+            ready=0
+            for attempt in $(seq 1 90); do
+              if curl --fail --silent --max-time 2 http://127.0.0.1:50021/version >/dev/null; then ready=1; break; fi
+              sleep 2
+            done
+            if [ "$ready" != 1 ]; then docker logs speech-compare; exit 1; fi
+            node tools/compare-speech.mjs "$provider"
+            docker rm -f speech-compare
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: speech-compare
+          path: outputs/speech-compare/
+          retention-days: 7
