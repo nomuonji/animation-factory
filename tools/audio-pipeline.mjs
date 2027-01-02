@@ -316,6 +316,7 @@ async function mixTracks({
   tracks,
   duration,
   masterVolume,
+  outputGainDb,
   output,
   ffmpegCommand
 }) {
@@ -340,7 +341,7 @@ async function mixTracks({
   });
 
   filters.push(
-    `${labels.join("")}amix=inputs=${tracks.length}:duration=longest:normalize=0,atrim=0:${duration},volume=${masterVolume},alimiter=limit=0.95[mix]`
+    `${labels.join("")}amix=inputs=${tracks.length}:duration=longest:normalize=0,atrim=0:${duration},volume=${masterVolume}${outputGainDb === undefined ? "" : `,volume=${outputGainDb}dB`},alimiter=limit=0.95[mix]`
   );
 
   args.push(
@@ -399,6 +400,7 @@ export async function buildAudio({
     tracks,
     duration: production.meta.duration,
     masterVolume: production.audio.masterVolume ?? 1,
+    outputGainDb: production.audio.outputGainDb,
     output: join(audioDir, "mix.wav"),
     ffmpegCommand
   });

@@ -3,6 +3,11 @@ name: Speech layout checks
 on:
   pull_request:
     paths:
+      - "tools/audio-pipeline.mjs"
+      - "tools/audio-pipeline.test.mjs"
+      - "tools/validate-audio.mjs"
+      - "src/core/validateAudio.ts"
+      - "src/core/types.ts"
       - "src/main.ts"
       - "src/runtime/FactoryScene.ts"
       - "src/components/PixelActor.ts"
@@ -25,6 +30,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Check rendered audio gain
+        run: |
+          ffmpeg -version
+          node --test tools/audio-pipeline.test.mjs
       - name: Validate every Tweet Pixel production
         shell: bash
         run: |

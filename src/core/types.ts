@@ -249,6 +249,7 @@ export interface SfxTrack {
 
 export interface AudioConfig {
   masterVolume?: number;
+  outputGainDb?: number;
   tts?: TtsConfig;
   bgm?: BgmTrack[];
   sfx?: SfxTrack[];

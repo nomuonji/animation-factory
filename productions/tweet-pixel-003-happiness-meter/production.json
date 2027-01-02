@@ -176,7 +176,7 @@
     }
   ],
   "audio": {
-    "masterVolume": 1.6,
+    "masterVolume": 2,
     "tts": {
       "provider": "none"
     },
@@ -186,7 +186,7 @@
         "preset": "retro-drone",
         "at": 0,
         "duration": 22,
-        "volume": 0.45,
+        "volume": 1.8,
         "fadeIn": 0.4,
         "fadeOut": 0.6
       }
@@ -196,33 +196,34 @@
         "id": "reading-high",
         "preset": "coin",
         "at": 2.05,
-        "volume": 1
+        "volume": 1.5
       },
       {
         "id": "test",
         "preset": "alert",
         "at": 7.55,
-        "volume": 1
+        "volume": 1.5
       },
       {
         "id": "limit",
         "preset": "alert",
         "at": 9.6,
-        "volume": 1.1
+        "volume": 1.65
       },
       {
         "id": "request",
         "preset": "impact",
         "at": 15.35,
-        "volume": 0.9
+        "volume": 1.35
       },
       {
         "id": "retreat",
         "preset": "heal",
         "at": 19.8,
-        "volume": 0.95
+        "volume": 1.42
       }
-    ]
+    ],
+    "outputGainDb": 6
   },
   "attention": {
     "maxReadingCharsPerSecond": 8,
