@@ -62,6 +62,8 @@ TTS can be generated directly from existing `dialogue.say` and/or `ui.speech` ev
 
 Actor-specific voice settings override `defaultVoice`.
 
+`audio.outputGainDb` optionally adjusts the mixed output by -12 to +12 dB before the existing limiter. Leave it unset to preserve the default mix. Measure the rendered output and check peak headroom when using positive gain.
+
 ## Built-in TTS provider
 
 The baseline provider is `espeak-ng`.

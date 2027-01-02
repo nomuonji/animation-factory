@@ -55,6 +55,9 @@ export function validateAudio(audio, actorIds, duration, errors) {
   if (!audio) return;
 
   validateVolume(errors, "audio.masterVolume", audio.masterVolume);
+  if (audio.outputGainDb !== undefined && (!finite(audio.outputGainDb) || audio.outputGainDb < -12 || audio.outputGainDb > 12)) {
+    errors.push("audio.outputGainDb must be between -12 and 12");
+  }
 
   if (audio.tts) {
     if (!TTS_PROVIDERS.has(audio.tts.provider)) {

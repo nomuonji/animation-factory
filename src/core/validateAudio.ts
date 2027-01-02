@@ -65,6 +65,9 @@ export function validateAudioConfig(
   duration: number
 ): void {
   volume("audio.masterVolume", audio.masterVolume);
+  if (audio.outputGainDb !== undefined && (!finite(audio.outputGainDb) || audio.outputGainDb < -12 || audio.outputGainDb > 12)) {
+    throw new Error("audio.outputGainDb must be between -12 and 12.");
+  }
 
   if (audio.tts) {
     if (!TTS_PROVIDERS.has(audio.tts.provider)) {
